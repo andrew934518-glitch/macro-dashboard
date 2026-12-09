@@ -54,6 +54,9 @@
       border-radius: 8px;
       padding: 12px;
     }
+    .card.full-width {
+      grid-column: 1 / -1;
+    }
     .card-header {
       display: flex;
       justify-content: space-between;
@@ -72,7 +75,7 @@
     }
     .canvas-wrap {
       position: relative;
-      height: 230px;
+      height: 220px;
       width: 100%;
     }
   </style>
@@ -124,6 +127,15 @@
       </div>
       <div class="canvas-wrap"><canvas id="chart-krx"></canvas></div>
     </div>
+
+    <!-- 차트 5: 한·미 기준금리 및 금리차 -->
+    <div class="card full-width">
+      <div class="card-header">
+        <span class="card-title">5. 한 · 미 기준금리 및 금리 격차 (Fed Upper vs. BOK Base Rate, %)</span>
+        <span class="card-val" id="val-policy">-</span>
+      </div>
+      <div class="canvas-wrap"><canvas id="chart-policy"></canvas></div>
+    </div>
   </div>
 
   <script>
@@ -142,7 +154,7 @@
       },
       scales: {
         x: {
-          ticks: { color: '#737373', maxTicksLimit: 6, font: { size: 10 } },
+          ticks: { color: '#737373', maxTicksLimit: 7, font: { size: 10 } },
           grid: { color: '#2a2a2a' }
         },
         y: {
@@ -170,6 +182,11 @@
       document.getElementById('val-rates').textContent = `10Y ${lastUs.dgs10}% | Spr ${lastUs.spread}%`;
       document.getElementById('val-credit').textContent = `TIPS ${lastUs.tips10}% | HY ${lastUs.hy_spread}%`;
       document.getElementById('val-krx').textContent = `KP ${lastKr.kospi} | KQ ${lastKr.kosdaq}`;
+
+      const usRateTxt = lastUs.us_rate !== null ? `US ${lastUs.us_rate.toFixed(2)}%` : 'US -';
+      const krRateTxt = lastUs.kr_rate !== null ? `KR ${lastUs.kr_rate.toFixed(2)}%` : 'KR (ECOS 키 필요)';
+      const diffTxt = lastUs.policy_diff !== null ? ` | 격차 ${lastUs.policy_diff >= 0 ? '+' : ''}${lastUs.policy_diff.toFixed(2)}%p` : '';
+      document.getElementById('val-policy').textContent = `${usRateTxt} | ${krRateTxt}${diffTxt}`;
 
       Object.values(charts).forEach(c => c.destroy());
 
@@ -250,6 +267,26 @@
           }
         }
       });
+
+      // 5. 한·미 기준금리 및 금리 격차
+      charts.policy = new Chart(document.getElementById('chart-policy'), {
+        type: 'line',
+        data: {
+          labels: us.map(d => d.date),
+          datasets: [
+            { label: '미국 기준금리 (Fed Upper)', data: us.map(d => d.us_rate), borderColor: '#f59e0b', borderWidth: 2, stepped: true, pointRadius: 0, yAxisID: 'y' },
+            { label: '한국 기준금리 (BOK Base)', data: us.map(d => d.kr_rate), borderColor: '#38bdf8', borderWidth: 2, stepped: true, pointRadius: 0, yAxisID: 'y' },
+            { label: '한·미 금리차 (US - KR, %p)', data: us.map(d => d.policy_diff), borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.08)', borderWidth: 1.4, borderDash: [4, 3], stepped: true, fill: true, pointRadius: 0, yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          ...commonOptions,
+          scales: {
+            ...commonOptions.scales,
+            y1: { position: 'right', ticks: { color: '#10b981', font: { size: 10 } }, grid: { drawOnChartArea: false } }
+          }
+        }
+      });
     }
 
     fetch('./macro_data.json?t=' + Date.now())
@@ -259,8 +296,8 @@
         document.getElementById('updated-at').textContent = `Updated: ${data.updated_at}`;
         renderAll();
       })
-      .catch(err => {
-        document.getElementById('updated-at').textContent = 'macro_data.json 로드 실패 (Actions 실행 필요)';
+      .catch(() => {
+        document.getElementById('updated-at').textContent = 'macro_data.json 로드 실패';
       });
   </script>
 </body>
