@@ -25,16 +25,16 @@
   </style>
 </head>
 <body>
-  <!-- 1행: 미 국채 가격(금리 대용) 및 핵심 환율 -->
+  <!-- 1행: 글로벌 핵심 환율 (달러·금리차·아시아 리스크 프록시) -->
   <div class="row">
     <div class="tradingview-widget-container">
       <div class="tradingview-widget-container__widget"></div>
       <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-tickers.js" async>
       {
         "symbols": [
-          { "proName": "AMEX:IEF", "title": "US 7-10Y Bond (IEF)" },
-          { "proName": "AMEX:TLT", "title": "US 20Y+ Bond (TLT)" },
-          { "proName": "FX:USDJPY", "title": "USD/JPY" },
+          { "proName": "FX:EURUSD", "title": "EUR/USD (DXY Proxy)" },
+          { "proName": "FX:USDJPY", "title": "USD/JPY (Rate Proxy)" },
+          { "proName": "FX:USDCNH", "title": "USD/CNH" },
           { "proName": "FX_IDC:USDKRW", "title": "USD/KRW" }
         ],
         "isTransparent": false,
