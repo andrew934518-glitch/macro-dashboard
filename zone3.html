@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zone 3 - US Macro Scorecard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #191919;
+      color: #e6e6e6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 6px;
+    }
+    .card {
+      background-color: #202020;
+      border: 1px solid #2e2e2e;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e5e5e5;
+    }
+    .updated {
+      font-size: 11px;
+      color: #888;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th {
+      text-align: left;
+      color: #8c8c8c;
+      font-weight: 500;
+      padding: 7px 8px;
+      border-bottom: 1px solid #2f2f2f;
+      font-size: 11px;
+    }
+    th.num, td.num {
+      text-align: right;
+    }
+    td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #282828;
+      color: #d4d4d4;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .ind-name {
+      font-weight: 600;
+      color: #f0f0f0;
+    }
+    .ind-sub {
+      font-size: 10px;
+      color: #777;
+      margin-left: 5px;
+    }
+    .cat-badge {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: #2c2c2c;
+      color: #a3a3a3;
+    }
+    .latest-val {
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .diff-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .diff-up {
+      background-color: rgba(244, 63, 94, 0.14);
+      color: #fb7185;
+    }
+    .diff-down {
+      background-color: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+    }
+    .diff-flat {
+      background-color: rgba(163, 163, 163, 0.14);
+      color: #a3a3a3;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <span class="title">미국 핵심 물가 · 고용 공식 발표 트래커 (FRED)</span>
+      <span class="updated" id="updated-at">Loading...</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>지표명</th>
+          <th>구분</th>
+          <th>기준월</th>
+          <th class="num">이전치</th>
+          <th class="num">최신치</th>
+          <th class="num">전월 대비</th>
+        </tr>
+      </thead>
+      <tbody id="table-body">
+        <tr><td colspan="6" style="color:#888; text-align:center;">데이터를 불러오는 중입니다...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    fetch('./macro_data.json?t=' + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('updated-at').textContent = `Updated: ${data.updated_at}`;
+        const tbody = document.getElementById('table-body');
+        if (!data.us_indicators || data.us_indicators.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="color:#fb7185; text-align:center;">Actions에서 Update Macro Data를 1회 실행해 주세요.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = data.us_indicators.map(item => {
+          const diffClass = item.direction === 'up' ? 'diff-up' : (item.direction === 'down' ? 'diff-down' : 'diff-flat');
+          const arrow = item.direction === 'up' ? '▲ ' : (item.direction === 'down' ? '▼ ' : '■ ');
+          return `
+            <tr>
+              <td><span class="ind-name">${item.name}</span><span class="ind-sub">${item.series_id}</span></td>
+              <td><span class="cat-badge">${item.category}</span></td>
+              <td style="color:#999;">${item.period}</td>
+              <td class="num" style="color:#a3a3a3;">${item.prev}</td>
+              <td class="num latest-val">${item.latest}</td>
+              <td class="num"><span class="diff-badge ${diffClass}">${arrow}${item.diff}</span></td>
+            </tr>
+          `;
+        }).join('');
+      })
+      .catch(() => {
+        document.getElementById('updated-at').textContent = '데이터 로드 실패';
+      });
+  </script>
+</body>
+</html>
