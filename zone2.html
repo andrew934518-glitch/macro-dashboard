@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zone 2 - Macro & KRX Charts</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #191919;
+      color: #e6e6e6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 8px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+    .updated {
+      font-size: 11px;
+      color: #888;
+    }
+    .filters button {
+      background: #252525;
+      color: #aaa;
+      border: 1px solid #333;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+    .filters button.active {
+      background: #373737;
+      color: #fff;
+      border-color: #555;
+      font-weight: 600;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background-color: #202020;
+      border: 1px solid #2e2e2e;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #d4d4d4;
+    }
+    .card-val {
+      font-size: 12px;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+    .canvas-wrap {
+      position: relative;
+      height: 230px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span class="updated" id="updated-at">Loading macro_data.json...</span>
+    <div class="filters">
+      <button onclick="setRange(65, this)">3M</button>
+      <button onclick="setRange(130, this)">6M</button>
+      <button class="active" onclick="setRange(252, this)">1Y</button>
+      <button onclick="setRange(9999, this)">2Y</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- 차트 1: 연준 순유동성 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">1. 연준 순유동성 (Fed Net Liquidity, $T)</span>
+        <span class="card-val" id="val-liq">-</span>
+      </div>
+      <div class="canvas-wrap"><canvas id="chart-liq"></canvas></div>
+    </div>
+
+    <!-- 차트 2: 미 국채 금리 및 장단기 금리차 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">2. 미 국채 10Y · 2Y 및 스프레드 (%)</span>
+        <span class="card-val" id="val-rates">-</span>
+      </div>
+      <div class="canvas-wrap"><canvas id="chart-rates"></canvas></div>
+    </div>
+
+    <!-- 차트 3: 실질금리(TIPS) · 기대인플레(BEI) · HY 스프레드 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">3. 실질금리(TIPS) · BEI · HY 스프레드 (%)</span>
+        <span class="card-val" id="val-credit">-</span>
+      </div>
+      <div class="canvas-wrap"><canvas id="chart-credit"></canvas></div>
+    </div>
+
+    <!-- 차트 4: 코스피 & 코스닥 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">4. KOSPI & KOSDAQ 지수</span>
+        <span class="card-val" id="val-krx">-</span>
+      </div>
+      <div class="canvas-wrap"><canvas id="chart-krx"></canvas></div>
+    </div>
+  </div>
+
+  <script>
+    let rawData = null;
+    let charts = {};
+    let currentDays = 252;
+
+    const commonOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          labels: { color: '#a3a3a3', boxWidth: 10, font: { size: 11 } }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: '#737373', maxTicksLimit: 6, font: { size: 10 } },
+          grid: { color: '#2a2a2a' }
+        },
+        y: {
+          ticks: { color: '#888', font: { size: 10 } },
+          grid: { color: '#2a2a2a' }
+        }
+      }
+    };
+
+    function setRange(days, btn) {
+      currentDays = days;
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (rawData) renderAll();
+    }
+
+    function renderAll() {
+      const us = rawData.us_macro.slice(-currentDays);
+      const kr = rawData.kr_index.slice(-currentDays);
+
+      const lastUs = us[us.length - 1];
+      const lastKr = kr[kr.length - 1];
+
+      document.getElementById('val-liq').textContent = `$${lastUs.net_liq}T`;
+      document.getElementById('val-rates').textContent = `10Y ${lastUs.dgs10}% | Spr ${lastUs.spread}%`;
+      document.getElementById('val-credit').textContent = `TIPS ${lastUs.tips10}% | HY ${lastUs.hy_spread}%`;
+      document.getElementById('val-krx').textContent = `KP ${lastKr.kospi} | KQ ${lastKr.kosdaq}`;
+
+      Object.values(charts).forEach(c => c.destroy());
+
+      // 1. 순유동성
+      charts.liq = new Chart(document.getElementById('chart-liq'), {
+        type: 'line',
+        data: {
+          labels: us.map(d => d.date),
+          datasets: [{
+            label: 'Net Liquidity ($T)',
+            data: us.map(d => d.net_liq),
+            borderColor: '#38bdf8',
+            backgroundColor: 'rgba(56, 189, 248, 0.12)',
+            borderWidth: 1.8,
+            pointRadius: 0,
+            fill: true,
+            tension: 0.2
+          }]
+        },
+        options: commonOptions
+      });
+
+      // 2. 국채 금리 & 스프레드
+      charts.rates = new Chart(document.getElementById('chart-rates'), {
+        type: 'line',
+        data: {
+          labels: us.map(d => d.date),
+          datasets: [
+            { label: 'US 10Y', data: us.map(d => d.dgs10), borderColor: '#f59e0b', borderWidth: 1.8, pointRadius: 0, yAxisID: 'y' },
+            { label: 'US 2Y', data: us.map(d => d.dgs2), borderColor: '#a78bfa', borderWidth: 1.5, pointRadius: 0, yAxisID: 'y' },
+            { label: '10Y-2Y Spread', data: us.map(d => d.spread), borderColor: '#10b981', borderWidth: 1.4, borderDash: [3, 3], pointRadius: 0, yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          ...commonOptions,
+          scales: {
+            ...commonOptions.scales,
+            y1: { position: 'right', ticks: { color: '#10b981', font: { size: 10 } }, grid: { drawOnChartArea: false } }
+          }
+        }
+      });
+
+      // 3. TIPS, BEI, HY
+      charts.credit = new Chart(document.getElementById('chart-credit'), {
+        type: 'line',
+        data: {
+          labels: us.map(d => d.date),
+          datasets: [
+            { label: '10Y TIPS (실질)', data: us.map(d => d.tips10), borderColor: '#38bdf8', borderWidth: 1.8, pointRadius: 0, yAxisID: 'y' },
+            { label: '10Y BEI (기대물가)', data: us.map(d => d.bei10), borderColor: '#fbbf24', borderWidth: 1.5, pointRadius: 0, yAxisID: 'y' },
+            { label: 'HY Spread', data: us.map(d => d.hy_spread), borderColor: '#f43f5e', borderWidth: 1.6, pointRadius: 0, yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          ...commonOptions,
+          scales: {
+            ...commonOptions.scales,
+            y1: { position: 'right', ticks: { color: '#f43f5e', font: { size: 10 } }, grid: { drawOnChartArea: false } }
+          }
+        }
+      });
+
+      // 4. KOSPI & KOSDAQ
+      charts.krx = new Chart(document.getElementById('chart-krx'), {
+        type: 'line',
+        data: {
+          labels: kr.map(d => d.date),
+          datasets: [
+            { label: 'KOSPI', data: kr.map(d => d.kospi), borderColor: '#f43f5e', borderWidth: 1.8, pointRadius: 0, yAxisID: 'y' },
+            { label: 'KOSDAQ', data: kr.map(d => d.kosdaq), borderColor: '#38bdf8', borderWidth: 1.6, pointRadius: 0, yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          ...commonOptions,
+          scales: {
+            ...commonOptions.scales,
+            y1: { position: 'right', ticks: { color: '#38bdf8', font: { size: 10 } }, grid: { drawOnChartArea: false } }
+          }
+        }
+      });
+    }
+
+    fetch('./macro_data.json?t=' + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        rawData = data;
+        document.getElementById('updated-at').textContent = `Updated: ${data.updated_at}`;
+        renderAll();
+      })
+      .catch(err => {
+        document.getElementById('updated-at').textContent = 'macro_data.json 로드 실패 (Actions 실행 필요)';
+      });
+  </script>
+</body>
+</html>
