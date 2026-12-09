@@ -150,3 +150,10 @@ output = {
     "updated_at": datetime.now(kst).strftime("%Y-%m-%d %H:%M KST"),
     "us_macro": us_records,
     "us_indicators": us_indicators,
+    "kr_index": kr_records,
+}
+
+with open("macro_data.json", "w", encoding="utf-8") as f:
+    json.dump(output, f, ensure_ascii=False, indent=2)
+
+print("Successfully generated macro_data.json with us_indicators")
