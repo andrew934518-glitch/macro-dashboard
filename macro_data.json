@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 20:30 KST",
+  "updated_at": "2026-12-09 20:50 KST",
   "us_macro": [
     {
       "date": "2024-12-11",
@@ -9,7 +9,10 @@
       "spread": 0.11,
       "tips10": 1.96,
       "bei10": 2.3,
-      "hy_spread": 2.64
+      "hy_spread": 2.64,
+      "us_rate": 4.75,
+      "kr_rate": 3.0,
+      "policy_diff": 1.75
     },
     {
       "date": "2024-12-12",
@@ -19,7 +22,10 @@
       "spread": 0.14,
       "tips10": 2.0,
       "bei10": 2.32,
-      "hy_spread": 2.66
+      "hy_spread": 2.66,
+      "us_rate": 4.75,
+      "kr_rate": 3.0,
+      "policy_diff": 1.75
     },
     {
       "date": "2024-12-13",
@@ -29,7 +35,36 @@
       "spread": 0.15,
       "tips10": 2.07,
       "bei10": 2.33,
-      "hy_spread": 2.68
+      "hy_spread": 2.68,
+      "us_rate": 4.75,
+      "kr_rate": 3.0,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2024-12-14",
+      "net_liq": 5.987,
+      "dgs10": 4.4,
+      "dgs2": 4.25,
+      "spread": 0.15,
+      "tips10": 2.07,
+      "bei10": 2.33,
+      "hy_spread": 2.68,
+      "us_rate": 4.75,
+      "kr_rate": 3.0,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2024-12-15",
+      "net_liq": 5.987,
+      "dgs10": 4.4,
+      "dgs2": 4.25,
+      "spread": 0.15,
+      "tips10": 2.07,
+      "bei10": 2.33,
+      "hy_spread": 2.68,
+      "us_rate": 4.75,
+      "kr_rate": 3.0,
+      "policy_diff": 1.75
     },
     {
       "date": "2024-12-16",
@@ -39,7 +74,10 @@
       "spread": 0.14,
       "tips10": 2.07,
       "bei10": 2.32,
-      "hy_spread": 2.69
+      "hy_spread": 2.69,
+      "us_rate": 4.75,
+      "kr_rate": 3.0,
+      "policy_diff": 1.75
     },
     {
       "date": "2024-12-17",
@@ -49,7 +87,10 @@
       "spread": 0.15,
       "tips10": 2.09,
       "bei10": 2.31,
-      "hy_spread": 2.75
+      "hy_spread": 2.75,
+      "us_rate": 4.75,
+      "kr_rate": 3.0,
+      "policy_diff": 1.75
     },
     {
       "date": "2024-12-18",
@@ -59,7 +100,10 @@
       "spread": 0.15,
       "tips10": 2.18,
       "bei10": 2.32,
-      "hy_spread": 2.73
+      "hy_spread": 2.73,
+      "us_rate": 4.75,
+      "kr_rate": 3.0,
+      "policy_diff": 1.75
     },
     {
       "date": "2024-12-19",
@@ -69,7 +113,10 @@
       "spread": 0.25,
       "tips10": 2.28,
       "bei10": 2.29,
-      "hy_spread": 2.91
+      "hy_spread": 2.91,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2024-12-20",
@@ -79,7 +126,36 @@
       "spread": 0.22,
       "tips10": 2.23,
       "bei10": 2.29,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2024-12-21",
+      "net_liq": 6.023,
+      "dgs10": 4.52,
+      "dgs2": 4.3,
+      "spread": 0.22,
+      "tips10": 2.23,
+      "bei10": 2.29,
+      "hy_spread": 2.86,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2024-12-22",
+      "net_liq": 6.023,
+      "dgs10": 4.52,
+      "dgs2": 4.3,
+      "spread": 0.22,
+      "tips10": 2.23,
+      "bei10": 2.29,
+      "hy_spread": 2.86,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2024-12-23",
@@ -89,7 +165,10 @@
       "spread": 0.29,
       "tips10": 2.27,
       "bei10": 2.32,
-      "hy_spread": 2.85
+      "hy_spread": 2.85,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2024-12-24",
@@ -99,7 +178,10 @@
       "spread": 0.3,
       "tips10": 2.24,
       "bei10": 2.35,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2024-12-25",
@@ -109,7 +191,10 @@
       "spread": 0.3,
       "tips10": 2.24,
       "bei10": 2.35,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2024-12-26",
@@ -119,7 +204,10 @@
       "spread": 0.28,
       "tips10": 2.23,
       "bei10": 2.35,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2024-12-27",
@@ -129,7 +217,36 @@
       "spread": 0.31,
       "tips10": 2.28,
       "bei10": 2.34,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2024-12-28",
+      "net_liq": 5.852,
+      "dgs10": 4.62,
+      "dgs2": 4.31,
+      "spread": 0.31,
+      "tips10": 2.28,
+      "bei10": 2.34,
+      "hy_spread": 2.84,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2024-12-29",
+      "net_liq": 5.852,
+      "dgs10": 4.62,
+      "dgs2": 4.31,
+      "spread": 0.31,
+      "tips10": 2.28,
+      "bei10": 2.34,
+      "hy_spread": 2.84,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2024-12-30",
@@ -139,7 +256,10 @@
       "spread": 0.31,
       "tips10": 2.24,
       "bei10": 2.31,
-      "hy_spread": 2.94
+      "hy_spread": 2.94,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2024-12-31",
@@ -149,7 +269,10 @@
       "spread": 0.33,
       "tips10": 2.24,
       "bei10": 2.34,
-      "hy_spread": 2.92
+      "hy_spread": 2.92,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-01",
@@ -159,7 +282,10 @@
       "spread": 0.33,
       "tips10": 2.24,
       "bei10": 2.34,
-      "hy_spread": 2.92
+      "hy_spread": 2.92,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-02",
@@ -169,7 +295,10 @@
       "spread": 0.32,
       "tips10": 2.23,
       "bei10": 2.34,
-      "hy_spread": 2.88
+      "hy_spread": 2.88,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-03",
@@ -179,7 +308,36 @@
       "spread": 0.32,
       "tips10": 2.26,
       "bei10": 2.34,
-      "hy_spread": 2.81
+      "hy_spread": 2.81,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-01-04",
+      "net_liq": 5.895,
+      "dgs10": 4.6,
+      "dgs2": 4.28,
+      "spread": 0.32,
+      "tips10": 2.26,
+      "bei10": 2.34,
+      "hy_spread": 2.81,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-01-05",
+      "net_liq": 5.895,
+      "dgs10": 4.6,
+      "dgs2": 4.28,
+      "spread": 0.32,
+      "tips10": 2.26,
+      "bei10": 2.34,
+      "hy_spread": 2.81,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-06",
@@ -189,7 +347,10 @@
       "spread": 0.34,
       "tips10": 2.28,
       "bei10": 2.34,
-      "hy_spread": 2.76
+      "hy_spread": 2.76,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-07",
@@ -199,7 +360,10 @@
       "spread": 0.37,
       "tips10": 2.29,
       "bei10": 2.38,
-      "hy_spread": 2.79
+      "hy_spread": 2.79,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-08",
@@ -209,7 +373,10 @@
       "spread": 0.39,
       "tips10": 2.27,
       "bei10": 2.4,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-09",
@@ -219,7 +386,10 @@
       "spread": 0.41,
       "tips10": 2.29,
       "bei10": 2.39,
-      "hy_spread": 2.82
+      "hy_spread": 2.82,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-10",
@@ -229,7 +399,36 @@
       "spread": 0.37,
       "tips10": 2.34,
       "bei10": 2.43,
-      "hy_spread": 2.81
+      "hy_spread": 2.81,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-01-11",
+      "net_liq": 6.022,
+      "dgs10": 4.77,
+      "dgs2": 4.4,
+      "spread": 0.37,
+      "tips10": 2.34,
+      "bei10": 2.43,
+      "hy_spread": 2.81,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-01-12",
+      "net_liq": 6.022,
+      "dgs10": 4.77,
+      "dgs2": 4.4,
+      "spread": 0.37,
+      "tips10": 2.34,
+      "bei10": 2.43,
+      "hy_spread": 2.81,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-13",
@@ -239,7 +438,10 @@
       "spread": 0.39,
       "tips10": 2.34,
       "bei10": 2.45,
-      "hy_spread": 2.85
+      "hy_spread": 2.85,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-14",
@@ -249,7 +451,10 @@
       "spread": 0.41,
       "tips10": 2.34,
       "bei10": 2.44,
-      "hy_spread": 2.8
+      "hy_spread": 2.8,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-15",
@@ -259,7 +464,10 @@
       "spread": 0.39,
       "tips10": 2.24,
       "bei10": 2.42,
-      "hy_spread": 2.72
+      "hy_spread": 2.72,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-16",
@@ -269,7 +477,10 @@
       "spread": 0.38,
       "tips10": 2.19,
       "bei10": 2.42,
-      "hy_spread": 2.73
+      "hy_spread": 2.73,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-17",
@@ -279,7 +490,36 @@
       "spread": 0.34,
       "tips10": 2.2,
       "bei10": 2.41,
-      "hy_spread": 2.64
+      "hy_spread": 2.64,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-01-18",
+      "net_liq": 6.075,
+      "dgs10": 4.61,
+      "dgs2": 4.27,
+      "spread": 0.34,
+      "tips10": 2.2,
+      "bei10": 2.41,
+      "hy_spread": 2.64,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-01-19",
+      "net_liq": 6.075,
+      "dgs10": 4.61,
+      "dgs2": 4.27,
+      "spread": 0.34,
+      "tips10": 2.2,
+      "bei10": 2.41,
+      "hy_spread": 2.64,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-20",
@@ -289,7 +529,10 @@
       "spread": 0.34,
       "tips10": 2.2,
       "bei10": 2.41,
-      "hy_spread": 2.64
+      "hy_spread": 2.64,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-21",
@@ -299,7 +542,10 @@
       "spread": 0.28,
       "tips10": 2.19,
       "bei10": 2.38,
-      "hy_spread": 2.61
+      "hy_spread": 2.61,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-22",
@@ -309,7 +555,10 @@
       "spread": 0.31,
       "tips10": 2.2,
       "bei10": 2.4,
-      "hy_spread": 2.59
+      "hy_spread": 2.59,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-23",
@@ -319,7 +568,10 @@
       "spread": 0.36,
       "tips10": 2.23,
       "bei10": 2.42,
-      "hy_spread": 2.61
+      "hy_spread": 2.61,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-24",
@@ -329,7 +581,36 @@
       "spread": 0.36,
       "tips10": 2.2,
       "bei10": 2.43,
-      "hy_spread": 2.6
+      "hy_spread": 2.6,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-01-25",
+      "net_liq": 6.05,
+      "dgs10": 4.63,
+      "dgs2": 4.27,
+      "spread": 0.36,
+      "tips10": 2.2,
+      "bei10": 2.43,
+      "hy_spread": 2.6,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-01-26",
+      "net_liq": 6.05,
+      "dgs10": 4.63,
+      "dgs2": 4.27,
+      "spread": 0.36,
+      "tips10": 2.2,
+      "bei10": 2.43,
+      "hy_spread": 2.6,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-27",
@@ -339,7 +620,10 @@
       "spread": 0.36,
       "tips10": 2.13,
       "bei10": 2.4,
-      "hy_spread": 2.66
+      "hy_spread": 2.66,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-28",
@@ -349,7 +633,10 @@
       "spread": 0.36,
       "tips10": 2.13,
       "bei10": 2.42,
-      "hy_spread": 2.66
+      "hy_spread": 2.66,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-29",
@@ -359,7 +646,10 @@
       "spread": 0.34,
       "tips10": 2.15,
       "bei10": 2.4,
-      "hy_spread": 2.68
+      "hy_spread": 2.68,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-30",
@@ -369,7 +659,10 @@
       "spread": 0.34,
       "tips10": 2.14,
       "bei10": 2.38,
-      "hy_spread": 2.67
+      "hy_spread": 2.67,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-01-31",
@@ -379,7 +672,36 @@
       "spread": 0.36,
       "tips10": 2.16,
       "bei10": 2.42,
-      "hy_spread": 2.68
+      "hy_spread": 2.68,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-02-01",
+      "net_liq": 5.846,
+      "dgs10": 4.58,
+      "dgs2": 4.22,
+      "spread": 0.36,
+      "tips10": 2.16,
+      "bei10": 2.42,
+      "hy_spread": 2.68,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-02-02",
+      "net_liq": 5.846,
+      "dgs10": 4.58,
+      "dgs2": 4.22,
+      "spread": 0.36,
+      "tips10": 2.16,
+      "bei10": 2.42,
+      "hy_spread": 2.68,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-03",
@@ -389,7 +711,10 @@
       "spread": 0.28,
       "tips10": 2.09,
       "bei10": 2.45,
-      "hy_spread": 2.73
+      "hy_spread": 2.73,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-04",
@@ -399,7 +724,10 @@
       "spread": 0.31,
       "tips10": 2.08,
       "bei10": 2.44,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-05",
@@ -409,7 +737,10 @@
       "spread": 0.26,
       "tips10": 2.01,
       "bei10": 2.42,
-      "hy_spread": 2.69
+      "hy_spread": 2.69,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-06",
@@ -419,7 +750,10 @@
       "spread": 0.24,
       "tips10": 2.03,
       "bei10": 2.42,
-      "hy_spread": 2.66
+      "hy_spread": 2.66,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-07",
@@ -429,7 +763,36 @@
       "spread": 0.2,
       "tips10": 2.07,
       "bei10": 2.42,
-      "hy_spread": 2.67
+      "hy_spread": 2.67,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-02-08",
+      "net_liq": 5.91,
+      "dgs10": 4.49,
+      "dgs2": 4.29,
+      "spread": 0.2,
+      "tips10": 2.07,
+      "bei10": 2.42,
+      "hy_spread": 2.67,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-02-09",
+      "net_liq": 5.91,
+      "dgs10": 4.49,
+      "dgs2": 4.29,
+      "spread": 0.2,
+      "tips10": 2.07,
+      "bei10": 2.42,
+      "hy_spread": 2.67,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-10",
@@ -439,7 +802,10 @@
       "spread": 0.23,
       "tips10": 2.07,
       "bei10": 2.44,
-      "hy_spread": 2.66
+      "hy_spread": 2.66,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-11",
@@ -449,7 +815,10 @@
       "spread": 0.25,
       "tips10": 2.08,
       "bei10": 2.46,
-      "hy_spread": 2.66
+      "hy_spread": 2.66,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-12",
@@ -459,7 +828,10 @@
       "spread": 0.26,
       "tips10": 2.16,
       "bei10": 2.46,
-      "hy_spread": 2.65
+      "hy_spread": 2.65,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-13",
@@ -469,7 +841,10 @@
       "spread": 0.21,
       "tips10": 2.08,
       "bei10": 2.44,
-      "hy_spread": 2.65
+      "hy_spread": 2.65,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-14",
@@ -479,7 +854,36 @@
       "spread": 0.21,
       "tips10": 2.04,
       "bei10": 2.43,
-      "hy_spread": 2.62
+      "hy_spread": 2.62,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-02-15",
+      "net_liq": 5.927,
+      "dgs10": 4.47,
+      "dgs2": 4.26,
+      "spread": 0.21,
+      "tips10": 2.04,
+      "bei10": 2.43,
+      "hy_spread": 2.62,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-02-16",
+      "net_liq": 5.927,
+      "dgs10": 4.47,
+      "dgs2": 4.26,
+      "spread": 0.21,
+      "tips10": 2.04,
+      "bei10": 2.43,
+      "hy_spread": 2.62,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-17",
@@ -489,7 +893,10 @@
       "spread": 0.21,
       "tips10": 2.04,
       "bei10": 2.43,
-      "hy_spread": 2.62
+      "hy_spread": 2.62,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-18",
@@ -499,7 +906,10 @@
       "spread": 0.26,
       "tips10": 2.1,
       "bei10": 2.45,
-      "hy_spread": 2.62
+      "hy_spread": 2.62,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-19",
@@ -509,7 +919,10 @@
       "spread": 0.25,
       "tips10": 2.08,
       "bei10": 2.45,
-      "hy_spread": 2.68
+      "hy_spread": 2.68,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-20",
@@ -519,7 +932,10 @@
       "spread": 0.22,
       "tips10": 2.05,
       "bei10": 2.45,
-      "hy_spread": 2.66
+      "hy_spread": 2.66,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-21",
@@ -529,7 +945,36 @@
       "spread": 0.23,
       "tips10": 2.0,
       "bei10": 2.42,
-      "hy_spread": 2.78
+      "hy_spread": 2.78,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-02-22",
+      "net_liq": 5.923,
+      "dgs10": 4.42,
+      "dgs2": 4.19,
+      "spread": 0.23,
+      "tips10": 2.0,
+      "bei10": 2.42,
+      "hy_spread": 2.78,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-02-23",
+      "net_liq": 5.923,
+      "dgs10": 4.42,
+      "dgs2": 4.19,
+      "spread": 0.23,
+      "tips10": 2.0,
+      "bei10": 2.42,
+      "hy_spread": 2.78,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-24",
@@ -539,7 +984,10 @@
       "spread": 0.27,
       "tips10": 1.98,
       "bei10": 2.42,
-      "hy_spread": 2.78
+      "hy_spread": 2.78,
+      "us_rate": 4.5,
+      "kr_rate": 3.0,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-02-25",
@@ -549,7 +997,10 @@
       "spread": 0.23,
       "tips10": 1.92,
       "bei10": 2.38,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-02-26",
@@ -559,7 +1010,10 @@
       "spread": 0.2,
       "tips10": 1.89,
       "bei10": 2.36,
-      "hy_spread": 2.81
+      "hy_spread": 2.81,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-02-27",
@@ -569,7 +1023,10 @@
       "spread": 0.22,
       "tips10": 1.92,
       "bei10": 2.37,
-      "hy_spread": 2.81
+      "hy_spread": 2.81,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-02-28",
@@ -579,7 +1036,36 @@
       "spread": 0.25,
       "tips10": 1.86,
       "bei10": 2.38,
-      "hy_spread": 2.87
+      "hy_spread": 2.87,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-03-01",
+      "net_liq": 5.851,
+      "dgs10": 4.24,
+      "dgs2": 3.99,
+      "spread": 0.25,
+      "tips10": 1.86,
+      "bei10": 2.38,
+      "hy_spread": 2.87,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-03-02",
+      "net_liq": 5.851,
+      "dgs10": 4.24,
+      "dgs2": 3.99,
+      "spread": 0.25,
+      "tips10": 1.86,
+      "bei10": 2.38,
+      "hy_spread": 2.87,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-03",
@@ -589,7 +1075,10 @@
       "spread": 0.2,
       "tips10": 1.8,
       "bei10": 2.36,
-      "hy_spread": 2.94
+      "hy_spread": 2.94,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-04",
@@ -599,7 +1088,10 @@
       "spread": 0.26,
       "tips10": 1.87,
       "bei10": 2.35,
-      "hy_spread": 2.99
+      "hy_spread": 2.99,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-05",
@@ -609,7 +1101,10 @@
       "spread": 0.29,
       "tips10": 1.94,
       "bei10": 2.34,
-      "hy_spread": 2.88
+      "hy_spread": 2.88,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-06",
@@ -619,7 +1114,10 @@
       "spread": 0.33,
       "tips10": 1.95,
       "bei10": 2.34,
-      "hy_spread": 2.99
+      "hy_spread": 2.99,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-07",
@@ -629,7 +1127,36 @@
       "spread": 0.33,
       "tips10": 1.99,
       "bei10": 2.33,
-      "hy_spread": 2.97
+      "hy_spread": 2.97,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-03-08",
+      "net_liq": 6.072,
+      "dgs10": 4.32,
+      "dgs2": 3.99,
+      "spread": 0.33,
+      "tips10": 1.99,
+      "bei10": 2.33,
+      "hy_spread": 2.97,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-03-09",
+      "net_liq": 6.072,
+      "dgs10": 4.32,
+      "dgs2": 3.99,
+      "spread": 0.33,
+      "tips10": 1.99,
+      "bei10": 2.33,
+      "hy_spread": 2.97,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-10",
@@ -639,7 +1166,10 @@
       "spread": 0.33,
       "tips10": 1.91,
       "bei10": 2.31,
-      "hy_spread": 3.16
+      "hy_spread": 3.16,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-11",
@@ -649,7 +1179,10 @@
       "spread": 0.34,
       "tips10": 1.97,
       "bei10": 2.31,
-      "hy_spread": 3.22
+      "hy_spread": 3.22,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-12",
@@ -659,7 +1192,10 @@
       "spread": 0.31,
       "tips10": 1.99,
       "bei10": 2.33,
-      "hy_spread": 3.2
+      "hy_spread": 3.2,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-13",
@@ -669,7 +1205,10 @@
       "spread": 0.33,
       "tips10": 1.98,
       "bei10": 2.29,
-      "hy_spread": 3.4
+      "hy_spread": 3.4,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-14",
@@ -679,7 +1218,36 @@
       "spread": 0.29,
       "tips10": 2.01,
       "bei10": 2.3,
-      "hy_spread": 3.25
+      "hy_spread": 3.25,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-03-15",
+      "net_liq": 6.121,
+      "dgs10": 4.31,
+      "dgs2": 4.02,
+      "spread": 0.29,
+      "tips10": 2.01,
+      "bei10": 2.3,
+      "hy_spread": 3.25,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-03-16",
+      "net_liq": 6.121,
+      "dgs10": 4.31,
+      "dgs2": 4.02,
+      "spread": 0.29,
+      "tips10": 2.01,
+      "bei10": 2.3,
+      "hy_spread": 3.25,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-17",
@@ -689,7 +1257,10 @@
       "spread": 0.25,
       "tips10": 2.02,
       "bei10": 2.29,
-      "hy_spread": 3.18
+      "hy_spread": 3.18,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-18",
@@ -699,7 +1270,10 @@
       "spread": 0.25,
       "tips10": 1.99,
       "bei10": 2.3,
-      "hy_spread": 3.23
+      "hy_spread": 3.23,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-19",
@@ -709,7 +1283,10 @@
       "spread": 0.26,
       "tips10": 1.94,
       "bei10": 2.31,
-      "hy_spread": 3.19
+      "hy_spread": 3.19,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-20",
@@ -719,7 +1296,10 @@
       "spread": 0.29,
       "tips10": 1.93,
       "bei10": 2.31,
-      "hy_spread": 3.17
+      "hy_spread": 3.17,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-21",
@@ -729,7 +1309,36 @@
       "spread": 0.31,
       "tips10": 1.92,
       "bei10": 2.33,
-      "hy_spread": 3.21
+      "hy_spread": 3.21,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-03-22",
+      "net_liq": 6.119,
+      "dgs10": 4.25,
+      "dgs2": 3.94,
+      "spread": 0.31,
+      "tips10": 1.92,
+      "bei10": 2.33,
+      "hy_spread": 3.21,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-03-23",
+      "net_liq": 6.119,
+      "dgs10": 4.25,
+      "dgs2": 3.94,
+      "spread": 0.31,
+      "tips10": 1.92,
+      "bei10": 2.33,
+      "hy_spread": 3.21,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-24",
@@ -739,7 +1348,10 @@
       "spread": 0.3,
       "tips10": 1.98,
       "bei10": 2.36,
-      "hy_spread": 3.05
+      "hy_spread": 3.05,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-25",
@@ -749,7 +1361,10 @@
       "spread": 0.35,
       "tips10": 1.96,
       "bei10": 2.35,
-      "hy_spread": 3.09
+      "hy_spread": 3.09,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-26",
@@ -759,7 +1374,10 @@
       "spread": 0.37,
       "tips10": 1.98,
       "bei10": 2.37,
-      "hy_spread": 3.19
+      "hy_spread": 3.19,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-27",
@@ -769,7 +1387,10 @@
       "spread": 0.41,
       "tips10": 1.99,
       "bei10": 2.39,
-      "hy_spread": 3.27
+      "hy_spread": 3.27,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-28",
@@ -779,7 +1400,36 @@
       "spread": 0.38,
       "tips10": 1.9,
       "bei10": 2.37,
-      "hy_spread": 3.47
+      "hy_spread": 3.47,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-03-29",
+      "net_liq": 6.094,
+      "dgs10": 4.27,
+      "dgs2": 3.89,
+      "spread": 0.38,
+      "tips10": 1.9,
+      "bei10": 2.37,
+      "hy_spread": 3.47,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-03-30",
+      "net_liq": 6.094,
+      "dgs10": 4.27,
+      "dgs2": 3.89,
+      "spread": 0.38,
+      "tips10": 1.9,
+      "bei10": 2.37,
+      "hy_spread": 3.47,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-03-31",
@@ -789,7 +1439,10 @@
       "spread": 0.34,
       "tips10": 1.85,
       "bei10": 2.38,
-      "hy_spread": 3.55
+      "hy_spread": 3.55,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-01",
@@ -799,7 +1452,10 @@
       "spread": 0.3,
       "tips10": 1.84,
       "bei10": 2.33,
-      "hy_spread": 3.5
+      "hy_spread": 3.5,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-02",
@@ -809,7 +1465,10 @@
       "spread": 0.29,
       "tips10": 1.88,
       "bei10": 2.32,
-      "hy_spread": 3.42
+      "hy_spread": 3.42,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-03",
@@ -819,7 +1478,10 @@
       "spread": 0.35,
       "tips10": 1.78,
       "bei10": 2.28,
-      "hy_spread": 4.01
+      "hy_spread": 4.01,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-04",
@@ -829,7 +1491,36 @@
       "spread": 0.33,
       "tips10": 1.83,
       "bei10": 2.18,
-      "hy_spread": 4.45
+      "hy_spread": 4.45,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-04-05",
+      "net_liq": 6.226,
+      "dgs10": 4.01,
+      "dgs2": 3.68,
+      "spread": 0.33,
+      "tips10": 1.83,
+      "bei10": 2.18,
+      "hy_spread": 4.45,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-04-06",
+      "net_liq": 6.226,
+      "dgs10": 4.01,
+      "dgs2": 3.68,
+      "spread": 0.33,
+      "tips10": 1.83,
+      "bei10": 2.18,
+      "hy_spread": 4.45,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-07",
@@ -839,7 +1530,10 @@
       "spread": 0.42,
       "tips10": 1.96,
       "bei10": 2.19,
-      "hy_spread": 4.61
+      "hy_spread": 4.61,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-08",
@@ -849,7 +1543,10 @@
       "spread": 0.55,
       "tips10": 2.04,
       "bei10": 2.22,
-      "hy_spread": 4.57
+      "hy_spread": 4.57,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-09",
@@ -859,7 +1556,10 @@
       "spread": 0.43,
       "tips10": 2.07,
       "bei10": 2.27,
-      "hy_spread": 4.37
+      "hy_spread": 4.37,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-10",
@@ -869,7 +1569,10 @@
       "spread": 0.56,
       "tips10": 2.21,
       "bei10": 2.19,
-      "hy_spread": 4.42
+      "hy_spread": 4.42,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-11",
@@ -879,7 +1582,36 @@
       "spread": 0.52,
       "tips10": 2.28,
       "bei10": 2.2,
-      "hy_spread": 4.26
+      "hy_spread": 4.26,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-04-12",
+      "net_liq": 6.323,
+      "dgs10": 4.48,
+      "dgs2": 3.96,
+      "spread": 0.52,
+      "tips10": 2.28,
+      "bei10": 2.2,
+      "hy_spread": 4.26,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-04-13",
+      "net_liq": 6.323,
+      "dgs10": 4.48,
+      "dgs2": 3.96,
+      "spread": 0.52,
+      "tips10": 2.28,
+      "bei10": 2.2,
+      "hy_spread": 4.26,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-14",
@@ -889,7 +1621,10 @@
       "spread": 0.54,
       "tips10": 2.15,
       "bei10": 2.23,
-      "hy_spread": 4.14
+      "hy_spread": 4.14,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-15",
@@ -899,7 +1634,10 @@
       "spread": 0.51,
       "tips10": 2.16,
       "bei10": 2.19,
-      "hy_spread": 4.09
+      "hy_spread": 4.09,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-16",
@@ -909,7 +1647,10 @@
       "spread": 0.52,
       "tips10": 2.12,
       "bei10": 2.17,
-      "hy_spread": 4.16
+      "hy_spread": 4.16,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-17",
@@ -919,7 +1660,49 @@
       "spread": 0.53,
       "tips10": 2.11,
       "bei10": 2.23,
-      "hy_spread": 4.02
+      "hy_spread": 4.02,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-04-18",
+      "net_liq": 6.246,
+      "dgs10": 4.34,
+      "dgs2": 3.81,
+      "spread": 0.53,
+      "tips10": 2.11,
+      "bei10": 2.23,
+      "hy_spread": 4.02,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-04-19",
+      "net_liq": 6.246,
+      "dgs10": 4.34,
+      "dgs2": 3.81,
+      "spread": 0.53,
+      "tips10": 2.11,
+      "bei10": 2.23,
+      "hy_spread": 4.02,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-04-20",
+      "net_liq": 6.246,
+      "dgs10": 4.34,
+      "dgs2": 3.81,
+      "spread": 0.53,
+      "tips10": 2.11,
+      "bei10": 2.23,
+      "hy_spread": 4.02,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-21",
@@ -929,7 +1712,10 @@
       "spread": 0.67,
       "tips10": 2.2,
       "bei10": 2.22,
-      "hy_spread": 4.16
+      "hy_spread": 4.16,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-22",
@@ -939,7 +1725,10 @@
       "spread": 0.65,
       "tips10": 2.14,
       "bei10": 2.27,
-      "hy_spread": 3.99
+      "hy_spread": 3.99,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-23",
@@ -949,7 +1738,10 @@
       "spread": 0.59,
       "tips10": 2.11,
       "bei10": 2.29,
-      "hy_spread": 3.75
+      "hy_spread": 3.75,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-24",
@@ -959,7 +1751,10 @@
       "spread": 0.55,
       "tips10": 2.02,
       "bei10": 2.3,
-      "hy_spread": 3.73
+      "hy_spread": 3.73,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-25",
@@ -969,7 +1764,36 @@
       "spread": 0.55,
       "tips10": 2.02,
       "bei10": 2.27,
-      "hy_spread": 3.67
+      "hy_spread": 3.67,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-04-26",
+      "net_liq": 6.026,
+      "dgs10": 4.29,
+      "dgs2": 3.74,
+      "spread": 0.55,
+      "tips10": 2.02,
+      "bei10": 2.27,
+      "hy_spread": 3.67,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-04-27",
+      "net_liq": 6.026,
+      "dgs10": 4.29,
+      "dgs2": 3.74,
+      "spread": 0.55,
+      "tips10": 2.02,
+      "bei10": 2.27,
+      "hy_spread": 3.67,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-28",
@@ -979,7 +1803,10 @@
       "spread": 0.56,
       "tips10": 1.98,
       "bei10": 2.25,
-      "hy_spread": 3.73
+      "hy_spread": 3.73,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-29",
@@ -989,7 +1816,10 @@
       "spread": 0.54,
       "tips10": 1.96,
       "bei10": 2.23,
-      "hy_spread": 3.74
+      "hy_spread": 3.74,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-04-30",
@@ -999,7 +1829,10 @@
       "spread": 0.57,
       "tips10": 1.94,
       "bei10": 2.23,
-      "hy_spread": 3.94
+      "hy_spread": 3.94,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-01",
@@ -1009,7 +1842,10 @@
       "spread": 0.55,
       "tips10": 2.0,
       "bei10": 2.25,
-      "hy_spread": 3.78
+      "hy_spread": 3.78,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-02",
@@ -1019,7 +1855,36 @@
       "spread": 0.5,
       "tips10": 2.06,
       "bei10": 2.27,
-      "hy_spread": 3.6
+      "hy_spread": 3.6,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-05-03",
+      "net_liq": 5.966,
+      "dgs10": 4.33,
+      "dgs2": 3.83,
+      "spread": 0.5,
+      "tips10": 2.06,
+      "bei10": 2.27,
+      "hy_spread": 3.6,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-05-04",
+      "net_liq": 5.966,
+      "dgs10": 4.33,
+      "dgs2": 3.83,
+      "spread": 0.5,
+      "tips10": 2.06,
+      "bei10": 2.27,
+      "hy_spread": 3.6,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-05",
@@ -1029,7 +1894,10 @@
       "spread": 0.53,
       "tips10": 2.08,
       "bei10": 2.28,
-      "hy_spread": 3.6
+      "hy_spread": 3.6,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-06",
@@ -1039,7 +1907,10 @@
       "spread": 0.52,
       "tips10": 2.04,
       "bei10": 2.26,
-      "hy_spread": 3.66
+      "hy_spread": 3.66,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-07",
@@ -1049,7 +1920,10 @@
       "spread": 0.48,
       "tips10": 2.01,
       "bei10": 2.25,
-      "hy_spread": 3.67
+      "hy_spread": 3.67,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-08",
@@ -1059,7 +1933,10 @@
       "spread": 0.47,
       "tips10": 2.08,
       "bei10": 2.29,
-      "hy_spread": 3.51
+      "hy_spread": 3.51,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-09",
@@ -1069,7 +1946,36 @@
       "spread": 0.49,
       "tips10": 2.08,
       "bei10": 2.29,
-      "hy_spread": 3.53
+      "hy_spread": 3.53,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-05-10",
+      "net_liq": 5.985,
+      "dgs10": 4.37,
+      "dgs2": 3.88,
+      "spread": 0.49,
+      "tips10": 2.08,
+      "bei10": 2.29,
+      "hy_spread": 3.53,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-05-11",
+      "net_liq": 5.985,
+      "dgs10": 4.37,
+      "dgs2": 3.88,
+      "spread": 0.49,
+      "tips10": 2.08,
+      "bei10": 2.29,
+      "hy_spread": 3.53,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-12",
@@ -1079,7 +1985,10 @@
       "spread": 0.47,
       "tips10": 2.16,
       "bei10": 2.29,
-      "hy_spread": 3.15
+      "hy_spread": 3.15,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-13",
@@ -1089,7 +1998,10 @@
       "spread": 0.47,
       "tips10": 2.17,
       "bei10": 2.32,
-      "hy_spread": 3.09
+      "hy_spread": 3.09,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-14",
@@ -1099,7 +2011,10 @@
       "spread": 0.48,
       "tips10": 2.16,
       "bei10": 2.37,
-      "hy_spread": 3.1
+      "hy_spread": 3.1,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-15",
@@ -1109,7 +2024,10 @@
       "spread": 0.49,
       "tips10": 2.11,
       "bei10": 2.34,
-      "hy_spread": 3.2
+      "hy_spread": 3.2,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-16",
@@ -1119,7 +2037,36 @@
       "spread": 0.45,
       "tips10": 2.09,
       "bei10": 2.34,
-      "hy_spread": 3.16
+      "hy_spread": 3.16,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-05-17",
+      "net_liq": 6.001,
+      "dgs10": 4.43,
+      "dgs2": 3.98,
+      "spread": 0.45,
+      "tips10": 2.09,
+      "bei10": 2.34,
+      "hy_spread": 3.16,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-05-18",
+      "net_liq": 6.001,
+      "dgs10": 4.43,
+      "dgs2": 3.98,
+      "spread": 0.45,
+      "tips10": 2.09,
+      "bei10": 2.34,
+      "hy_spread": 3.16,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-19",
@@ -1129,7 +2076,10 @@
       "spread": 0.49,
       "tips10": 2.1,
       "bei10": 2.36,
-      "hy_spread": 3.21
+      "hy_spread": 3.21,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-20",
@@ -1139,7 +2089,10 @@
       "spread": 0.51,
       "tips10": 2.13,
       "bei10": 2.35,
-      "hy_spread": 3.2
+      "hy_spread": 3.2,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-21",
@@ -1149,7 +2102,10 @@
       "spread": 0.58,
       "tips10": 2.23,
       "bei10": 2.35,
-      "hy_spread": 3.25
+      "hy_spread": 3.25,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-22",
@@ -1159,7 +2115,10 @@
       "spread": 0.54,
       "tips10": 2.2,
       "bei10": 2.34,
-      "hy_spread": 3.32
+      "hy_spread": 3.32,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-23",
@@ -1169,7 +2128,36 @@
       "spread": 0.51,
       "tips10": 2.18,
       "bei10": 2.33,
-      "hy_spread": 3.4
+      "hy_spread": 3.4,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-05-24",
+      "net_liq": 6.031,
+      "dgs10": 4.51,
+      "dgs2": 4.0,
+      "spread": 0.51,
+      "tips10": 2.18,
+      "bei10": 2.33,
+      "hy_spread": 3.4,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-05-25",
+      "net_liq": 6.031,
+      "dgs10": 4.51,
+      "dgs2": 4.0,
+      "spread": 0.51,
+      "tips10": 2.18,
+      "bei10": 2.33,
+      "hy_spread": 3.4,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-26",
@@ -1179,7 +2167,10 @@
       "spread": 0.51,
       "tips10": 2.18,
       "bei10": 2.33,
-      "hy_spread": 3.4
+      "hy_spread": 3.4,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-27",
@@ -1189,7 +2180,10 @@
       "spread": 0.51,
       "tips10": 2.11,
       "bei10": 2.32,
-      "hy_spread": 3.24
+      "hy_spread": 3.24,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-28",
@@ -1199,7 +2193,10 @@
       "spread": 0.51,
       "tips10": 2.15,
       "bei10": 2.32,
-      "hy_spread": 3.23
+      "hy_spread": 3.23,
+      "us_rate": 4.5,
+      "kr_rate": 2.75,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-05-29",
@@ -1209,7 +2206,10 @@
       "spread": 0.51,
       "tips10": 2.11,
       "bei10": 2.32,
-      "hy_spread": 3.22
+      "hy_spread": 3.22,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-05-30",
@@ -1219,7 +2219,10 @@
       "spread": 0.52,
       "tips10": 2.07,
       "bei10": 2.34,
-      "hy_spread": 3.31
+      "hy_spread": 3.31,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-05-31",
@@ -1229,7 +2232,23 @@
       "spread": 0.52,
       "tips10": 2.07,
       "bei10": 2.34,
-      "hy_spread": 3.32
+      "hy_spread": 3.32,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-06-01",
+      "net_liq": 5.89,
+      "dgs10": 4.41,
+      "dgs2": 3.89,
+      "spread": 0.52,
+      "tips10": 2.07,
+      "bei10": 2.34,
+      "hy_spread": 3.32,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-02",
@@ -1239,7 +2258,10 @@
       "spread": 0.52,
       "tips10": 2.13,
       "bei10": 2.33,
-      "hy_spread": 3.27
+      "hy_spread": 3.27,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-03",
@@ -1249,7 +2271,10 @@
       "spread": 0.5,
       "tips10": 2.14,
       "bei10": 2.32,
-      "hy_spread": 3.19
+      "hy_spread": 3.19,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-04",
@@ -1259,7 +2284,10 @@
       "spread": 0.5,
       "tips10": 2.06,
       "bei10": 2.31,
-      "hy_spread": 3.23
+      "hy_spread": 3.23,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-05",
@@ -1269,7 +2297,10 @@
       "spread": 0.48,
       "tips10": 2.11,
       "bei10": 2.29,
-      "hy_spread": 3.18
+      "hy_spread": 3.18,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-06",
@@ -1279,7 +2310,36 @@
       "spread": 0.47,
       "tips10": 2.2,
       "bei10": 2.31,
-      "hy_spread": 3.09
+      "hy_spread": 3.09,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-06-07",
+      "net_liq": 6.145,
+      "dgs10": 4.51,
+      "dgs2": 4.04,
+      "spread": 0.47,
+      "tips10": 2.2,
+      "bei10": 2.31,
+      "hy_spread": 3.09,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-06-08",
+      "net_liq": 6.145,
+      "dgs10": 4.51,
+      "dgs2": 4.04,
+      "spread": 0.47,
+      "tips10": 2.2,
+      "bei10": 2.31,
+      "hy_spread": 3.09,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-09",
@@ -1289,7 +2349,10 @@
       "spread": 0.48,
       "tips10": 2.18,
       "bei10": 2.31,
-      "hy_spread": 3.12
+      "hy_spread": 3.12,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-10",
@@ -1299,7 +2362,10 @@
       "spread": 0.46,
       "tips10": 2.18,
       "bei10": 2.29,
-      "hy_spread": 3.12
+      "hy_spread": 3.12,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-11",
@@ -1309,7 +2375,10 @@
       "spread": 0.47,
       "tips10": 2.14,
       "bei10": 2.27,
-      "hy_spread": 3.12
+      "hy_spread": 3.12,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-12",
@@ -1319,7 +2388,10 @@
       "spread": 0.46,
       "tips10": 2.11,
       "bei10": 2.25,
-      "hy_spread": 3.17
+      "hy_spread": 3.17,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-13",
@@ -1329,7 +2401,36 @@
       "spread": 0.45,
       "tips10": 2.13,
       "bei10": 2.28,
-      "hy_spread": 3.18
+      "hy_spread": 3.18,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-06-14",
+      "net_liq": 6.176,
+      "dgs10": 4.41,
+      "dgs2": 3.96,
+      "spread": 0.45,
+      "tips10": 2.13,
+      "bei10": 2.28,
+      "hy_spread": 3.18,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-06-15",
+      "net_liq": 6.176,
+      "dgs10": 4.41,
+      "dgs2": 3.96,
+      "spread": 0.45,
+      "tips10": 2.13,
+      "bei10": 2.28,
+      "hy_spread": 3.18,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-16",
@@ -1339,7 +2440,10 @@
       "spread": 0.49,
       "tips10": 2.16,
       "bei10": 2.3,
-      "hy_spread": 3.1
+      "hy_spread": 3.1,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-17",
@@ -1349,7 +2453,10 @@
       "spread": 0.45,
       "tips10": 2.08,
       "bei10": 2.31,
-      "hy_spread": 3.17
+      "hy_spread": 3.17,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-18",
@@ -1359,7 +2466,10 @@
       "spread": 0.44,
       "tips10": 2.07,
       "bei10": 2.31,
-      "hy_spread": 3.16
+      "hy_spread": 3.16,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-19",
@@ -1369,7 +2479,10 @@
       "spread": 0.44,
       "tips10": 2.07,
       "bei10": 2.31,
-      "hy_spread": 3.16
+      "hy_spread": 3.16,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-20",
@@ -1379,7 +2492,36 @@
       "spread": 0.48,
       "tips10": 2.05,
       "bei10": 2.33,
-      "hy_spread": 3.13
+      "hy_spread": 3.13,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-06-21",
+      "net_liq": 6.205,
+      "dgs10": 4.38,
+      "dgs2": 3.9,
+      "spread": 0.48,
+      "tips10": 2.05,
+      "bei10": 2.33,
+      "hy_spread": 3.13,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-06-22",
+      "net_liq": 6.205,
+      "dgs10": 4.38,
+      "dgs2": 3.9,
+      "spread": 0.48,
+      "tips10": 2.05,
+      "bei10": 2.33,
+      "hy_spread": 3.13,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-23",
@@ -1389,7 +2531,10 @@
       "spread": 0.5,
       "tips10": 2.04,
       "bei10": 2.3,
-      "hy_spread": 3.12
+      "hy_spread": 3.12,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-24",
@@ -1399,7 +2544,10 @@
       "spread": 0.55,
       "tips10": 2.01,
       "bei10": 2.29,
-      "hy_spread": 3.06
+      "hy_spread": 3.06,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-25",
@@ -1409,7 +2557,10 @@
       "spread": 0.55,
       "tips10": 2.01,
       "bei10": 2.28,
-      "hy_spread": 3.04
+      "hy_spread": 3.04,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-26",
@@ -1419,7 +2570,10 @@
       "spread": 0.56,
       "tips10": 1.98,
       "bei10": 2.28,
-      "hy_spread": 3.04
+      "hy_spread": 3.04,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-27",
@@ -1429,7 +2583,36 @@
       "spread": 0.56,
       "tips10": 2.0,
       "bei10": 2.29,
-      "hy_spread": 3.02
+      "hy_spread": 3.02,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-06-28",
+      "net_liq": 6.012,
+      "dgs10": 4.29,
+      "dgs2": 3.73,
+      "spread": 0.56,
+      "tips10": 2.0,
+      "bei10": 2.29,
+      "hy_spread": 3.02,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-06-29",
+      "net_liq": 6.012,
+      "dgs10": 4.29,
+      "dgs2": 3.73,
+      "spread": 0.56,
+      "tips10": 2.0,
+      "bei10": 2.29,
+      "hy_spread": 3.02,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-06-30",
@@ -1439,7 +2622,10 @@
       "spread": 0.52,
       "tips10": 1.95,
       "bei10": 2.29,
-      "hy_spread": 2.96
+      "hy_spread": 2.96,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-01",
@@ -1449,7 +2635,10 @@
       "spread": 0.48,
       "tips10": 1.97,
       "bei10": 2.29,
-      "hy_spread": 2.91
+      "hy_spread": 2.91,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-02",
@@ -1459,7 +2648,10 @@
       "spread": 0.52,
       "tips10": 2.0,
       "bei10": 2.3,
-      "hy_spread": 2.88
+      "hy_spread": 2.88,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-03",
@@ -1469,7 +2661,10 @@
       "spread": 0.47,
       "tips10": 2.02,
       "bei10": 2.33,
-      "hy_spread": 2.8
+      "hy_spread": 2.8,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-04",
@@ -1479,7 +2674,36 @@
       "spread": 0.47,
       "tips10": 2.02,
       "bei10": 2.33,
-      "hy_spread": 2.8
+      "hy_spread": 2.8,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-07-05",
+      "net_liq": 6.085,
+      "dgs10": 4.35,
+      "dgs2": 3.88,
+      "spread": 0.47,
+      "tips10": 2.02,
+      "bei10": 2.33,
+      "hy_spread": 2.8,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-07-06",
+      "net_liq": 6.085,
+      "dgs10": 4.35,
+      "dgs2": 3.88,
+      "spread": 0.47,
+      "tips10": 2.02,
+      "bei10": 2.33,
+      "hy_spread": 2.8,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-07",
@@ -1489,7 +2713,10 @@
       "spread": 0.5,
       "tips10": 2.05,
       "bei10": 2.35,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-08",
@@ -1499,7 +2726,10 @@
       "spread": 0.52,
       "tips10": 2.07,
       "bei10": 2.35,
-      "hy_spread": 2.92
+      "hy_spread": 2.92,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-09",
@@ -1509,7 +2739,10 @@
       "spread": 0.48,
       "tips10": 2.01,
       "bei10": 2.33,
-      "hy_spread": 2.94
+      "hy_spread": 2.94,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-10",
@@ -1519,7 +2752,10 @@
       "spread": 0.49,
       "tips10": 2.01,
       "bei10": 2.34,
-      "hy_spread": 2.92
+      "hy_spread": 2.92,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-11",
@@ -1529,7 +2765,36 @@
       "spread": 0.53,
       "tips10": 2.06,
       "bei10": 2.37,
-      "hy_spread": 2.97
+      "hy_spread": 2.97,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-07-12",
+      "net_liq": 6.16,
+      "dgs10": 4.43,
+      "dgs2": 3.9,
+      "spread": 0.53,
+      "tips10": 2.06,
+      "bei10": 2.37,
+      "hy_spread": 2.97,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-07-13",
+      "net_liq": 6.16,
+      "dgs10": 4.43,
+      "dgs2": 3.9,
+      "spread": 0.53,
+      "tips10": 2.06,
+      "bei10": 2.37,
+      "hy_spread": 2.97,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-14",
@@ -1539,7 +2804,10 @@
       "spread": 0.53,
       "tips10": 2.04,
       "bei10": 2.39,
-      "hy_spread": 2.95
+      "hy_spread": 2.95,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-15",
@@ -1549,7 +2817,10 @@
       "spread": 0.55,
       "tips10": 2.09,
       "bei10": 2.41,
-      "hy_spread": 2.95
+      "hy_spread": 2.95,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-16",
@@ -1559,7 +2830,10 @@
       "spread": 0.58,
       "tips10": 2.05,
       "bei10": 2.41,
-      "hy_spread": 3.0
+      "hy_spread": 3.0,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-17",
@@ -1569,7 +2843,10 @@
       "spread": 0.56,
       "tips10": 2.04,
       "bei10": 2.43,
-      "hy_spread": 2.91
+      "hy_spread": 2.91,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-18",
@@ -1579,7 +2856,36 @@
       "spread": 0.56,
       "tips10": 2.03,
       "bei10": 2.41,
-      "hy_spread": 2.93
+      "hy_spread": 2.93,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-07-19",
+      "net_liq": 6.164,
+      "dgs10": 4.44,
+      "dgs2": 3.88,
+      "spread": 0.56,
+      "tips10": 2.03,
+      "bei10": 2.41,
+      "hy_spread": 2.93,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-07-20",
+      "net_liq": 6.164,
+      "dgs10": 4.44,
+      "dgs2": 3.88,
+      "spread": 0.56,
+      "tips10": 2.03,
+      "bei10": 2.41,
+      "hy_spread": 2.93,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-21",
@@ -1589,7 +2895,10 @@
       "spread": 0.53,
       "tips10": 1.98,
       "bei10": 2.4,
-      "hy_spread": 2.89
+      "hy_spread": 2.89,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-22",
@@ -1599,7 +2908,10 @@
       "spread": 0.52,
       "tips10": 1.96,
       "bei10": 2.39,
-      "hy_spread": 2.9
+      "hy_spread": 2.9,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-23",
@@ -1609,7 +2921,10 @@
       "spread": 0.52,
       "tips10": 2.03,
       "bei10": 2.37,
-      "hy_spread": 2.83
+      "hy_spread": 2.83,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-24",
@@ -1619,7 +2934,10 @@
       "spread": 0.52,
       "tips10": 1.98,
       "bei10": 2.45,
-      "hy_spread": 2.82
+      "hy_spread": 2.82,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-25",
@@ -1629,7 +2947,36 @@
       "spread": 0.49,
       "tips10": 1.96,
       "bei10": 2.44,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-07-26",
+      "net_liq": 6.184,
+      "dgs10": 4.4,
+      "dgs2": 3.91,
+      "spread": 0.49,
+      "tips10": 1.96,
+      "bei10": 2.44,
+      "hy_spread": 2.84,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-07-27",
+      "net_liq": 6.184,
+      "dgs10": 4.4,
+      "dgs2": 3.91,
+      "spread": 0.49,
+      "tips10": 1.96,
+      "bei10": 2.44,
+      "hy_spread": 2.84,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-28",
@@ -1639,7 +2986,10 @@
       "spread": 0.51,
       "tips10": 1.98,
       "bei10": 2.44,
-      "hy_spread": 2.82
+      "hy_spread": 2.82,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-29",
@@ -1649,7 +2999,10 @@
       "spread": 0.48,
       "tips10": 1.91,
       "bei10": 2.43,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-30",
@@ -1659,7 +3012,10 @@
       "spread": 0.44,
       "tips10": 1.96,
       "bei10": 2.42,
-      "hy_spread": 2.89
+      "hy_spread": 2.89,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-07-31",
@@ -1669,7 +3025,10 @@
       "spread": 0.43,
       "tips10": 1.98,
       "bei10": 2.39,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-01",
@@ -1679,7 +3038,36 @@
       "spread": 0.54,
       "tips10": 1.9,
       "bei10": 2.33,
-      "hy_spread": 3.13
+      "hy_spread": 3.13,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-08-02",
+      "net_liq": 6.175,
+      "dgs10": 4.23,
+      "dgs2": 3.69,
+      "spread": 0.54,
+      "tips10": 1.9,
+      "bei10": 2.33,
+      "hy_spread": 3.13,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-08-03",
+      "net_liq": 6.175,
+      "dgs10": 4.23,
+      "dgs2": 3.69,
+      "spread": 0.54,
+      "tips10": 1.9,
+      "bei10": 2.33,
+      "hy_spread": 3.13,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-04",
@@ -1689,7 +3077,10 @@
       "spread": 0.53,
       "tips10": 1.85,
       "bei10": 2.37,
-      "hy_spread": 3.02
+      "hy_spread": 3.02,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-05",
@@ -1699,7 +3090,10 @@
       "spread": 0.5,
       "tips10": 1.86,
       "bei10": 2.36,
-      "hy_spread": 2.98
+      "hy_spread": 2.98,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-06",
@@ -1709,7 +3103,10 @@
       "spread": 0.53,
       "tips10": 1.88,
       "bei10": 2.34,
-      "hy_spread": 2.98
+      "hy_spread": 2.98,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-07",
@@ -1719,7 +3116,10 @@
       "spread": 0.51,
       "tips10": 1.88,
       "bei10": 2.35,
-      "hy_spread": 2.95
+      "hy_spread": 2.95,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-08",
@@ -1729,7 +3129,36 @@
       "spread": 0.51,
       "tips10": 1.88,
       "bei10": 2.39,
-      "hy_spread": 2.94
+      "hy_spread": 2.94,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-08-09",
+      "net_liq": 6.139,
+      "dgs10": 4.27,
+      "dgs2": 3.76,
+      "spread": 0.51,
+      "tips10": 1.88,
+      "bei10": 2.39,
+      "hy_spread": 2.94,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-08-10",
+      "net_liq": 6.139,
+      "dgs10": 4.27,
+      "dgs2": 3.76,
+      "spread": 0.51,
+      "tips10": 1.88,
+      "bei10": 2.39,
+      "hy_spread": 2.94,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-11",
@@ -1739,7 +3168,10 @@
       "spread": 0.51,
       "tips10": 1.87,
       "bei10": 2.4,
-      "hy_spread": 2.94
+      "hy_spread": 2.94,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-12",
@@ -1749,7 +3181,10 @@
       "spread": 0.57,
       "tips10": 1.91,
       "bei10": 2.38,
-      "hy_spread": 2.93
+      "hy_spread": 2.93,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-13",
@@ -1759,7 +3194,10 @@
       "spread": 0.57,
       "tips10": 1.87,
       "bei10": 2.37,
-      "hy_spread": 2.9
+      "hy_spread": 2.9,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-14",
@@ -1769,7 +3207,10 @@
       "spread": 0.55,
       "tips10": 1.9,
       "bei10": 2.39,
-      "hy_spread": 2.89
+      "hy_spread": 2.89,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-15",
@@ -1779,7 +3220,36 @@
       "spread": 0.58,
       "tips10": 1.95,
       "bei10": 2.38,
-      "hy_spread": 2.88
+      "hy_spread": 2.88,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-08-16",
+      "net_liq": 6.106,
+      "dgs10": 4.33,
+      "dgs2": 3.75,
+      "spread": 0.58,
+      "tips10": 1.95,
+      "bei10": 2.38,
+      "hy_spread": 2.88,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-08-17",
+      "net_liq": 6.106,
+      "dgs10": 4.33,
+      "dgs2": 3.75,
+      "spread": 0.58,
+      "tips10": 1.95,
+      "bei10": 2.38,
+      "hy_spread": 2.88,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-18",
@@ -1789,7 +3259,10 @@
       "spread": 0.57,
       "tips10": 1.96,
       "bei10": 2.38,
-      "hy_spread": 2.88
+      "hy_spread": 2.88,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-19",
@@ -1799,7 +3272,10 @@
       "spread": 0.55,
       "tips10": 1.95,
       "bei10": 2.35,
-      "hy_spread": 2.9
+      "hy_spread": 2.9,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-20",
@@ -1809,7 +3285,10 @@
       "spread": 0.55,
       "tips10": 1.94,
       "bei10": 2.35,
-      "hy_spread": 2.94
+      "hy_spread": 2.94,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-21",
@@ -1819,7 +3298,10 @@
       "spread": 0.54,
       "tips10": 1.94,
       "bei10": 2.39,
-      "hy_spread": 2.95
+      "hy_spread": 2.95,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-22",
@@ -1829,7 +3311,36 @@
       "spread": 0.58,
       "tips10": 1.85,
       "bei10": 2.41,
-      "hy_spread": 2.88
+      "hy_spread": 2.88,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-08-23",
+      "net_liq": 6.063,
+      "dgs10": 4.26,
+      "dgs2": 3.68,
+      "spread": 0.58,
+      "tips10": 1.85,
+      "bei10": 2.41,
+      "hy_spread": 2.88,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-08-24",
+      "net_liq": 6.063,
+      "dgs10": 4.26,
+      "dgs2": 3.68,
+      "spread": 0.58,
+      "tips10": 1.85,
+      "bei10": 2.41,
+      "hy_spread": 2.88,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-25",
@@ -1839,7 +3350,10 @@
       "spread": 0.55,
       "tips10": 1.87,
       "bei10": 2.41,
-      "hy_spread": 2.8
+      "hy_spread": 2.8,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-26",
@@ -1849,7 +3363,10 @@
       "spread": 0.65,
       "tips10": 1.84,
       "bei10": 2.42,
-      "hy_spread": 2.78
+      "hy_spread": 2.78,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-27",
@@ -1859,7 +3376,10 @@
       "spread": 0.65,
       "tips10": 1.81,
       "bei10": 2.43,
-      "hy_spread": 2.78
+      "hy_spread": 2.78,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-28",
@@ -1869,7 +3389,10 @@
       "spread": 0.6,
       "tips10": 1.81,
       "bei10": 2.41,
-      "hy_spread": 2.75
+      "hy_spread": 2.75,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-29",
@@ -1879,7 +3402,23 @@
       "spread": 0.64,
       "tips10": 1.82,
       "bei10": 2.41,
-      "hy_spread": 2.82
+      "hy_spread": 2.82,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-08-30",
+      "net_liq": 5.935,
+      "dgs10": 4.23,
+      "dgs2": 3.59,
+      "spread": 0.64,
+      "tips10": 1.82,
+      "bei10": 2.41,
+      "hy_spread": 2.82,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-08-31",
@@ -1889,7 +3428,10 @@
       "spread": 0.64,
       "tips10": 1.82,
       "bei10": 2.41,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-09-01",
@@ -1899,7 +3441,10 @@
       "spread": 0.64,
       "tips10": 1.82,
       "bei10": 2.41,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-09-02",
@@ -1909,7 +3454,10 @@
       "spread": 0.62,
       "tips10": 1.87,
       "bei10": 2.41,
-      "hy_spread": 2.92
+      "hy_spread": 2.92,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-09-03",
@@ -1919,7 +3467,10 @@
       "spread": 0.61,
       "tips10": 1.82,
       "bei10": 2.4,
-      "hy_spread": 2.88
+      "hy_spread": 2.88,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-09-04",
@@ -1929,7 +3480,10 @@
       "spread": 0.58,
       "tips10": 1.79,
       "bei10": 2.38,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-09-05",
@@ -1939,7 +3493,36 @@
       "spread": 0.59,
       "tips10": 1.73,
       "bei10": 2.37,
-      "hy_spread": 2.83
+      "hy_spread": 2.83,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-09-06",
+      "net_liq": 5.984,
+      "dgs10": 4.1,
+      "dgs2": 3.51,
+      "spread": 0.59,
+      "tips10": 1.73,
+      "bei10": 2.37,
+      "hy_spread": 2.83,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-09-07",
+      "net_liq": 5.984,
+      "dgs10": 4.1,
+      "dgs2": 3.51,
+      "spread": 0.59,
+      "tips10": 1.73,
+      "bei10": 2.37,
+      "hy_spread": 2.83,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-09-08",
@@ -1949,7 +3532,10 @@
       "spread": 0.56,
       "tips10": 1.7,
       "bei10": 2.35,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-09-09",
@@ -1959,7 +3545,10 @@
       "spread": 0.54,
       "tips10": 1.72,
       "bei10": 2.36,
-      "hy_spread": 2.87
+      "hy_spread": 2.87,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-09-10",
@@ -1969,7 +3558,10 @@
       "spread": 0.5,
       "tips10": 1.69,
       "bei10": 2.35,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-09-11",
@@ -1979,7 +3571,10 @@
       "spread": 0.49,
       "tips10": 1.67,
       "bei10": 2.34,
-      "hy_spread": 2.78
+      "hy_spread": 2.78,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-09-12",
@@ -1989,7 +3584,36 @@
       "spread": 0.5,
       "tips10": 1.7,
       "bei10": 2.36,
-      "hy_spread": 2.79
+      "hy_spread": 2.79,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-09-13",
+      "net_liq": 5.916,
+      "dgs10": 4.06,
+      "dgs2": 3.56,
+      "spread": 0.5,
+      "tips10": 1.7,
+      "bei10": 2.36,
+      "hy_spread": 2.79,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
+    },
+    {
+      "date": "2025-09-14",
+      "net_liq": 5.916,
+      "dgs10": 4.06,
+      "dgs2": 3.56,
+      "spread": 0.5,
+      "tips10": 1.7,
+      "bei10": 2.36,
+      "hy_spread": 2.79,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-09-15",
@@ -1999,7 +3623,10 @@
       "spread": 0.51,
       "tips10": 1.68,
       "bei10": 2.37,
-      "hy_spread": 2.75
+      "hy_spread": 2.75,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-09-16",
@@ -2009,7 +3636,10 @@
       "spread": 0.53,
       "tips10": 1.67,
       "bei10": 2.37,
-      "hy_spread": 2.79
+      "hy_spread": 2.79,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-09-17",
@@ -2019,7 +3649,10 @@
       "spread": 0.54,
       "tips10": 1.68,
       "bei10": 2.38,
-      "hy_spread": 2.79
+      "hy_spread": 2.79,
+      "us_rate": 4.5,
+      "kr_rate": 2.5,
+      "policy_diff": 2.0
     },
     {
       "date": "2025-09-18",
@@ -2029,7 +3662,10 @@
       "spread": 0.54,
       "tips10": 1.73,
       "bei10": 2.38,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-09-19",
@@ -2039,7 +3675,36 @@
       "spread": 0.57,
       "tips10": 1.75,
       "bei10": 2.39,
-      "hy_spread": 2.72
+      "hy_spread": 2.72,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-09-20",
+      "net_liq": 5.841,
+      "dgs10": 4.14,
+      "dgs2": 3.57,
+      "spread": 0.57,
+      "tips10": 1.75,
+      "bei10": 2.39,
+      "hy_spread": 2.72,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-09-21",
+      "net_liq": 5.841,
+      "dgs10": 4.14,
+      "dgs2": 3.57,
+      "spread": 0.57,
+      "tips10": 1.75,
+      "bei10": 2.39,
+      "hy_spread": 2.72,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-09-22",
@@ -2049,7 +3714,10 @@
       "spread": 0.54,
       "tips10": 1.78,
       "bei10": 2.37,
-      "hy_spread": 2.69
+      "hy_spread": 2.69,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-09-23",
@@ -2059,7 +3727,10 @@
       "spread": 0.59,
       "tips10": 1.75,
       "bei10": 2.37,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-09-24",
@@ -2069,7 +3740,10 @@
       "spread": 0.59,
       "tips10": 1.78,
       "bei10": 2.38,
-      "hy_spread": 2.7
+      "hy_spread": 2.7,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-09-25",
@@ -2079,7 +3753,10 @@
       "spread": 0.54,
       "tips10": 1.8,
       "bei10": 2.38,
-      "hy_spread": 2.76
+      "hy_spread": 2.76,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-09-26",
@@ -2089,7 +3766,36 @@
       "spread": 0.57,
       "tips10": 1.82,
       "bei10": 2.38,
-      "hy_spread": 2.75
+      "hy_spread": 2.75,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-09-27",
+      "net_liq": 5.755,
+      "dgs10": 4.2,
+      "dgs2": 3.63,
+      "spread": 0.57,
+      "tips10": 1.82,
+      "bei10": 2.38,
+      "hy_spread": 2.75,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-09-28",
+      "net_liq": 5.755,
+      "dgs10": 4.2,
+      "dgs2": 3.63,
+      "spread": 0.57,
+      "tips10": 1.82,
+      "bei10": 2.38,
+      "hy_spread": 2.75,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-09-29",
@@ -2099,7 +3805,10 @@
       "spread": 0.52,
       "tips10": 1.8,
       "bei10": 2.35,
-      "hy_spread": 2.74
+      "hy_spread": 2.74,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-09-30",
@@ -2109,7 +3818,10 @@
       "spread": 0.56,
       "tips10": 1.8,
       "bei10": 2.36,
-      "hy_spread": 2.8
+      "hy_spread": 2.8,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-01",
@@ -2119,7 +3831,10 @@
       "spread": 0.57,
       "tips10": 1.77,
       "bei10": 2.35,
-      "hy_spread": 2.81
+      "hy_spread": 2.81,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-02",
@@ -2129,7 +3844,10 @@
       "spread": 0.55,
       "tips10": 1.76,
       "bei10": 2.34,
-      "hy_spread": 2.81
+      "hy_spread": 2.81,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-03",
@@ -2139,7 +3857,36 @@
       "spread": 0.55,
       "tips10": 1.8,
       "bei10": 2.33,
-      "hy_spread": 2.8
+      "hy_spread": 2.8,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-10-04",
+      "net_liq": 5.757,
+      "dgs10": 4.13,
+      "dgs2": 3.58,
+      "spread": 0.55,
+      "tips10": 1.8,
+      "bei10": 2.33,
+      "hy_spread": 2.8,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-10-05",
+      "net_liq": 5.757,
+      "dgs10": 4.13,
+      "dgs2": 3.58,
+      "spread": 0.55,
+      "tips10": 1.8,
+      "bei10": 2.33,
+      "hy_spread": 2.8,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-06",
@@ -2149,7 +3896,10 @@
       "spread": 0.58,
       "tips10": 1.84,
       "bei10": 2.34,
-      "hy_spread": 2.76
+      "hy_spread": 2.76,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-07",
@@ -2159,7 +3909,10 @@
       "spread": 0.57,
       "tips10": 1.79,
       "bei10": 2.35,
-      "hy_spread": 2.82
+      "hy_spread": 2.82,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-08",
@@ -2169,7 +3922,10 @@
       "spread": 0.55,
       "tips10": 1.78,
       "bei10": 2.35,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-09",
@@ -2179,7 +3935,10 @@
       "spread": 0.54,
       "tips10": 1.8,
       "bei10": 2.34,
-      "hy_spread": 2.95
+      "hy_spread": 2.95,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-10",
@@ -2189,7 +3948,36 @@
       "spread": 0.53,
       "tips10": 1.75,
       "bei10": 2.3,
-      "hy_spread": 3.18
+      "hy_spread": 3.18,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-10-11",
+      "net_liq": 5.779,
+      "dgs10": 4.05,
+      "dgs2": 3.52,
+      "spread": 0.53,
+      "tips10": 1.75,
+      "bei10": 2.3,
+      "hy_spread": 3.18,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-10-12",
+      "net_liq": 5.779,
+      "dgs10": 4.05,
+      "dgs2": 3.52,
+      "spread": 0.53,
+      "tips10": 1.75,
+      "bei10": 2.3,
+      "hy_spread": 3.18,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-13",
@@ -2199,7 +3987,10 @@
       "spread": 0.53,
       "tips10": 1.75,
       "bei10": 2.3,
-      "hy_spread": 3.18
+      "hy_spread": 3.18,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-14",
@@ -2209,7 +4000,10 @@
       "spread": 0.55,
       "tips10": 1.73,
       "bei10": 2.3,
-      "hy_spread": 3.11
+      "hy_spread": 3.11,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-15",
@@ -2219,7 +4013,10 @@
       "spread": 0.55,
       "tips10": 1.76,
       "bei10": 2.29,
-      "hy_spread": 2.95
+      "hy_spread": 2.95,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-16",
@@ -2229,7 +4026,10 @@
       "spread": 0.58,
       "tips10": 1.71,
       "bei10": 2.28,
-      "hy_spread": 3.04
+      "hy_spread": 3.04,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-17",
@@ -2239,7 +4039,36 @@
       "spread": 0.56,
       "tips10": 1.75,
       "bei10": 2.27,
-      "hy_spread": 3.04
+      "hy_spread": 3.04,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-10-18",
+      "net_liq": 5.783,
+      "dgs10": 4.02,
+      "dgs2": 3.46,
+      "spread": 0.56,
+      "tips10": 1.75,
+      "bei10": 2.27,
+      "hy_spread": 3.04,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-10-19",
+      "net_liq": 5.783,
+      "dgs10": 4.02,
+      "dgs2": 3.46,
+      "spread": 0.56,
+      "tips10": 1.75,
+      "bei10": 2.27,
+      "hy_spread": 3.04,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-20",
@@ -2249,7 +4078,10 @@
       "spread": 0.54,
       "tips10": 1.74,
       "bei10": 2.26,
-      "hy_spread": 2.99
+      "hy_spread": 2.99,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-21",
@@ -2259,7 +4091,10 @@
       "spread": 0.53,
       "tips10": 1.7,
       "bei10": 2.28,
-      "hy_spread": 2.97
+      "hy_spread": 2.97,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-22",
@@ -2269,7 +4104,10 @@
       "spread": 0.52,
       "tips10": 1.68,
       "bei10": 2.29,
-      "hy_spread": 3.01
+      "hy_spread": 3.01,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-23",
@@ -2279,7 +4117,10 @@
       "spread": 0.53,
       "tips10": 1.71,
       "bei10": 2.3,
-      "hy_spread": 2.96
+      "hy_spread": 2.96,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-24",
@@ -2289,7 +4130,36 @@
       "spread": 0.54,
       "tips10": 1.73,
       "bei10": 2.29,
-      "hy_spread": 2.88
+      "hy_spread": 2.88,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-10-25",
+      "net_liq": 5.679,
+      "dgs10": 4.02,
+      "dgs2": 3.48,
+      "spread": 0.54,
+      "tips10": 1.73,
+      "bei10": 2.29,
+      "hy_spread": 2.88,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
+    },
+    {
+      "date": "2025-10-26",
+      "net_liq": 5.679,
+      "dgs10": 4.02,
+      "dgs2": 3.48,
+      "spread": 0.54,
+      "tips10": 1.73,
+      "bei10": 2.29,
+      "hy_spread": 2.88,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-27",
@@ -2299,7 +4169,10 @@
       "spread": 0.53,
       "tips10": 1.73,
       "bei10": 2.28,
-      "hy_spread": 2.8
+      "hy_spread": 2.8,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-28",
@@ -2309,7 +4182,10 @@
       "spread": 0.52,
       "tips10": 1.71,
       "bei10": 2.28,
-      "hy_spread": 2.82
+      "hy_spread": 2.82,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-29",
@@ -2319,7 +4195,10 @@
       "spread": 0.49,
       "tips10": 1.78,
       "bei10": 2.3,
-      "hy_spread": 2.76
+      "hy_spread": 2.76,
+      "us_rate": 4.25,
+      "kr_rate": 2.5,
+      "policy_diff": 1.75
     },
     {
       "date": "2025-10-30",
@@ -2329,7 +4208,10 @@
       "spread": 0.5,
       "tips10": 1.82,
       "bei10": 2.29,
-      "hy_spread": 2.85
+      "hy_spread": 2.85,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-10-31",
@@ -2339,7 +4221,36 @@
       "spread": 0.51,
       "tips10": 1.81,
       "bei10": 2.3,
-      "hy_spread": 2.94
+      "hy_spread": 2.94,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-11-01",
+      "net_liq": 5.577,
+      "dgs10": 4.11,
+      "dgs2": 3.6,
+      "spread": 0.51,
+      "tips10": 1.81,
+      "bei10": 2.3,
+      "hy_spread": 2.94,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-11-02",
+      "net_liq": 5.577,
+      "dgs10": 4.11,
+      "dgs2": 3.6,
+      "spread": 0.51,
+      "tips10": 1.81,
+      "bei10": 2.3,
+      "hy_spread": 2.94,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-03",
@@ -2349,7 +4260,10 @@
       "spread": 0.53,
       "tips10": 1.82,
       "bei10": 2.31,
-      "hy_spread": 3.04
+      "hy_spread": 3.04,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-04",
@@ -2359,7 +4273,10 @@
       "spread": 0.52,
       "tips10": 1.81,
       "bei10": 2.29,
-      "hy_spread": 3.13
+      "hy_spread": 3.13,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-05",
@@ -2369,7 +4286,10 @@
       "spread": 0.54,
       "tips10": 1.87,
       "bei10": 2.3,
-      "hy_spread": 3.05
+      "hy_spread": 3.05,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-06",
@@ -2379,7 +4299,10 @@
       "spread": 0.54,
       "tips10": 1.83,
       "bei10": 2.28,
-      "hy_spread": 3.13
+      "hy_spread": 3.13,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-07",
@@ -2389,7 +4312,36 @@
       "spread": 0.56,
       "tips10": 1.83,
       "bei10": 2.28,
-      "hy_spread": 3.15
+      "hy_spread": 3.15,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-11-08",
+      "net_liq": 5.627,
+      "dgs10": 4.11,
+      "dgs2": 3.55,
+      "spread": 0.56,
+      "tips10": 1.83,
+      "bei10": 2.28,
+      "hy_spread": 3.15,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-11-09",
+      "net_liq": 5.627,
+      "dgs10": 4.11,
+      "dgs2": 3.55,
+      "spread": 0.56,
+      "tips10": 1.83,
+      "bei10": 2.28,
+      "hy_spread": 3.15,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-10",
@@ -2399,7 +4351,10 @@
       "spread": 0.55,
       "tips10": 1.84,
       "bei10": 2.29,
-      "hy_spread": 3.02
+      "hy_spread": 3.02,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-11",
@@ -2409,7 +4364,10 @@
       "spread": 0.55,
       "tips10": 1.84,
       "bei10": 2.29,
-      "hy_spread": 3.02
+      "hy_spread": 3.02,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-12",
@@ -2419,7 +4377,10 @@
       "spread": 0.52,
       "tips10": 1.81,
       "bei10": 2.27,
-      "hy_spread": 3.02
+      "hy_spread": 3.02,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-13",
@@ -2429,7 +4390,10 @@
       "spread": 0.53,
       "tips10": 1.83,
       "bei10": 2.28,
-      "hy_spread": 3.09
+      "hy_spread": 3.09,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-14",
@@ -2439,7 +4403,36 @@
       "spread": 0.52,
       "tips10": 1.86,
       "bei10": 2.28,
-      "hy_spread": 3.07
+      "hy_spread": 3.07,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-11-15",
+      "net_liq": 5.625,
+      "dgs10": 4.14,
+      "dgs2": 3.62,
+      "spread": 0.52,
+      "tips10": 1.86,
+      "bei10": 2.28,
+      "hy_spread": 3.07,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-11-16",
+      "net_liq": 5.625,
+      "dgs10": 4.14,
+      "dgs2": 3.62,
+      "spread": 0.52,
+      "tips10": 1.86,
+      "bei10": 2.28,
+      "hy_spread": 3.07,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-17",
@@ -2449,7 +4442,10 @@
       "spread": 0.53,
       "tips10": 1.85,
       "bei10": 2.28,
-      "hy_spread": 3.13
+      "hy_spread": 3.13,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-18",
@@ -2459,7 +4455,10 @@
       "spread": 0.54,
       "tips10": 1.85,
       "bei10": 2.27,
-      "hy_spread": 3.2
+      "hy_spread": 3.2,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-19",
@@ -2469,7 +4468,10 @@
       "spread": 0.55,
       "tips10": 1.86,
       "bei10": 2.27,
-      "hy_spread": 3.17
+      "hy_spread": 3.17,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-20",
@@ -2479,7 +4481,10 @@
       "spread": 0.55,
       "tips10": 1.86,
       "bei10": 2.24,
-      "hy_spread": 3.17
+      "hy_spread": 3.17,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-21",
@@ -2489,7 +4494,36 @@
       "spread": 0.55,
       "tips10": 1.82,
       "bei10": 2.24,
-      "hy_spread": 3.19
+      "hy_spread": 3.19,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-11-22",
+      "net_liq": 5.611,
+      "dgs10": 4.06,
+      "dgs2": 3.51,
+      "spread": 0.55,
+      "tips10": 1.82,
+      "bei10": 2.24,
+      "hy_spread": 3.19,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-11-23",
+      "net_liq": 5.611,
+      "dgs10": 4.06,
+      "dgs2": 3.51,
+      "spread": 0.55,
+      "tips10": 1.82,
+      "bei10": 2.24,
+      "hy_spread": 3.19,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-24",
@@ -2499,7 +4533,10 @@
       "spread": 0.58,
       "tips10": 1.81,
       "bei10": 2.23,
-      "hy_spread": 3.15
+      "hy_spread": 3.15,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-25",
@@ -2509,7 +4546,10 @@
       "spread": 0.58,
       "tips10": 1.79,
       "bei10": 2.22,
-      "hy_spread": 3.1
+      "hy_spread": 3.1,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-26",
@@ -2519,7 +4559,10 @@
       "spread": 0.55,
       "tips10": 1.77,
       "bei10": 2.23,
-      "hy_spread": 3.0
+      "hy_spread": 3.0,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-27",
@@ -2529,7 +4572,10 @@
       "spread": 0.55,
       "tips10": 1.77,
       "bei10": 2.23,
-      "hy_spread": 3.0
+      "hy_spread": 3.0,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-28",
@@ -2539,7 +4585,23 @@
       "spread": 0.55,
       "tips10": 1.79,
       "bei10": 2.23,
-      "hy_spread": 2.95
+      "hy_spread": 2.95,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-11-29",
+      "net_liq": 5.641,
+      "dgs10": 4.02,
+      "dgs2": 3.47,
+      "spread": 0.55,
+      "tips10": 1.79,
+      "bei10": 2.23,
+      "hy_spread": 2.95,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-11-30",
@@ -2549,7 +4611,10 @@
       "spread": 0.55,
       "tips10": 1.79,
       "bei10": 2.23,
-      "hy_spread": 2.92
+      "hy_spread": 2.92,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-12-01",
@@ -2559,7 +4624,10 @@
       "spread": 0.55,
       "tips10": 1.85,
       "bei10": 2.24,
-      "hy_spread": 2.94
+      "hy_spread": 2.94,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-12-02",
@@ -2569,7 +4637,10 @@
       "spread": 0.58,
       "tips10": 1.85,
       "bei10": 2.24,
-      "hy_spread": 2.92
+      "hy_spread": 2.92,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-12-03",
@@ -2579,7 +4650,10 @@
       "spread": 0.57,
       "tips10": 1.82,
       "bei10": 2.24,
-      "hy_spread": 2.89
+      "hy_spread": 2.89,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-12-04",
@@ -2589,7 +4663,10 @@
       "spread": 0.59,
       "tips10": 1.85,
       "bei10": 2.26,
-      "hy_spread": 2.88
+      "hy_spread": 2.88,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-12-05",
@@ -2599,7 +4676,36 @@
       "spread": 0.58,
       "tips10": 1.88,
       "bei10": 2.26,
-      "hy_spread": 2.85
+      "hy_spread": 2.85,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-12-06",
+      "net_liq": 5.597,
+      "dgs10": 4.14,
+      "dgs2": 3.56,
+      "spread": 0.58,
+      "tips10": 1.88,
+      "bei10": 2.26,
+      "hy_spread": 2.85,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
+    },
+    {
+      "date": "2025-12-07",
+      "net_liq": 5.597,
+      "dgs10": 4.14,
+      "dgs2": 3.56,
+      "spread": 0.58,
+      "tips10": 1.88,
+      "bei10": 2.26,
+      "hy_spread": 2.85,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-12-08",
@@ -2609,7 +4715,10 @@
       "spread": 0.6,
       "tips10": 1.91,
       "bei10": 2.26,
-      "hy_spread": 2.89
+      "hy_spread": 2.89,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-12-09",
@@ -2619,7 +4728,10 @@
       "spread": 0.57,
       "tips10": 1.92,
       "bei10": 2.26,
-      "hy_spread": 2.89
+      "hy_spread": 2.89,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-12-10",
@@ -2629,7 +4741,10 @@
       "spread": 0.59,
       "tips10": 1.88,
       "bei10": 2.25,
-      "hy_spread": 2.91
+      "hy_spread": 2.91,
+      "us_rate": 4.0,
+      "kr_rate": 2.5,
+      "policy_diff": 1.5
     },
     {
       "date": "2025-12-11",
@@ -2639,7 +4754,10 @@
       "spread": 0.62,
       "tips10": 1.89,
       "bei10": 2.25,
-      "hy_spread": 2.88
+      "hy_spread": 2.88,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2025-12-12",
@@ -2649,7 +4767,36 @@
       "spread": 0.67,
       "tips10": 1.93,
       "bei10": 2.26,
-      "hy_spread": 2.91
+      "hy_spread": 2.91,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2025-12-13",
+      "net_liq": 5.68,
+      "dgs10": 4.19,
+      "dgs2": 3.52,
+      "spread": 0.67,
+      "tips10": 1.93,
+      "bei10": 2.26,
+      "hy_spread": 2.91,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2025-12-14",
+      "net_liq": 5.68,
+      "dgs10": 4.19,
+      "dgs2": 3.52,
+      "spread": 0.67,
+      "tips10": 1.93,
+      "bei10": 2.26,
+      "hy_spread": 2.91,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2025-12-15",
@@ -2659,7 +4806,10 @@
       "spread": 0.67,
       "tips10": 1.93,
       "bei10": 2.25,
-      "hy_spread": 2.91
+      "hy_spread": 2.91,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2025-12-16",
@@ -2669,7 +4819,10 @@
       "spread": 0.67,
       "tips10": 1.92,
       "bei10": 2.23,
-      "hy_spread": 2.98
+      "hy_spread": 2.98,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2025-12-17",
@@ -2679,7 +4832,10 @@
       "spread": 0.67,
       "tips10": 1.92,
       "bei10": 2.24,
-      "hy_spread": 2.99
+      "hy_spread": 2.99,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2025-12-18",
@@ -2689,7 +4845,10 @@
       "spread": 0.66,
       "tips10": 1.88,
       "bei10": 2.24,
-      "hy_spread": 2.95
+      "hy_spread": 2.95,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2025-12-19",
@@ -2699,7 +4858,36 @@
       "spread": 0.68,
       "tips10": 1.92,
       "bei10": 2.24,
-      "hy_spread": 2.9
+      "hy_spread": 2.9,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2025-12-20",
+      "net_liq": 5.721,
+      "dgs10": 4.16,
+      "dgs2": 3.48,
+      "spread": 0.68,
+      "tips10": 1.92,
+      "bei10": 2.24,
+      "hy_spread": 2.9,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2025-12-21",
+      "net_liq": 5.721,
+      "dgs10": 4.16,
+      "dgs2": 3.48,
+      "spread": 0.68,
+      "tips10": 1.92,
+      "bei10": 2.24,
+      "hy_spread": 2.9,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2025-12-22",
@@ -2709,7 +4897,10 @@
       "spread": 0.73,
       "tips10": 1.94,
       "bei10": 2.23,
-      "hy_spread": 2.88
+      "hy_spread": 2.88,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2025-12-23",
@@ -2719,7 +4910,10 @@
       "spread": 0.7,
       "tips10": 1.94,
       "bei10": 2.24,
-      "hy_spread": 2.83
+      "hy_spread": 2.83,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2025-12-24",
@@ -2729,7 +4923,23 @@
       "spread": 0.68,
       "tips10": 1.91,
       "bei10": 2.24,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2025-12-25",
+      "net_liq": 5.739,
+      "dgs10": 4.15,
+      "dgs2": 3.47,
+      "spread": 0.68,
+      "tips10": 1.91,
+      "bei10": 2.24,
+      "hy_spread": 2.84,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2025-12-26",
@@ -2739,7 +4949,36 @@
       "spread": 0.68,
       "tips10": 1.91,
       "bei10": 2.23,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2025-12-27",
+      "net_liq": 5.724,
+      "dgs10": 4.14,
+      "dgs2": 3.46,
+      "spread": 0.68,
+      "tips10": 1.91,
+      "bei10": 2.23,
+      "hy_spread": 2.86,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2025-12-28",
+      "net_liq": 5.724,
+      "dgs10": 4.14,
+      "dgs2": 3.46,
+      "spread": 0.68,
+      "tips10": 1.91,
+      "bei10": 2.23,
+      "hy_spread": 2.86,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2025-12-29",
@@ -2749,7 +4988,10 @@
       "spread": 0.67,
       "tips10": 1.9,
       "bei10": 2.22,
-      "hy_spread": 2.87
+      "hy_spread": 2.87,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2025-12-30",
@@ -2759,7 +5001,10 @@
       "spread": 0.69,
       "tips10": 1.9,
       "bei10": 2.24,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2025-12-31",
@@ -2769,7 +5014,23 @@
       "spread": 0.71,
       "tips10": 1.93,
       "bei10": 2.25,
-      "hy_spread": 2.81
+      "hy_spread": 2.81,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-01-01",
+      "net_liq": 5.697,
+      "dgs10": 4.18,
+      "dgs2": 3.47,
+      "spread": 0.71,
+      "tips10": 1.93,
+      "bei10": 2.25,
+      "hy_spread": 2.81,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-02",
@@ -2779,7 +5040,36 @@
       "spread": 0.72,
       "tips10": 1.94,
       "bei10": 2.25,
-      "hy_spread": 2.83
+      "hy_spread": 2.83,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-01-03",
+      "net_liq": 5.798,
+      "dgs10": 4.19,
+      "dgs2": 3.47,
+      "spread": 0.72,
+      "tips10": 1.94,
+      "bei10": 2.25,
+      "hy_spread": 2.83,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-01-04",
+      "net_liq": 5.798,
+      "dgs10": 4.19,
+      "dgs2": 3.47,
+      "spread": 0.72,
+      "tips10": 1.94,
+      "bei10": 2.25,
+      "hy_spread": 2.83,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-05",
@@ -2789,7 +5079,10 @@
       "spread": 0.71,
       "tips10": 1.91,
       "bei10": 2.26,
-      "hy_spread": 2.81
+      "hy_spread": 2.81,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-06",
@@ -2799,7 +5092,10 @@
       "spread": 0.71,
       "tips10": 1.91,
       "bei10": 2.27,
-      "hy_spread": 2.79
+      "hy_spread": 2.79,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-07",
@@ -2809,7 +5105,10 @@
       "spread": 0.68,
       "tips10": 1.88,
       "bei10": 2.27,
-      "hy_spread": 2.79
+      "hy_spread": 2.79,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-08",
@@ -2819,7 +5118,10 @@
       "spread": 0.7,
       "tips10": 1.92,
       "bei10": 2.27,
-      "hy_spread": 2.76
+      "hy_spread": 2.76,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-09",
@@ -2829,7 +5131,36 @@
       "spread": 0.64,
       "tips10": 1.9,
       "bei10": 2.28,
-      "hy_spread": 2.74
+      "hy_spread": 2.74,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-01-10",
+      "net_liq": 5.774,
+      "dgs10": 4.18,
+      "dgs2": 3.54,
+      "spread": 0.64,
+      "tips10": 1.9,
+      "bei10": 2.28,
+      "hy_spread": 2.74,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-01-11",
+      "net_liq": 5.774,
+      "dgs10": 4.18,
+      "dgs2": 3.54,
+      "spread": 0.64,
+      "tips10": 1.9,
+      "bei10": 2.28,
+      "hy_spread": 2.74,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-12",
@@ -2839,7 +5170,10 @@
       "spread": 0.65,
       "tips10": 1.9,
       "bei10": 2.29,
-      "hy_spread": 2.74
+      "hy_spread": 2.74,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-13",
@@ -2849,7 +5183,10 @@
       "spread": 0.65,
       "tips10": 1.88,
       "bei10": 2.3,
-      "hy_spread": 2.75
+      "hy_spread": 2.75,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-14",
@@ -2859,7 +5196,10 @@
       "spread": 0.64,
       "tips10": 1.86,
       "bei10": 2.29,
-      "hy_spread": 2.76
+      "hy_spread": 2.76,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-15",
@@ -2869,7 +5209,10 @@
       "spread": 0.61,
       "tips10": 1.88,
       "bei10": 2.29,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-16",
@@ -2879,7 +5222,36 @@
       "spread": 0.65,
       "tips10": 1.91,
       "bei10": 2.33,
-      "hy_spread": 2.65
+      "hy_spread": 2.65,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-01-17",
+      "net_liq": 5.801,
+      "dgs10": 4.24,
+      "dgs2": 3.59,
+      "spread": 0.65,
+      "tips10": 1.91,
+      "bei10": 2.33,
+      "hy_spread": 2.65,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-01-18",
+      "net_liq": 5.801,
+      "dgs10": 4.24,
+      "dgs2": 3.59,
+      "spread": 0.65,
+      "tips10": 1.91,
+      "bei10": 2.33,
+      "hy_spread": 2.65,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-19",
@@ -2889,7 +5261,10 @@
       "spread": 0.65,
       "tips10": 1.91,
       "bei10": 2.33,
-      "hy_spread": 2.65
+      "hy_spread": 2.65,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-20",
@@ -2899,7 +5274,10 @@
       "spread": 0.7,
       "tips10": 1.97,
       "bei10": 2.33,
-      "hy_spread": 2.73
+      "hy_spread": 2.73,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-21",
@@ -2909,7 +5287,10 @@
       "spread": 0.66,
       "tips10": 1.92,
       "bei10": 2.34,
-      "hy_spread": 2.69
+      "hy_spread": 2.69,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-22",
@@ -2919,7 +5300,10 @@
       "spread": 0.65,
       "tips10": 1.95,
       "bei10": 2.31,
-      "hy_spread": 2.64
+      "hy_spread": 2.64,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-23",
@@ -2929,7 +5313,36 @@
       "spread": 0.64,
       "tips10": 1.92,
       "bei10": 2.32,
-      "hy_spread": 2.68
+      "hy_spread": 2.68,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-01-24",
+      "net_liq": 5.714,
+      "dgs10": 4.24,
+      "dgs2": 3.6,
+      "spread": 0.64,
+      "tips10": 1.92,
+      "bei10": 2.32,
+      "hy_spread": 2.68,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-01-25",
+      "net_liq": 5.714,
+      "dgs10": 4.24,
+      "dgs2": 3.6,
+      "spread": 0.64,
+      "tips10": 1.92,
+      "bei10": 2.32,
+      "hy_spread": 2.68,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-26",
@@ -2939,7 +5352,10 @@
       "spread": 0.66,
       "tips10": 1.9,
       "bei10": 2.32,
-      "hy_spread": 2.69
+      "hy_spread": 2.69,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-27",
@@ -2949,7 +5365,10 @@
       "spread": 0.71,
       "tips10": 1.9,
       "bei10": 2.34,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-28",
@@ -2959,7 +5378,10 @@
       "spread": 0.7,
       "tips10": 1.9,
       "bei10": 2.36,
-      "hy_spread": 2.72
+      "hy_spread": 2.72,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-29",
@@ -2969,7 +5391,10 @@
       "spread": 0.71,
       "tips10": 1.89,
       "bei10": 2.35,
-      "hy_spread": 2.77
+      "hy_spread": 2.77,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-30",
@@ -2979,7 +5404,10 @@
       "spread": 0.74,
       "tips10": 1.9,
       "bei10": 2.36,
-      "hy_spread": 2.8
+      "hy_spread": 2.8,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-01-31",
@@ -2989,7 +5417,23 @@
       "spread": 0.74,
       "tips10": 1.9,
       "bei10": 2.36,
-      "hy_spread": 2.88
+      "hy_spread": 2.88,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-02-01",
+      "net_liq": 5.655,
+      "dgs10": 4.26,
+      "dgs2": 3.52,
+      "spread": 0.74,
+      "tips10": 1.9,
+      "bei10": 2.36,
+      "hy_spread": 2.88,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-02",
@@ -2999,7 +5443,10 @@
       "spread": 0.72,
       "tips10": 1.94,
       "bei10": 2.35,
-      "hy_spread": 2.81
+      "hy_spread": 2.81,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-03",
@@ -3009,7 +5456,10 @@
       "spread": 0.71,
       "tips10": 1.92,
       "bei10": 2.36,
-      "hy_spread": 2.85
+      "hy_spread": 2.85,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-04",
@@ -3019,7 +5469,10 @@
       "spread": 0.72,
       "tips10": 1.94,
       "bei10": 2.35,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-05",
@@ -3029,7 +5482,10 @@
       "spread": 0.74,
       "tips10": 1.89,
       "bei10": 2.32,
-      "hy_spread": 2.97
+      "hy_spread": 2.97,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-06",
@@ -3039,7 +5495,36 @@
       "spread": 0.72,
       "tips10": 1.88,
       "bei10": 2.34,
-      "hy_spread": 2.87
+      "hy_spread": 2.87,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-02-07",
+      "net_liq": 5.694,
+      "dgs10": 4.22,
+      "dgs2": 3.5,
+      "spread": 0.72,
+      "tips10": 1.88,
+      "bei10": 2.34,
+      "hy_spread": 2.87,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-02-08",
+      "net_liq": 5.694,
+      "dgs10": 4.22,
+      "dgs2": 3.5,
+      "spread": 0.72,
+      "tips10": 1.88,
+      "bei10": 2.34,
+      "hy_spread": 2.87,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-09",
@@ -3049,7 +5534,10 @@
       "spread": 0.74,
       "tips10": 1.87,
       "bei10": 2.35,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-10",
@@ -3059,7 +5547,10 @@
       "spread": 0.71,
       "tips10": 1.84,
       "bei10": 2.32,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-11",
@@ -3069,7 +5560,10 @@
       "spread": 0.66,
       "tips10": 1.86,
       "bei10": 2.32,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-12",
@@ -3079,7 +5573,10 @@
       "spread": 0.62,
       "tips10": 1.8,
       "bei10": 2.29,
-      "hy_spread": 2.92
+      "hy_spread": 2.92,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-13",
@@ -3089,7 +5586,36 @@
       "spread": 0.64,
       "tips10": 1.77,
       "bei10": 2.27,
-      "hy_spread": 2.95
+      "hy_spread": 2.95,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-02-14",
+      "net_liq": 5.707,
+      "dgs10": 4.04,
+      "dgs2": 3.4,
+      "spread": 0.64,
+      "tips10": 1.77,
+      "bei10": 2.27,
+      "hy_spread": 2.95,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-02-15",
+      "net_liq": 5.707,
+      "dgs10": 4.04,
+      "dgs2": 3.4,
+      "spread": 0.64,
+      "tips10": 1.77,
+      "bei10": 2.27,
+      "hy_spread": 2.95,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-16",
@@ -3099,7 +5625,10 @@
       "spread": 0.64,
       "tips10": 1.77,
       "bei10": 2.27,
-      "hy_spread": 2.94
+      "hy_spread": 2.94,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-17",
@@ -3109,7 +5638,10 @@
       "spread": 0.62,
       "tips10": 1.79,
       "bei10": 2.26,
-      "hy_spread": 2.94
+      "hy_spread": 2.94,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-18",
@@ -3119,7 +5651,10 @@
       "spread": 0.62,
       "tips10": 1.8,
       "bei10": 2.29,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-19",
@@ -3129,7 +5664,10 @@
       "spread": 0.61,
       "tips10": 1.79,
       "bei10": 2.29,
-      "hy_spread": 2.88
+      "hy_spread": 2.88,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-20",
@@ -3139,7 +5677,36 @@
       "spread": 0.6,
       "tips10": 1.8,
       "bei10": 2.28,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-02-21",
+      "net_liq": 5.7,
+      "dgs10": 4.08,
+      "dgs2": 3.48,
+      "spread": 0.6,
+      "tips10": 1.8,
+      "bei10": 2.28,
+      "hy_spread": 2.86,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-02-22",
+      "net_liq": 5.7,
+      "dgs10": 4.08,
+      "dgs2": 3.48,
+      "spread": 0.6,
+      "tips10": 1.8,
+      "bei10": 2.28,
+      "hy_spread": 2.86,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-23",
@@ -3149,7 +5716,10 @@
       "spread": 0.6,
       "tips10": 1.77,
       "bei10": 2.26,
-      "hy_spread": 2.95
+      "hy_spread": 2.95,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-24",
@@ -3159,7 +5729,10 @@
       "spread": 0.61,
       "tips10": 1.78,
       "bei10": 2.26,
-      "hy_spread": 2.97
+      "hy_spread": 2.97,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-25",
@@ -3169,7 +5742,10 @@
       "spread": 0.6,
       "tips10": 1.77,
       "bei10": 2.28,
-      "hy_spread": 2.94
+      "hy_spread": 2.94,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-26",
@@ -3179,7 +5755,10 @@
       "spread": 0.6,
       "tips10": 1.74,
       "bei10": 2.28,
-      "hy_spread": 2.98
+      "hy_spread": 2.98,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-27",
@@ -3189,7 +5768,10 @@
       "spread": 0.59,
       "tips10": 1.72,
       "bei10": 2.25,
-      "hy_spread": 3.1
+      "hy_spread": 3.1,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-02-28",
@@ -3199,7 +5781,23 @@
       "spread": 0.59,
       "tips10": 1.72,
       "bei10": 2.25,
-      "hy_spread": 3.12
+      "hy_spread": 3.12,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-03-01",
+      "net_liq": 5.71,
+      "dgs10": 3.97,
+      "dgs2": 3.38,
+      "spread": 0.59,
+      "tips10": 1.72,
+      "bei10": 2.25,
+      "hy_spread": 3.12,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-02",
@@ -3209,7 +5807,10 @@
       "spread": 0.58,
       "tips10": 1.76,
       "bei10": 2.29,
-      "hy_spread": 3.03
+      "hy_spread": 3.03,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-03",
@@ -3219,7 +5820,10 @@
       "spread": 0.55,
       "tips10": 1.77,
       "bei10": 2.29,
-      "hy_spread": 3.08
+      "hy_spread": 3.08,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-04",
@@ -3229,7 +5833,10 @@
       "spread": 0.55,
       "tips10": 1.8,
       "bei10": 2.29,
-      "hy_spread": 2.97
+      "hy_spread": 2.97,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-05",
@@ -3239,7 +5846,10 @@
       "spread": 0.56,
       "tips10": 1.82,
       "bei10": 2.31,
-      "hy_spread": 3.0
+      "hy_spread": 3.0,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-06",
@@ -3249,7 +5859,36 @@
       "spread": 0.59,
       "tips10": 1.8,
       "bei10": 2.35,
-      "hy_spread": 3.13
+      "hy_spread": 3.13,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-03-07",
+      "net_liq": 5.795,
+      "dgs10": 4.15,
+      "dgs2": 3.56,
+      "spread": 0.59,
+      "tips10": 1.8,
+      "bei10": 2.35,
+      "hy_spread": 3.13,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-03-08",
+      "net_liq": 5.795,
+      "dgs10": 4.15,
+      "dgs2": 3.56,
+      "spread": 0.59,
+      "tips10": 1.8,
+      "bei10": 2.35,
+      "hy_spread": 3.13,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-09",
@@ -3259,7 +5898,10 @@
       "spread": 0.56,
       "tips10": 1.78,
       "bei10": 2.34,
-      "hy_spread": 3.19
+      "hy_spread": 3.19,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-10",
@@ -3269,7 +5911,10 @@
       "spread": 0.58,
       "tips10": 1.82,
       "bei10": 2.33,
-      "hy_spread": 3.06
+      "hy_spread": 3.06,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-11",
@@ -3279,7 +5924,10 @@
       "spread": 0.57,
       "tips10": 1.85,
       "bei10": 2.36,
-      "hy_spread": 3.09
+      "hy_spread": 3.09,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-12",
@@ -3289,7 +5937,10 @@
       "spread": 0.51,
       "tips10": 1.89,
       "bei10": 2.38,
-      "hy_spread": 3.17
+      "hy_spread": 3.17,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-13",
@@ -3299,7 +5950,36 @@
       "spread": 0.55,
       "tips10": 1.92,
       "bei10": 2.36,
-      "hy_spread": 3.28
+      "hy_spread": 3.28,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-03-14",
+      "net_liq": 5.808,
+      "dgs10": 4.28,
+      "dgs2": 3.73,
+      "spread": 0.55,
+      "tips10": 1.92,
+      "bei10": 2.36,
+      "hy_spread": 3.28,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-03-15",
+      "net_liq": 5.808,
+      "dgs10": 4.28,
+      "dgs2": 3.73,
+      "spread": 0.55,
+      "tips10": 1.92,
+      "bei10": 2.36,
+      "hy_spread": 3.28,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-16",
@@ -3309,7 +5989,10 @@
       "spread": 0.55,
       "tips10": 1.87,
       "bei10": 2.36,
-      "hy_spread": 3.27
+      "hy_spread": 3.27,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-17",
@@ -3319,7 +6002,10 @@
       "spread": 0.52,
       "tips10": 1.83,
       "bei10": 2.37,
-      "hy_spread": 3.22
+      "hy_spread": 3.22,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-18",
@@ -3329,7 +6015,10 @@
       "spread": 0.5,
       "tips10": 1.86,
       "bei10": 2.4,
-      "hy_spread": 3.2
+      "hy_spread": 3.2,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-19",
@@ -3339,7 +6028,10 @@
       "spread": 0.46,
       "tips10": 1.88,
       "bei10": 2.37,
-      "hy_spread": 3.27
+      "hy_spread": 3.27,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-20",
@@ -3349,7 +6041,36 @@
       "spread": 0.51,
       "tips10": 2.01,
       "bei10": 2.38,
-      "hy_spread": 3.24
+      "hy_spread": 3.24,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-03-21",
+      "net_liq": 5.802,
+      "dgs10": 4.39,
+      "dgs2": 3.88,
+      "spread": 0.51,
+      "tips10": 2.01,
+      "bei10": 2.38,
+      "hy_spread": 3.24,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-03-22",
+      "net_liq": 5.802,
+      "dgs10": 4.39,
+      "dgs2": 3.88,
+      "spread": 0.51,
+      "tips10": 2.01,
+      "bei10": 2.38,
+      "hy_spread": 3.24,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-23",
@@ -3359,7 +6080,10 @@
       "spread": 0.51,
       "tips10": 2.01,
       "bei10": 2.33,
-      "hy_spread": 3.19
+      "hy_spread": 3.19,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-24",
@@ -3369,7 +6093,10 @@
       "spread": 0.49,
       "tips10": 2.06,
       "bei10": 2.33,
-      "hy_spread": 3.19
+      "hy_spread": 3.19,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-25",
@@ -3379,7 +6106,10 @@
       "spread": 0.49,
       "tips10": 2.02,
       "bei10": 2.31,
-      "hy_spread": 3.17
+      "hy_spread": 3.17,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-26",
@@ -3389,7 +6119,10 @@
       "spread": 0.46,
       "tips10": 2.08,
       "bei10": 2.34,
-      "hy_spread": 3.21
+      "hy_spread": 3.21,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-27",
@@ -3399,7 +6132,36 @@
       "spread": 0.56,
       "tips10": 2.13,
       "bei10": 2.31,
-      "hy_spread": 3.42
+      "hy_spread": 3.42,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-03-28",
+      "net_liq": 5.782,
+      "dgs10": 4.44,
+      "dgs2": 3.88,
+      "spread": 0.56,
+      "tips10": 2.13,
+      "bei10": 2.31,
+      "hy_spread": 3.42,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-03-29",
+      "net_liq": 5.782,
+      "dgs10": 4.44,
+      "dgs2": 3.88,
+      "spread": 0.56,
+      "tips10": 2.13,
+      "bei10": 2.31,
+      "hy_spread": 3.42,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-30",
@@ -3409,7 +6171,10 @@
       "spread": 0.53,
       "tips10": 2.04,
       "bei10": 2.31,
-      "hy_spread": 3.46
+      "hy_spread": 3.46,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-03-31",
@@ -3419,7 +6184,10 @@
       "spread": 0.51,
       "tips10": 2.0,
       "bei10": 2.3,
-      "hy_spread": 3.28
+      "hy_spread": 3.28,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-01",
@@ -3429,7 +6197,10 @@
       "spread": 0.52,
       "tips10": 2.02,
       "bei10": 2.31,
-      "hy_spread": 3.16
+      "hy_spread": 3.16,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-02",
@@ -3439,7 +6210,10 @@
       "spread": 0.52,
       "tips10": 1.97,
       "bei10": 2.34,
-      "hy_spread": 3.17
+      "hy_spread": 3.17,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-03",
@@ -3449,7 +6223,36 @@
       "spread": 0.51,
       "tips10": 1.99,
       "bei10": 2.36,
-      "hy_spread": 3.13
+      "hy_spread": 3.13,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-04-04",
+      "net_liq": 5.827,
+      "dgs10": 4.35,
+      "dgs2": 3.84,
+      "spread": 0.51,
+      "tips10": 1.99,
+      "bei10": 2.36,
+      "hy_spread": 3.13,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-04-05",
+      "net_liq": 5.827,
+      "dgs10": 4.35,
+      "dgs2": 3.84,
+      "spread": 0.51,
+      "tips10": 1.99,
+      "bei10": 2.36,
+      "hy_spread": 3.13,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-06",
@@ -3459,7 +6262,10 @@
       "spread": 0.5,
       "tips10": 1.98,
       "bei10": 2.36,
-      "hy_spread": 3.05
+      "hy_spread": 3.05,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-07",
@@ -3469,7 +6275,10 @@
       "spread": 0.52,
       "tips10": 1.96,
       "bei10": 2.37,
-      "hy_spread": 3.12
+      "hy_spread": 3.12,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-08",
@@ -3479,7 +6288,10 @@
       "spread": 0.5,
       "tips10": 1.96,
       "bei10": 2.33,
-      "hy_spread": 2.94
+      "hy_spread": 2.94,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-09",
@@ -3489,7 +6301,10 @@
       "spread": 0.51,
       "tips10": 1.95,
       "bei10": 2.34,
-      "hy_spread": 2.9
+      "hy_spread": 2.9,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-10",
@@ -3499,7 +6314,36 @@
       "spread": 0.5,
       "tips10": 1.95,
       "bei10": 2.36,
-      "hy_spread": 2.94
+      "hy_spread": 2.94,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-04-11",
+      "net_liq": 5.945,
+      "dgs10": 4.31,
+      "dgs2": 3.81,
+      "spread": 0.5,
+      "tips10": 1.95,
+      "bei10": 2.36,
+      "hy_spread": 2.94,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-04-12",
+      "net_liq": 5.945,
+      "dgs10": 4.31,
+      "dgs2": 3.81,
+      "spread": 0.5,
+      "tips10": 1.95,
+      "bei10": 2.36,
+      "hy_spread": 2.94,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-13",
@@ -3509,7 +6353,10 @@
       "spread": 0.52,
       "tips10": 1.92,
       "bei10": 2.38,
-      "hy_spread": 2.95
+      "hy_spread": 2.95,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-14",
@@ -3519,7 +6366,10 @@
       "spread": 0.5,
       "tips10": 1.89,
       "bei10": 2.37,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-15",
@@ -3529,7 +6379,10 @@
       "spread": 0.53,
       "tips10": 1.9,
       "bei10": 2.39,
-      "hy_spread": 2.85
+      "hy_spread": 2.85,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-16",
@@ -3539,7 +6392,10 @@
       "spread": 0.54,
       "tips10": 1.93,
       "bei10": 2.39,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-17",
@@ -3549,7 +6405,36 @@
       "spread": 0.55,
       "tips10": 1.9,
       "bei10": 2.36,
-      "hy_spread": 2.83
+      "hy_spread": 2.83,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-04-18",
+      "net_liq": 5.954,
+      "dgs10": 4.26,
+      "dgs2": 3.71,
+      "spread": 0.55,
+      "tips10": 1.9,
+      "bei10": 2.36,
+      "hy_spread": 2.83,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-04-19",
+      "net_liq": 5.954,
+      "dgs10": 4.26,
+      "dgs2": 3.71,
+      "spread": 0.55,
+      "tips10": 1.9,
+      "bei10": 2.36,
+      "hy_spread": 2.83,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-20",
@@ -3559,7 +6444,10 @@
       "spread": 0.54,
       "tips10": 1.91,
       "bei10": 2.35,
-      "hy_spread": 2.87
+      "hy_spread": 2.87,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-21",
@@ -3569,7 +6457,10 @@
       "spread": 0.52,
       "tips10": 1.92,
       "bei10": 2.38,
-      "hy_spread": 2.85
+      "hy_spread": 2.85,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-22",
@@ -3579,7 +6470,10 @@
       "spread": 0.51,
       "tips10": 1.92,
       "bei10": 2.38,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-23",
@@ -3589,7 +6483,10 @@
       "spread": 0.51,
       "tips10": 1.92,
       "bei10": 2.42,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-24",
@@ -3599,7 +6496,36 @@
       "spread": 0.53,
       "tips10": 1.89,
       "bei10": 2.42,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-04-25",
+      "net_liq": 5.701,
+      "dgs10": 4.31,
+      "dgs2": 3.78,
+      "spread": 0.53,
+      "tips10": 1.89,
+      "bei10": 2.42,
+      "hy_spread": 2.86,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-04-26",
+      "net_liq": 5.701,
+      "dgs10": 4.31,
+      "dgs2": 3.78,
+      "spread": 0.53,
+      "tips10": 1.89,
+      "bei10": 2.42,
+      "hy_spread": 2.86,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-27",
@@ -3609,7 +6535,10 @@
       "spread": 0.57,
       "tips10": 1.91,
       "bei10": 2.44,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-28",
@@ -3619,7 +6548,10 @@
       "spread": 0.52,
       "tips10": 1.92,
       "bei10": 2.44,
-      "hy_spread": 2.85
+      "hy_spread": 2.85,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-29",
@@ -3629,7 +6561,10 @@
       "spread": 0.5,
       "tips10": 1.96,
       "bei10": 2.46,
-      "hy_spread": 2.82
+      "hy_spread": 2.82,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-04-30",
@@ -3639,7 +6574,10 @@
       "spread": 0.52,
       "tips10": 1.94,
       "bei10": 2.46,
-      "hy_spread": 2.83
+      "hy_spread": 2.83,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-01",
@@ -3649,7 +6587,36 @@
       "spread": 0.51,
       "tips10": 1.91,
       "bei10": 2.48,
-      "hy_spread": 2.77
+      "hy_spread": 2.77,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-05-02",
+      "net_liq": 5.717,
+      "dgs10": 4.39,
+      "dgs2": 3.88,
+      "spread": 0.51,
+      "tips10": 1.91,
+      "bei10": 2.48,
+      "hy_spread": 2.77,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-05-03",
+      "net_liq": 5.717,
+      "dgs10": 4.39,
+      "dgs2": 3.88,
+      "spread": 0.51,
+      "tips10": 1.91,
+      "bei10": 2.48,
+      "hy_spread": 2.77,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-04",
@@ -3659,7 +6626,10 @@
       "spread": 0.5,
       "tips10": 1.95,
       "bei10": 2.5,
-      "hy_spread": 2.78
+      "hy_spread": 2.78,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-05",
@@ -3669,7 +6639,10 @@
       "spread": 0.5,
       "tips10": 1.96,
       "bei10": 2.47,
-      "hy_spread": 2.77
+      "hy_spread": 2.77,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-06",
@@ -3679,7 +6652,10 @@
       "spread": 0.49,
       "tips10": 1.94,
       "bei10": 2.42,
-      "hy_spread": 2.75
+      "hy_spread": 2.75,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-07",
@@ -3689,7 +6665,10 @@
       "spread": 0.49,
       "tips10": 1.96,
       "bei10": 2.45,
-      "hy_spread": 2.79
+      "hy_spread": 2.79,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-08",
@@ -3699,7 +6678,36 @@
       "spread": 0.48,
       "tips10": 1.93,
       "bei10": 2.45,
-      "hy_spread": 2.81
+      "hy_spread": 2.81,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-05-09",
+      "net_liq": 5.831,
+      "dgs10": 4.38,
+      "dgs2": 3.9,
+      "spread": 0.48,
+      "tips10": 1.93,
+      "bei10": 2.45,
+      "hy_spread": 2.81,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-05-10",
+      "net_liq": 5.831,
+      "dgs10": 4.38,
+      "dgs2": 3.9,
+      "spread": 0.48,
+      "tips10": 1.93,
+      "bei10": 2.45,
+      "hy_spread": 2.81,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-11",
@@ -3709,7 +6717,10 @@
       "spread": 0.47,
       "tips10": 1.95,
       "bei10": 2.47,
-      "hy_spread": 2.79
+      "hy_spread": 2.79,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-12",
@@ -3719,7 +6730,10 @@
       "spread": 0.46,
       "tips10": 1.99,
       "bei10": 2.47,
-      "hy_spread": 2.82
+      "hy_spread": 2.82,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-13",
@@ -3729,7 +6743,10 @@
       "spread": 0.48,
       "tips10": 1.99,
       "bei10": 2.47,
-      "hy_spread": 2.82
+      "hy_spread": 2.82,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-14",
@@ -3739,7 +6756,10 @@
       "spread": 0.47,
       "tips10": 2.0,
       "bei10": 2.47,
-      "hy_spread": 2.76
+      "hy_spread": 2.76,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-15",
@@ -3749,7 +6769,36 @@
       "spread": 0.5,
       "tips10": 2.1,
       "bei10": 2.49,
-      "hy_spread": 2.8
+      "hy_spread": 2.8,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-05-16",
+      "net_liq": 5.889,
+      "dgs10": 4.59,
+      "dgs2": 4.09,
+      "spread": 0.5,
+      "tips10": 2.1,
+      "bei10": 2.49,
+      "hy_spread": 2.8,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-05-17",
+      "net_liq": 5.889,
+      "dgs10": 4.59,
+      "dgs2": 4.09,
+      "spread": 0.5,
+      "tips10": 2.1,
+      "bei10": 2.49,
+      "hy_spread": 2.8,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-18",
@@ -3759,7 +6808,10 @@
       "spread": 0.54,
       "tips10": 2.13,
       "bei10": 2.48,
-      "hy_spread": 2.83
+      "hy_spread": 2.83,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-19",
@@ -3769,7 +6821,10 @@
       "spread": 0.54,
       "tips10": 2.18,
       "bei10": 2.49,
-      "hy_spread": 2.86
+      "hy_spread": 2.86,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-20",
@@ -3779,7 +6834,10 @@
       "spread": 0.53,
       "tips10": 2.13,
       "bei10": 2.44,
-      "hy_spread": 2.8
+      "hy_spread": 2.8,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-21",
@@ -3789,7 +6847,10 @@
       "spread": 0.49,
       "tips10": 2.18,
       "bei10": 2.39,
-      "hy_spread": 2.78
+      "hy_spread": 2.78,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-22",
@@ -3799,7 +6860,36 @@
       "spread": 0.43,
       "tips10": 2.16,
       "bei10": 2.4,
-      "hy_spread": 2.74
+      "hy_spread": 2.74,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-05-23",
+      "net_liq": 5.931,
+      "dgs10": 4.56,
+      "dgs2": 4.13,
+      "spread": 0.43,
+      "tips10": 2.16,
+      "bei10": 2.4,
+      "hy_spread": 2.74,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-05-24",
+      "net_liq": 5.931,
+      "dgs10": 4.56,
+      "dgs2": 4.13,
+      "spread": 0.43,
+      "tips10": 2.16,
+      "bei10": 2.4,
+      "hy_spread": 2.74,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-25",
@@ -3809,7 +6899,10 @@
       "spread": 0.43,
       "tips10": 2.16,
       "bei10": 2.4,
-      "hy_spread": 2.74
+      "hy_spread": 2.74,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-26",
@@ -3819,7 +6912,10 @@
       "spread": 0.49,
       "tips10": 2.1,
       "bei10": 2.4,
-      "hy_spread": 2.72
+      "hy_spread": 2.72,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-27",
@@ -3829,7 +6925,10 @@
       "spread": 0.48,
       "tips10": 2.09,
       "bei10": 2.39,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-28",
@@ -3839,7 +6938,10 @@
       "spread": 0.46,
       "tips10": 2.06,
       "bei10": 2.39,
-      "hy_spread": 2.72
+      "hy_spread": 2.72,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-29",
@@ -3849,7 +6951,23 @@
       "spread": 0.47,
       "tips10": 2.07,
       "bei10": 2.38,
-      "hy_spread": 2.72
+      "hy_spread": 2.72,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-05-30",
+      "net_liq": 5.862,
+      "dgs10": 4.45,
+      "dgs2": 3.98,
+      "spread": 0.47,
+      "tips10": 2.07,
+      "bei10": 2.38,
+      "hy_spread": 2.72,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-05-31",
@@ -3859,7 +6977,10 @@
       "spread": 0.47,
       "tips10": 2.07,
       "bei10": 2.38,
-      "hy_spread": 2.74
+      "hy_spread": 2.74,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-01",
@@ -3869,7 +6990,10 @@
       "spread": 0.42,
       "tips10": 2.07,
       "bei10": 2.4,
-      "hy_spread": 2.72
+      "hy_spread": 2.72,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-02",
@@ -3879,7 +7003,10 @@
       "spread": 0.41,
       "tips10": 2.07,
       "bei10": 2.39,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-03",
@@ -3889,7 +7016,10 @@
       "spread": 0.41,
       "tips10": 2.11,
       "bei10": 2.38,
-      "hy_spread": 2.75
+      "hy_spread": 2.75,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-04",
@@ -3899,7 +7029,10 @@
       "spread": 0.42,
       "tips10": 2.11,
       "bei10": 2.36,
-      "hy_spread": 2.74
+      "hy_spread": 2.74,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-05",
@@ -3909,7 +7042,36 @@
       "spread": 0.38,
       "tips10": 2.19,
       "bei10": 2.36,
-      "hy_spread": 2.76
+      "hy_spread": 2.76,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-06-06",
+      "net_liq": 5.835,
+      "dgs10": 4.55,
+      "dgs2": 4.17,
+      "spread": 0.38,
+      "tips10": 2.19,
+      "bei10": 2.36,
+      "hy_spread": 2.76,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-06-07",
+      "net_liq": 5.835,
+      "dgs10": 4.55,
+      "dgs2": 4.17,
+      "spread": 0.38,
+      "tips10": 2.19,
+      "bei10": 2.36,
+      "hy_spread": 2.76,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-08",
@@ -3919,7 +7081,10 @@
       "spread": 0.41,
       "tips10": 2.21,
       "bei10": 2.35,
-      "hy_spread": 2.75
+      "hy_spread": 2.75,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-09",
@@ -3929,7 +7094,10 @@
       "spread": 0.4,
       "tips10": 2.2,
       "bei10": 2.33,
-      "hy_spread": 2.78
+      "hy_spread": 2.78,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-10",
@@ -3939,7 +7107,10 @@
       "spread": 0.42,
       "tips10": 2.21,
       "bei10": 2.34,
-      "hy_spread": 2.8
+      "hy_spread": 2.8,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-11",
@@ -3949,7 +7120,10 @@
       "spread": 0.4,
       "tips10": 2.16,
       "bei10": 2.29,
-      "hy_spread": 2.78
+      "hy_spread": 2.78,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-12",
@@ -3959,7 +7133,36 @@
       "spread": 0.39,
       "tips10": 2.17,
       "bei10": 2.31,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-06-13",
+      "net_liq": 5.897,
+      "dgs10": 4.48,
+      "dgs2": 4.09,
+      "spread": 0.39,
+      "tips10": 2.17,
+      "bei10": 2.31,
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-06-14",
+      "net_liq": 5.897,
+      "dgs10": 4.48,
+      "dgs2": 4.09,
+      "spread": 0.39,
+      "tips10": 2.17,
+      "bei10": 2.31,
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-15",
@@ -3969,7 +7172,10 @@
       "spread": 0.4,
       "tips10": 2.15,
       "bei10": 2.32,
-      "hy_spread": 2.66
+      "hy_spread": 2.66,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-16",
@@ -3979,7 +7185,10 @@
       "spread": 0.38,
       "tips10": 2.14,
       "bei10": 2.29,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-17",
@@ -3989,7 +7198,10 @@
       "spread": 0.29,
       "tips10": 2.23,
       "bei10": 2.26,
-      "hy_spread": 2.63
+      "hy_spread": 2.63,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-18",
@@ -3999,7 +7211,10 @@
       "spread": 0.27,
       "tips10": 2.21,
       "bei10": 2.25,
-      "hy_spread": 2.66
+      "hy_spread": 2.66,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-19",
@@ -4009,7 +7224,36 @@
       "spread": 0.27,
       "tips10": 2.21,
       "bei10": 2.25,
-      "hy_spread": 2.66
+      "hy_spread": 2.66,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-06-20",
+      "net_liq": 5.855,
+      "dgs10": 4.46,
+      "dgs2": 4.19,
+      "spread": 0.27,
+      "tips10": 2.21,
+      "bei10": 2.25,
+      "hy_spread": 2.66,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-06-21",
+      "net_liq": 5.855,
+      "dgs10": 4.46,
+      "dgs2": 4.19,
+      "spread": 0.27,
+      "tips10": 2.21,
+      "bei10": 2.25,
+      "hy_spread": 2.66,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-22",
@@ -4019,7 +7263,10 @@
       "spread": 0.27,
       "tips10": 2.28,
       "bei10": 2.23,
-      "hy_spread": 2.65
+      "hy_spread": 2.65,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-23",
@@ -4029,7 +7276,10 @@
       "spread": 0.34,
       "tips10": 2.29,
       "bei10": 2.21,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-24",
@@ -4039,7 +7289,10 @@
       "spread": 0.3,
       "tips10": 2.23,
       "bei10": 2.18,
-      "hy_spread": 2.76
+      "hy_spread": 2.76,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-25",
@@ -4049,7 +7302,10 @@
       "spread": 0.31,
       "tips10": 2.19,
       "bei10": 2.21,
-      "hy_spread": 2.78
+      "hy_spread": 2.78,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-26",
@@ -4059,7 +7315,36 @@
       "spread": 0.31,
       "tips10": 2.18,
       "bei10": 2.2,
-      "hy_spread": 2.83
+      "hy_spread": 2.83,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-06-27",
+      "net_liq": 5.811,
+      "dgs10": 4.38,
+      "dgs2": 4.07,
+      "spread": 0.31,
+      "tips10": 2.18,
+      "bei10": 2.2,
+      "hy_spread": 2.83,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-06-28",
+      "net_liq": 5.811,
+      "dgs10": 4.38,
+      "dgs2": 4.07,
+      "spread": 0.31,
+      "tips10": 2.18,
+      "bei10": 2.2,
+      "hy_spread": 2.83,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-29",
@@ -4069,7 +7354,10 @@
       "spread": 0.28,
       "tips10": 2.16,
       "bei10": 2.22,
-      "hy_spread": 2.8
+      "hy_spread": 2.8,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-06-30",
@@ -4079,7 +7367,10 @@
       "spread": 0.3,
       "tips10": 2.2,
       "bei10": 2.24,
-      "hy_spread": 2.75
+      "hy_spread": 2.75,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-07-01",
@@ -4089,7 +7380,10 @@
       "spread": 0.31,
       "tips10": 2.25,
       "bei10": 2.23,
-      "hy_spread": 2.74
+      "hy_spread": 2.74,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-07-02",
@@ -4099,7 +7393,10 @@
       "spread": 0.35,
       "tips10": 2.26,
       "bei10": 2.23,
-      "hy_spread": 2.75
+      "hy_spread": 2.75,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-07-03",
@@ -4109,7 +7406,36 @@
       "spread": 0.35,
       "tips10": 2.26,
       "bei10": 2.23,
-      "hy_spread": 2.74
+      "hy_spread": 2.74,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-07-04",
+      "net_liq": 5.842,
+      "dgs10": 4.49,
+      "dgs2": 4.14,
+      "spread": 0.35,
+      "tips10": 2.26,
+      "bei10": 2.23,
+      "hy_spread": 2.74,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-07-05",
+      "net_liq": 5.842,
+      "dgs10": 4.49,
+      "dgs2": 4.14,
+      "spread": 0.35,
+      "tips10": 2.26,
+      "bei10": 2.23,
+      "hy_spread": 2.74,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-07-06",
@@ -4119,7 +7445,10 @@
       "spread": 0.35,
       "tips10": 2.24,
       "bei10": 2.24,
-      "hy_spread": 2.72
+      "hy_spread": 2.72,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-07-07",
@@ -4129,7 +7458,10 @@
       "spread": 0.36,
       "tips10": 2.3,
       "bei10": 2.25,
-      "hy_spread": 2.67
+      "hy_spread": 2.67,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-07-08",
@@ -4139,7 +7471,10 @@
       "spread": 0.35,
       "tips10": 2.31,
       "bei10": 2.25,
-      "hy_spread": 2.7
+      "hy_spread": 2.7,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-07-09",
@@ -4149,7 +7484,10 @@
       "spread": 0.38,
       "tips10": 2.31,
       "bei10": 2.23,
-      "hy_spread": 2.7
+      "hy_spread": 2.7,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-07-10",
@@ -4159,7 +7497,36 @@
       "spread": 0.35,
       "tips10": 2.32,
       "bei10": 2.24,
-      "hy_spread": 2.69
+      "hy_spread": 2.69,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-07-11",
+      "net_liq": 5.961,
+      "dgs10": 4.56,
+      "dgs2": 4.21,
+      "spread": 0.35,
+      "tips10": 2.32,
+      "bei10": 2.24,
+      "hy_spread": 2.69,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
+    },
+    {
+      "date": "2026-07-12",
+      "net_liq": 5.961,
+      "dgs10": 4.56,
+      "dgs2": 4.21,
+      "spread": 0.35,
+      "tips10": 2.32,
+      "bei10": 2.24,
+      "hy_spread": 2.69,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-07-13",
@@ -4169,7 +7536,10 @@
       "spread": 0.36,
       "tips10": 2.36,
       "bei10": 2.26,
-      "hy_spread": 2.69
+      "hy_spread": 2.69,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-07-14",
@@ -4179,7 +7549,10 @@
       "spread": 0.4,
       "tips10": 2.33,
       "bei10": 2.25,
-      "hy_spread": 2.72
+      "hy_spread": 2.72,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-07-15",
@@ -4189,7 +7562,10 @@
       "spread": 0.42,
       "tips10": 2.32,
       "bei10": 2.23,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 2.5,
+      "policy_diff": 1.25
     },
     {
       "date": "2026-07-16",
@@ -4199,7 +7575,10 @@
       "spread": 0.41,
       "tips10": 2.35,
       "bei10": 2.22,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-07-17",
@@ -4209,7 +7588,36 @@
       "spread": 0.37,
       "tips10": 2.31,
       "bei10": 2.24,
-      "hy_spread": 2.73
+      "hy_spread": 2.73,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-07-18",
+      "net_liq": 5.987,
+      "dgs10": 4.55,
+      "dgs2": 4.18,
+      "spread": 0.37,
+      "tips10": 2.31,
+      "bei10": 2.24,
+      "hy_spread": 2.73,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-07-19",
+      "net_liq": 5.987,
+      "dgs10": 4.55,
+      "dgs2": 4.18,
+      "spread": 0.37,
+      "tips10": 2.31,
+      "bei10": 2.24,
+      "hy_spread": 2.73,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-07-20",
@@ -4219,7 +7627,10 @@
       "spread": 0.39,
       "tips10": 2.35,
       "bei10": 2.25,
-      "hy_spread": 2.69
+      "hy_spread": 2.69,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-07-21",
@@ -4229,7 +7640,10 @@
       "spread": 0.37,
       "tips10": 2.37,
       "bei10": 2.26,
-      "hy_spread": 2.69
+      "hy_spread": 2.69,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-07-22",
@@ -4239,7 +7653,10 @@
       "spread": 0.36,
       "tips10": 2.39,
       "bei10": 2.28,
-      "hy_spread": 2.68
+      "hy_spread": 2.68,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-07-23",
@@ -4249,7 +7666,10 @@
       "spread": 0.34,
       "tips10": 2.43,
       "bei10": 2.28,
-      "hy_spread": 2.77
+      "hy_spread": 2.77,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-07-24",
@@ -4259,7 +7679,36 @@
       "spread": 0.36,
       "tips10": 2.43,
       "bei10": 2.26,
-      "hy_spread": 2.79
+      "hy_spread": 2.79,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-07-25",
+      "net_liq": 5.917,
+      "dgs10": 4.69,
+      "dgs2": 4.33,
+      "spread": 0.36,
+      "tips10": 2.43,
+      "bei10": 2.26,
+      "hy_spread": 2.79,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-07-26",
+      "net_liq": 5.917,
+      "dgs10": 4.69,
+      "dgs2": 4.33,
+      "spread": 0.36,
+      "tips10": 2.43,
+      "bei10": 2.26,
+      "hy_spread": 2.79,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-07-27",
@@ -4269,7 +7718,10 @@
       "spread": 0.34,
       "tips10": 2.44,
       "bei10": 2.21,
-      "hy_spread": 2.81
+      "hy_spread": 2.81,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-07-28",
@@ -4279,7 +7731,10 @@
       "spread": 0.35,
       "tips10": 2.41,
       "bei10": 2.2,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-07-29",
@@ -4289,7 +7744,10 @@
       "spread": 0.45,
       "tips10": 2.41,
       "bei10": 2.26,
-      "hy_spread": 2.87
+      "hy_spread": 2.87,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-07-30",
@@ -4299,7 +7757,10 @@
       "spread": 0.45,
       "tips10": 2.41,
       "bei10": 2.27,
-      "hy_spread": 2.84
+      "hy_spread": 2.84,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-07-31",
@@ -4309,7 +7770,36 @@
       "spread": 0.47,
       "tips10": 2.47,
       "bei10": 2.28,
-      "hy_spread": 2.85
+      "hy_spread": 2.85,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-08-01",
+      "net_liq": 5.825,
+      "dgs10": 4.75,
+      "dgs2": 4.28,
+      "spread": 0.47,
+      "tips10": 2.47,
+      "bei10": 2.28,
+      "hy_spread": 2.85,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-08-02",
+      "net_liq": 5.825,
+      "dgs10": 4.75,
+      "dgs2": 4.28,
+      "spread": 0.47,
+      "tips10": 2.47,
+      "bei10": 2.28,
+      "hy_spread": 2.85,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-03",
@@ -4319,7 +7809,10 @@
       "spread": 0.45,
       "tips10": 2.43,
       "bei10": 2.27,
-      "hy_spread": 2.78
+      "hy_spread": 2.78,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-04",
@@ -4329,7 +7822,10 @@
       "spread": 0.43,
       "tips10": 2.4,
       "bei10": 2.23,
-      "hy_spread": 2.73
+      "hy_spread": 2.73,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-05",
@@ -4339,7 +7835,10 @@
       "spread": 0.45,
       "tips10": 2.41,
       "bei10": 2.22,
-      "hy_spread": 2.75
+      "hy_spread": 2.75,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-06",
@@ -4349,7 +7848,10 @@
       "spread": 0.44,
       "tips10": 2.43,
       "bei10": 2.26,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-07",
@@ -4359,7 +7861,36 @@
       "spread": 0.46,
       "tips10": 2.4,
       "bei10": 2.25,
-      "hy_spread": 2.7
+      "hy_spread": 2.7,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-08-08",
+      "net_liq": 5.84,
+      "dgs10": 4.65,
+      "dgs2": 4.19,
+      "spread": 0.46,
+      "tips10": 2.4,
+      "bei10": 2.25,
+      "hy_spread": 2.7,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-08-09",
+      "net_liq": 5.84,
+      "dgs10": 4.65,
+      "dgs2": 4.19,
+      "spread": 0.46,
+      "tips10": 2.4,
+      "bei10": 2.25,
+      "hy_spread": 2.7,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-10",
@@ -4369,7 +7900,10 @@
       "spread": 0.47,
       "tips10": 2.43,
       "bei10": 2.29,
-      "hy_spread": 2.7
+      "hy_spread": 2.7,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-11",
@@ -4379,7 +7913,10 @@
       "spread": 0.48,
       "tips10": 2.43,
       "bei10": 2.27,
-      "hy_spread": 2.72
+      "hy_spread": 2.72,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-12",
@@ -4389,7 +7926,10 @@
       "spread": 0.48,
       "tips10": 2.42,
       "bei10": 2.26,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-13",
@@ -4399,7 +7939,10 @@
       "spread": 0.48,
       "tips10": 2.39,
       "bei10": 2.24,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-14",
@@ -4409,7 +7952,36 @@
       "spread": 0.51,
       "tips10": 2.41,
       "bei10": 2.27,
-      "hy_spread": 2.67
+      "hy_spread": 2.67,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-08-15",
+      "net_liq": 5.796,
+      "dgs10": 4.68,
+      "dgs2": 4.17,
+      "spread": 0.51,
+      "tips10": 2.41,
+      "bei10": 2.27,
+      "hy_spread": 2.67,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-08-16",
+      "net_liq": 5.796,
+      "dgs10": 4.68,
+      "dgs2": 4.17,
+      "spread": 0.51,
+      "tips10": 2.41,
+      "bei10": 2.27,
+      "hy_spread": 2.67,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-17",
@@ -4419,7 +7991,10 @@
       "spread": 0.53,
       "tips10": 2.44,
       "bei10": 2.28,
-      "hy_spread": 2.7
+      "hy_spread": 2.7,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-18",
@@ -4429,7 +8004,10 @@
       "spread": 0.52,
       "tips10": 2.41,
       "bei10": 2.3,
-      "hy_spread": 2.75
+      "hy_spread": 2.75,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-19",
@@ -4439,7 +8017,10 @@
       "spread": 0.46,
       "tips10": 2.35,
       "bei10": 2.3,
-      "hy_spread": 2.73
+      "hy_spread": 2.73,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-20",
@@ -4449,7 +8030,10 @@
       "spread": 0.5,
       "tips10": 2.35,
       "bei10": 2.34,
-      "hy_spread": 2.75
+      "hy_spread": 2.75,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-21",
@@ -4459,7 +8043,36 @@
       "spread": 0.5,
       "tips10": 2.4,
       "bei10": 2.34,
-      "hy_spread": 2.7
+      "hy_spread": 2.7,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-08-22",
+      "net_liq": 5.792,
+      "dgs10": 4.74,
+      "dgs2": 4.24,
+      "spread": 0.5,
+      "tips10": 2.4,
+      "bei10": 2.34,
+      "hy_spread": 2.7,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-08-23",
+      "net_liq": 5.792,
+      "dgs10": 4.74,
+      "dgs2": 4.24,
+      "spread": 0.5,
+      "tips10": 2.4,
+      "bei10": 2.34,
+      "hy_spread": 2.7,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-24",
@@ -4469,7 +8082,10 @@
       "spread": 0.46,
       "tips10": 2.38,
       "bei10": 2.32,
-      "hy_spread": 2.69
+      "hy_spread": 2.69,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-25",
@@ -4479,7 +8095,10 @@
       "spread": 0.47,
       "tips10": 2.32,
       "bei10": 2.32,
-      "hy_spread": 2.7
+      "hy_spread": 2.7,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-26",
@@ -4489,7 +8108,10 @@
       "spread": 0.47,
       "tips10": 2.34,
       "bei10": 2.32,
-      "hy_spread": 2.67
+      "hy_spread": 2.67,
+      "us_rate": 3.75,
+      "kr_rate": 2.75,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-08-27",
@@ -4499,7 +8121,10 @@
       "spread": 0.47,
       "tips10": 2.34,
       "bei10": 2.33,
-      "hy_spread": 2.63
+      "hy_spread": 2.63,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-08-28",
@@ -4509,7 +8134,36 @@
       "spread": 0.39,
       "tips10": 2.42,
       "bei10": 2.31,
-      "hy_spread": 2.6
+      "hy_spread": 2.6,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
+    },
+    {
+      "date": "2026-08-29",
+      "net_liq": 5.78,
+      "dgs10": 4.73,
+      "dgs2": 4.34,
+      "spread": 0.39,
+      "tips10": 2.42,
+      "bei10": 2.31,
+      "hy_spread": 2.6,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
+    },
+    {
+      "date": "2026-08-30",
+      "net_liq": 5.78,
+      "dgs10": 4.73,
+      "dgs2": 4.34,
+      "spread": 0.39,
+      "tips10": 2.42,
+      "bei10": 2.31,
+      "hy_spread": 2.6,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-08-31",
@@ -4519,7 +8173,10 @@
       "spread": 0.41,
       "tips10": 2.44,
       "bei10": 2.31,
-      "hy_spread": 2.63
+      "hy_spread": 2.63,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-09-01",
@@ -4529,7 +8186,10 @@
       "spread": 0.4,
       "tips10": 2.44,
       "bei10": 2.35,
-      "hy_spread": 2.65
+      "hy_spread": 2.65,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-09-02",
@@ -4539,7 +8199,10 @@
       "spread": 0.4,
       "tips10": 2.45,
       "bei10": 2.34,
-      "hy_spread": 2.66
+      "hy_spread": 2.66,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-09-03",
@@ -4549,7 +8212,10 @@
       "spread": 0.43,
       "tips10": 2.42,
       "bei10": 2.35,
-      "hy_spread": 2.65
+      "hy_spread": 2.65,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-09-04",
@@ -4559,7 +8225,36 @@
       "spread": 0.41,
       "tips10": 2.43,
       "bei10": 2.35,
-      "hy_spread": 2.68
+      "hy_spread": 2.68,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
+    },
+    {
+      "date": "2026-09-05",
+      "net_liq": 5.769,
+      "dgs10": 4.78,
+      "dgs2": 4.37,
+      "spread": 0.41,
+      "tips10": 2.43,
+      "bei10": 2.35,
+      "hy_spread": 2.68,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
+    },
+    {
+      "date": "2026-09-06",
+      "net_liq": 5.769,
+      "dgs10": 4.78,
+      "dgs2": 4.37,
+      "spread": 0.41,
+      "tips10": 2.43,
+      "bei10": 2.35,
+      "hy_spread": 2.68,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-09-07",
@@ -4569,7 +8264,10 @@
       "spread": 0.41,
       "tips10": 2.43,
       "bei10": 2.35,
-      "hy_spread": 2.68
+      "hy_spread": 2.68,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-09-08",
@@ -4579,7 +8277,10 @@
       "spread": 0.41,
       "tips10": 2.43,
       "bei10": 2.37,
-      "hy_spread": 2.67
+      "hy_spread": 2.67,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-09-09",
@@ -4589,7 +8290,10 @@
       "spread": 0.4,
       "tips10": 2.46,
       "bei10": 2.37,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-09-10",
@@ -4599,7 +8303,10 @@
       "spread": 0.39,
       "tips10": 2.55,
       "bei10": 2.4,
-      "hy_spread": 2.7
+      "hy_spread": 2.7,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-09-11",
@@ -4609,7 +8316,36 @@
       "spread": 0.33,
       "tips10": 2.6,
       "bei10": 2.36,
-      "hy_spread": 2.65
+      "hy_spread": 2.65,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
+    },
+    {
+      "date": "2026-09-12",
+      "net_liq": 5.852,
+      "dgs10": 4.96,
+      "dgs2": 4.63,
+      "spread": 0.33,
+      "tips10": 2.6,
+      "bei10": 2.36,
+      "hy_spread": 2.65,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
+    },
+    {
+      "date": "2026-09-13",
+      "net_liq": 5.852,
+      "dgs10": 4.96,
+      "dgs2": 4.63,
+      "spread": 0.33,
+      "tips10": 2.6,
+      "bei10": 2.36,
+      "hy_spread": 2.65,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-09-14",
@@ -4619,7 +8355,10 @@
       "spread": 0.32,
       "tips10": 2.6,
       "bei10": 2.37,
-      "hy_spread": 2.71
+      "hy_spread": 2.71,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-09-15",
@@ -4629,7 +8368,10 @@
       "spread": 0.33,
       "tips10": 2.62,
       "bei10": 2.38,
-      "hy_spread": 2.76
+      "hy_spread": 2.76,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-09-16",
@@ -4639,7 +8381,10 @@
       "spread": 0.27,
       "tips10": 2.68,
       "bei10": 2.33,
-      "hy_spread": 2.7
+      "hy_spread": 2.7,
+      "us_rate": 3.75,
+      "kr_rate": 3.0,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-09-17",
@@ -4649,7 +8394,10 @@
       "spread": 0.27,
       "tips10": 2.61,
       "bei10": 2.33,
-      "hy_spread": 2.7
+      "hy_spread": 2.7,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-09-18",
@@ -4659,7 +8407,36 @@
       "spread": 0.25,
       "tips10": 2.68,
       "bei10": 2.33,
-      "hy_spread": 2.68
+      "hy_spread": 2.68,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-09-19",
+      "net_liq": 5.869,
+      "dgs10": 5.01,
+      "dgs2": 4.76,
+      "spread": 0.25,
+      "tips10": 2.68,
+      "bei10": 2.33,
+      "hy_spread": 2.68,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-09-20",
+      "net_liq": 5.869,
+      "dgs10": 5.01,
+      "dgs2": 4.76,
+      "spread": 0.25,
+      "tips10": 2.68,
+      "bei10": 2.33,
+      "hy_spread": 2.68,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-09-21",
@@ -4669,7 +8446,10 @@
       "spread": 0.2,
       "tips10": 2.62,
       "bei10": 2.34,
-      "hy_spread": 2.66
+      "hy_spread": 2.66,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-09-22",
@@ -4679,7 +8459,10 @@
       "spread": 0.25,
       "tips10": 2.63,
       "bei10": 2.33,
-      "hy_spread": 2.68
+      "hy_spread": 2.68,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-09-23",
@@ -4689,7 +8472,10 @@
       "spread": 0.26,
       "tips10": 2.76,
       "bei10": 2.35,
-      "hy_spread": 2.73
+      "hy_spread": 2.73,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-09-24",
@@ -4699,7 +8485,10 @@
       "spread": 0.31,
       "tips10": 2.85,
       "bei10": 2.33,
-      "hy_spread": 2.8
+      "hy_spread": 2.8,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-09-25",
@@ -4709,7 +8498,36 @@
       "spread": 0.36,
       "tips10": 2.83,
       "bei10": 2.34,
-      "hy_spread": 2.93
+      "hy_spread": 2.93,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-09-26",
+      "net_liq": 5.77,
+      "dgs10": 5.17,
+      "dgs2": 4.81,
+      "spread": 0.36,
+      "tips10": 2.83,
+      "bei10": 2.34,
+      "hy_spread": 2.93,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-09-27",
+      "net_liq": 5.77,
+      "dgs10": 5.17,
+      "dgs2": 4.81,
+      "spread": 0.36,
+      "tips10": 2.83,
+      "bei10": 2.34,
+      "hy_spread": 2.93,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-09-28",
@@ -4719,7 +8537,10 @@
       "spread": 0.32,
       "tips10": 2.9,
       "bei10": 2.34,
-      "hy_spread": 3.02
+      "hy_spread": 3.02,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-09-29",
@@ -4729,7 +8550,10 @@
       "spread": 0.37,
       "tips10": 2.91,
       "bei10": 2.35,
-      "hy_spread": 3.08
+      "hy_spread": 3.08,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-09-30",
@@ -4739,7 +8563,10 @@
       "spread": 0.41,
       "tips10": 2.93,
       "bei10": 2.36,
-      "hy_spread": 3.12
+      "hy_spread": 3.12,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-01",
@@ -4749,7 +8576,10 @@
       "spread": 0.46,
       "tips10": 2.88,
       "bei10": 2.36,
-      "hy_spread": 3.24
+      "hy_spread": 3.24,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-02",
@@ -4759,7 +8589,36 @@
       "spread": 0.45,
       "tips10": 2.92,
       "bei10": 2.36,
-      "hy_spread": 3.1
+      "hy_spread": 3.1,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-10-03",
+      "net_liq": 5.793,
+      "dgs10": 5.28,
+      "dgs2": 4.83,
+      "spread": 0.45,
+      "tips10": 2.92,
+      "bei10": 2.36,
+      "hy_spread": 3.1,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-10-04",
+      "net_liq": 5.793,
+      "dgs10": 5.28,
+      "dgs2": 4.83,
+      "spread": 0.45,
+      "tips10": 2.92,
+      "bei10": 2.36,
+      "hy_spread": 3.1,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-05",
@@ -4769,7 +8628,10 @@
       "spread": 0.47,
       "tips10": 2.95,
       "bei10": 2.36,
-      "hy_spread": 3.12
+      "hy_spread": 3.12,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-06",
@@ -4779,7 +8641,10 @@
       "spread": 0.48,
       "tips10": 2.91,
       "bei10": 2.36,
-      "hy_spread": 3.03
+      "hy_spread": 3.03,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-07",
@@ -4789,7 +8654,10 @@
       "spread": 0.51,
       "tips10": 2.92,
       "bei10": 2.36,
-      "hy_spread": 3.09
+      "hy_spread": 3.09,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-08",
@@ -4799,7 +8667,10 @@
       "spread": 0.47,
       "tips10": 2.87,
       "bei10": 2.35,
-      "hy_spread": 3.15
+      "hy_spread": 3.15,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-09",
@@ -4809,7 +8680,36 @@
       "spread": 0.44,
       "tips10": 2.91,
       "bei10": 2.33,
-      "hy_spread": 3.11
+      "hy_spread": 3.11,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-10-10",
+      "net_liq": 5.867,
+      "dgs10": 5.24,
+      "dgs2": 4.8,
+      "spread": 0.44,
+      "tips10": 2.91,
+      "bei10": 2.33,
+      "hy_spread": 3.11,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-10-11",
+      "net_liq": 5.867,
+      "dgs10": 5.24,
+      "dgs2": 4.8,
+      "spread": 0.44,
+      "tips10": 2.91,
+      "bei10": 2.33,
+      "hy_spread": 3.11,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-12",
@@ -4819,7 +8719,10 @@
       "spread": 0.44,
       "tips10": 2.91,
       "bei10": 2.33,
-      "hy_spread": 3.11
+      "hy_spread": 3.11,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-13",
@@ -4829,7 +8732,10 @@
       "spread": 0.42,
       "tips10": 2.88,
       "bei10": 2.33,
-      "hy_spread": 3.16
+      "hy_spread": 3.16,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-14",
@@ -4839,7 +8745,10 @@
       "spread": 0.37,
       "tips10": 2.84,
       "bei10": 2.35,
-      "hy_spread": 3.25
+      "hy_spread": 3.25,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-15",
@@ -4849,7 +8758,10 @@
       "spread": 0.33,
       "tips10": 2.78,
       "bei10": 2.32,
-      "hy_spread": 3.23
+      "hy_spread": 3.23,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-16",
@@ -4859,7 +8771,36 @@
       "spread": 0.35,
       "tips10": 2.74,
       "bei10": 2.35,
-      "hy_spread": 3.31
+      "hy_spread": 3.31,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-10-17",
+      "net_liq": 5.872,
+      "dgs10": 5.09,
+      "dgs2": 4.74,
+      "spread": 0.35,
+      "tips10": 2.74,
+      "bei10": 2.35,
+      "hy_spread": 3.31,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-10-18",
+      "net_liq": 5.872,
+      "dgs10": 5.09,
+      "dgs2": 4.74,
+      "spread": 0.35,
+      "tips10": 2.74,
+      "bei10": 2.35,
+      "hy_spread": 3.31,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-19",
@@ -4869,7 +8810,10 @@
       "spread": 0.38,
       "tips10": 2.8,
       "bei10": 2.35,
-      "hy_spread": 3.29
+      "hy_spread": 3.29,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-20",
@@ -4879,7 +8823,10 @@
       "spread": 0.33,
       "tips10": 2.77,
       "bei10": 2.35,
-      "hy_spread": 3.33
+      "hy_spread": 3.33,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-21",
@@ -4889,7 +8836,10 @@
       "spread": 0.32,
       "tips10": 2.76,
       "bei10": 2.37,
-      "hy_spread": 3.27
+      "hy_spread": 3.27,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-22",
@@ -4899,7 +8849,10 @@
       "spread": 0.31,
       "tips10": 2.64,
       "bei10": 2.32,
-      "hy_spread": 3.4
+      "hy_spread": 3.4,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-23",
@@ -4909,7 +8862,36 @@
       "spread": 0.31,
       "tips10": 2.66,
       "bei10": 2.34,
-      "hy_spread": 3.38
+      "hy_spread": 3.38,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-10-24",
+      "net_liq": 5.801,
+      "dgs10": 5.0,
+      "dgs2": 4.69,
+      "spread": 0.31,
+      "tips10": 2.66,
+      "bei10": 2.34,
+      "hy_spread": 3.38,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-10-25",
+      "net_liq": 5.801,
+      "dgs10": 5.0,
+      "dgs2": 4.69,
+      "spread": 0.31,
+      "tips10": 2.66,
+      "bei10": 2.34,
+      "hy_spread": 3.38,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-26",
@@ -4919,7 +8901,10 @@
       "spread": 0.32,
       "tips10": 2.66,
       "bei10": 2.34,
-      "hy_spread": 3.3
+      "hy_spread": 3.3,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-27",
@@ -4929,7 +8914,10 @@
       "spread": 0.29,
       "tips10": 2.64,
       "bei10": 2.35,
-      "hy_spread": 3.18
+      "hy_spread": 3.18,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-28",
@@ -4939,7 +8927,10 @@
       "spread": 0.38,
       "tips10": 2.67,
       "bei10": 2.38,
-      "hy_spread": 3.14
+      "hy_spread": 3.14,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-29",
@@ -4949,7 +8940,10 @@
       "spread": 0.37,
       "tips10": 2.63,
       "bei10": 2.35,
-      "hy_spread": 3.26
+      "hy_spread": 3.26,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-10-30",
@@ -4959,7 +8953,36 @@
       "spread": 0.38,
       "tips10": 2.6,
       "bei10": 2.34,
-      "hy_spread": 3.44
+      "hy_spread": 3.44,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-10-31",
+      "net_liq": 5.742,
+      "dgs10": 4.94,
+      "dgs2": 4.56,
+      "spread": 0.38,
+      "tips10": 2.6,
+      "bei10": 2.34,
+      "hy_spread": 3.44,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-11-01",
+      "net_liq": 5.742,
+      "dgs10": 4.94,
+      "dgs2": 4.56,
+      "spread": 0.38,
+      "tips10": 2.6,
+      "bei10": 2.34,
+      "hy_spread": 3.44,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-02",
@@ -4969,7 +8992,10 @@
       "spread": 0.32,
       "tips10": 2.62,
       "bei10": 2.29,
-      "hy_spread": 3.43
+      "hy_spread": 3.43,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-03",
@@ -4979,7 +9005,10 @@
       "spread": 0.34,
       "tips10": 2.65,
       "bei10": 2.3,
-      "hy_spread": 3.4
+      "hy_spread": 3.4,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-04",
@@ -4989,7 +9018,10 @@
       "spread": 0.32,
       "tips10": 2.64,
       "bei10": 2.26,
-      "hy_spread": 3.32
+      "hy_spread": 3.32,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-05",
@@ -4999,7 +9031,10 @@
       "spread": 0.38,
       "tips10": 2.6,
       "bei10": 2.24,
-      "hy_spread": 3.48
+      "hy_spread": 3.48,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-06",
@@ -5009,7 +9044,36 @@
       "spread": 0.35,
       "tips10": 2.63,
       "bei10": 2.23,
-      "hy_spread": 3.42
+      "hy_spread": 3.42,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-11-07",
+      "net_liq": 5.791,
+      "dgs10": 4.86,
+      "dgs2": 4.51,
+      "spread": 0.35,
+      "tips10": 2.63,
+      "bei10": 2.23,
+      "hy_spread": 3.42,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-11-08",
+      "net_liq": 5.791,
+      "dgs10": 4.86,
+      "dgs2": 4.51,
+      "spread": 0.35,
+      "tips10": 2.63,
+      "bei10": 2.23,
+      "hy_spread": 3.42,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-09",
@@ -5019,7 +9083,10 @@
       "spread": 0.32,
       "tips10": 2.66,
       "bei10": 2.22,
-      "hy_spread": 3.34
+      "hy_spread": 3.34,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-10",
@@ -5029,7 +9096,10 @@
       "spread": 0.25,
       "tips10": 2.78,
       "bei10": 2.2,
-      "hy_spread": 3.3
+      "hy_spread": 3.3,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-11",
@@ -5039,7 +9109,10 @@
       "spread": 0.25,
       "tips10": 2.78,
       "bei10": 2.2,
-      "hy_spread": 3.3
+      "hy_spread": 3.3,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-12",
@@ -5049,7 +9122,10 @@
       "spread": 0.24,
       "tips10": 2.86,
       "bei10": 2.24,
-      "hy_spread": 3.2
+      "hy_spread": 3.2,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-13",
@@ -5059,7 +9135,36 @@
       "spread": 0.27,
       "tips10": 2.91,
       "bei10": 2.24,
-      "hy_spread": 3.23
+      "hy_spread": 3.23,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-11-14",
+      "net_liq": 5.844,
+      "dgs10": 5.15,
+      "dgs2": 4.88,
+      "spread": 0.27,
+      "tips10": 2.91,
+      "bei10": 2.24,
+      "hy_spread": 3.23,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-11-15",
+      "net_liq": 5.844,
+      "dgs10": 5.15,
+      "dgs2": 4.88,
+      "spread": 0.27,
+      "tips10": 2.91,
+      "bei10": 2.24,
+      "hy_spread": 3.23,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-16",
@@ -5069,7 +9174,10 @@
       "spread": 0.29,
       "tips10": 2.92,
       "bei10": 2.2,
-      "hy_spread": 3.34
+      "hy_spread": 3.34,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-17",
@@ -5079,7 +9187,10 @@
       "spread": 0.3,
       "tips10": 2.89,
       "bei10": 2.21,
-      "hy_spread": 3.43
+      "hy_spread": 3.43,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-18",
@@ -5089,7 +9200,10 @@
       "spread": 0.27,
       "tips10": 2.88,
       "bei10": 2.19,
-      "hy_spread": 3.47
+      "hy_spread": 3.47,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-19",
@@ -5099,7 +9213,10 @@
       "spread": 0.28,
       "tips10": 2.88,
       "bei10": 2.16,
-      "hy_spread": 3.52
+      "hy_spread": 3.52,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-20",
@@ -5109,7 +9226,36 @@
       "spread": 0.29,
       "tips10": 2.77,
       "bei10": 2.15,
-      "hy_spread": 3.76
+      "hy_spread": 3.76,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-11-21",
+      "net_liq": 5.824,
+      "dgs10": 4.92,
+      "dgs2": 4.63,
+      "spread": 0.29,
+      "tips10": 2.77,
+      "bei10": 2.15,
+      "hy_spread": 3.76,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
+    },
+    {
+      "date": "2026-11-22",
+      "net_liq": 5.824,
+      "dgs10": 4.92,
+      "dgs2": 4.63,
+      "spread": 0.29,
+      "tips10": 2.77,
+      "bei10": 2.15,
+      "hy_spread": 3.76,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-23",
@@ -5119,7 +9265,10 @@
       "spread": 0.29,
       "tips10": 2.79,
       "bei10": 2.13,
-      "hy_spread": 3.63
+      "hy_spread": 3.63,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-24",
@@ -5129,7 +9278,10 @@
       "spread": 0.28,
       "tips10": 2.79,
       "bei10": 2.12,
-      "hy_spread": 3.72
+      "hy_spread": 3.72,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-25",
@@ -5139,7 +9291,10 @@
       "spread": 0.24,
       "tips10": 2.73,
       "bei10": 2.12,
-      "hy_spread": 3.77
+      "hy_spread": 3.77,
+      "us_rate": 4.0,
+      "kr_rate": 3.0,
+      "policy_diff": 1.0
     },
     {
       "date": "2026-11-26",
@@ -5149,7 +9304,10 @@
       "spread": 0.24,
       "tips10": 2.73,
       "bei10": 2.12,
-      "hy_spread": 3.77
+      "hy_spread": 3.77,
+      "us_rate": 4.0,
+      "kr_rate": 3.25,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-11-27",
@@ -5159,7 +9317,36 @@
       "spread": 0.25,
       "tips10": 2.79,
       "bei10": 2.15,
-      "hy_spread": 3.68
+      "hy_spread": 3.68,
+      "us_rate": 4.0,
+      "kr_rate": 3.25,
+      "policy_diff": 0.75
+    },
+    {
+      "date": "2026-11-28",
+      "net_liq": 5.83,
+      "dgs10": 4.94,
+      "dgs2": 4.69,
+      "spread": 0.25,
+      "tips10": 2.79,
+      "bei10": 2.15,
+      "hy_spread": 3.68,
+      "us_rate": 4.0,
+      "kr_rate": 3.25,
+      "policy_diff": 0.75
+    },
+    {
+      "date": "2026-11-29",
+      "net_liq": 5.83,
+      "dgs10": 4.94,
+      "dgs2": 4.69,
+      "spread": 0.25,
+      "tips10": 2.79,
+      "bei10": 2.15,
+      "hy_spread": 3.68,
+      "us_rate": 4.0,
+      "kr_rate": 3.25,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-11-30",
@@ -5169,7 +9356,10 @@
       "spread": 0.19,
       "tips10": 2.78,
       "bei10": 2.15,
-      "hy_spread": 3.6
+      "hy_spread": 3.6,
+      "us_rate": 4.0,
+      "kr_rate": 3.25,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-12-01",
@@ -5179,7 +9369,10 @@
       "spread": 0.22,
       "tips10": 2.88,
       "bei10": 2.18,
-      "hy_spread": 3.51
+      "hy_spread": 3.51,
+      "us_rate": 4.0,
+      "kr_rate": 3.25,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-12-02",
@@ -5189,7 +9382,10 @@
       "spread": 0.21,
       "tips10": 2.91,
       "bei10": 2.16,
-      "hy_spread": 3.48
+      "hy_spread": 3.48,
+      "us_rate": 4.0,
+      "kr_rate": 3.25,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-12-03",
@@ -5199,7 +9395,10 @@
       "spread": 0.22,
       "tips10": 2.95,
       "bei10": 2.13,
-      "hy_spread": 3.48
+      "hy_spread": 3.48,
+      "us_rate": 4.0,
+      "kr_rate": 3.25,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-12-04",
@@ -5209,7 +9408,36 @@
       "spread": 0.22,
       "tips10": 2.9,
       "bei10": 2.11,
-      "hy_spread": 3.55
+      "hy_spread": 3.55,
+      "us_rate": 4.0,
+      "kr_rate": 3.25,
+      "policy_diff": 0.75
+    },
+    {
+      "date": "2026-12-05",
+      "net_liq": 5.775,
+      "dgs10": 5.01,
+      "dgs2": 4.79,
+      "spread": 0.22,
+      "tips10": 2.9,
+      "bei10": 2.11,
+      "hy_spread": 3.55,
+      "us_rate": 4.0,
+      "kr_rate": 3.25,
+      "policy_diff": 0.75
+    },
+    {
+      "date": "2026-12-06",
+      "net_liq": 5.775,
+      "dgs10": 5.01,
+      "dgs2": 4.79,
+      "spread": 0.22,
+      "tips10": 2.9,
+      "bei10": 2.11,
+      "hy_spread": 3.55,
+      "us_rate": 4.0,
+      "kr_rate": 3.25,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-12-07",
@@ -5219,7 +9447,10 @@
       "spread": 0.22,
       "tips10": 2.89,
       "bei10": 2.12,
-      "hy_spread": 3.63
+      "hy_spread": 3.63,
+      "us_rate": 4.0,
+      "kr_rate": 3.25,
+      "policy_diff": 0.75
     },
     {
       "date": "2026-12-08",
@@ -5229,7 +9460,10 @@
       "spread": 0.22,
       "tips10": 2.89,
       "bei10": 2.13,
-      "hy_spread": 3.63
+      "hy_spread": 3.63,
+      "us_rate": 4.0,
+      "kr_rate": 3.25,
+      "policy_diff": 0.75
     }
   ],
   "us_indicators": [
