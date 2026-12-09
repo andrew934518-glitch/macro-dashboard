@@ -24,9 +24,9 @@ def fetch_fred(series_id):
     for obs in observations:
         if obs["value"] != ".":
             records[obs["date"]] = float(obs["value"])
-    return pd.Series(records, name=series_id)
+    return pd.Series(records, name=series_id).sort_index()
 
-# 2. 미국 매크로 지표 병합 및 가공
+# 2. Zone 2용 미국 일간·주간 매크로 지표 병합 및 가공
 fred_ids = [
     "WALCL",        # 연준 총자산 (백만 달러, 주간)
     "WTREGEN",      # 재무부 일반계정 TGA (백만 달러, 주간)
@@ -42,7 +42,6 @@ series_list = [fetch_fred(sid) for sid in fred_ids]
 df_us = pd.concat(series_list, axis=1).sort_index()
 df_us = df_us.ffill().dropna(subset=["DGS10", "WALCL"])
 
-# 연준 순유동성 (단위: 조 달러) = (총자산 - TGA - RRP*1000) / 1,000,000
 df_us["net_liq"] = (df_us["WALCL"] - df_us["WTREGEN"] - (df_us["RRPONTSYD"] * 1000)) / 1_000_000
 df_us["spread_10y2y"] = df_us["DGS10"] - df_us["DGS2"]
 
@@ -59,7 +58,76 @@ for date_str, row in df_us.iterrows():
         "hy_spread": round(row["BAMLH0A0HYM2"], 2) if pd.notna(row["BAMLH0A0HYM2"]) else None,
     })
 
-# 3. 코스피(^KS11) 및 코스닥(^KQ11) 종가 수집
+# 3. Zone 3용 미국 월간 물가·고용 4대 지표 독립 연산
+s_pce = fetch_fred("PCEPILFE")
+pce_mom = ((s_pce / s_pce.shift(1)) - 1) * 100
+pce_mom = pce_mom.dropna()
+
+s_cpi = fetch_fred("CPILFESL")
+cpi_yoy = ((s_cpi / s_cpi.shift(12)) - 1) * 100
+cpi_yoy = cpi_yoy.dropna()
+
+s_payems = fetch_fred("PAYEMS")
+nfp_chg = s_payems.diff().dropna()
+
+s_unrate = fetch_fred("UNRATE").dropna()
+
+pce_latest, pce_prev = round(float(pce_mom.iloc[-1]), 2), round(float(pce_mom.iloc[-2]), 2)
+pce_diff = round(pce_latest - pce_prev, 2)
+
+cpi_latest, cpi_prev = round(float(cpi_yoy.iloc[-1]), 2), round(float(cpi_yoy.iloc[-2]), 2)
+cpi_diff = round(cpi_latest - cpi_prev, 2)
+
+nfp_latest, nfp_prev = int(round(float(nfp_chg.iloc[-1]))), int(round(float(nfp_chg.iloc[-2])))
+nfp_diff = nfp_latest - nfp_prev
+
+unrate_latest, unrate_prev = round(float(s_unrate.iloc[-1]), 1), round(float(s_unrate.iloc[-2]), 1)
+unrate_diff = round(unrate_latest - unrate_prev, 1)
+
+us_indicators = [
+    {
+        "name": "미국 Core PCE (MoM)",
+        "series_id": "PCEPILFE",
+        "category": "물가",
+        "period": pce_mom.index[-1][:7],
+        "prev": f"{pce_prev:+.2f}%",
+        "latest": f"{pce_latest:+.2f}%",
+        "diff": f"{pce_diff:+.2f}%p",
+        "direction": "up" if pce_diff > 0 else ("down" if pce_diff < 0 else "flat")
+    },
+    {
+        "name": "미국 Core CPI (YoY)",
+        "series_id": "CPILFESL",
+        "category": "물가",
+        "period": cpi_yoy.index[-1][:7],
+        "prev": f"{cpi_prev:.2f}%",
+        "latest": f"{cpi_latest:.2f}%",
+        "diff": f"{cpi_diff:+.2f}%p",
+        "direction": "up" if cpi_diff > 0 else ("down" if cpi_diff < 0 else "flat")
+    },
+    {
+        "name": "미국 비농업고용 (NFP)",
+        "series_id": "PAYEMS",
+        "category": "고용",
+        "period": nfp_chg.index[-1][:7],
+        "prev": f"{nfp_prev:+d}K",
+        "latest": f"{nfp_latest:+d}K",
+        "diff": f"{nfp_diff:+d}K",
+        "direction": "up" if nfp_diff > 0 else ("down" if nfp_diff < 0 else "flat")
+    },
+    {
+        "name": "미국 실업률 (Unemployment)",
+        "series_id": "UNRATE",
+        "category": "고용",
+        "period": s_unrate.index[-1][:7],
+        "prev": f"{unrate_prev:.1f}%",
+        "latest": f"{unrate_latest:.1f}%",
+        "diff": f"{unrate_diff:+.1f}%p",
+        "direction": "up" if unrate_diff > 0 else ("down" if unrate_diff < 0 else "flat")
+    }
+]
+
+# 4. 코스피(^KS11) 및 코스닥(^KQ11) 종가 수집
 kospi_df = yf.Ticker("^KS11").history(start=START_DATE)[["Close"]].rename(columns={"Close": "kospi"})
 kosdaq_df = yf.Ticker("^KQ11").history(start=START_DATE)[["Close"]].rename(columns={"Close": "kosdaq"})
 
@@ -76,15 +144,9 @@ for date_str, row in df_kr.iterrows():
         "kosdaq": round(float(row["kosdaq"]), 2),
     })
 
-# 4. JSON 저장
+# 5. JSON 저장
 kst = timezone(timedelta(hours=9))
 output = {
     "updated_at": datetime.now(kst).strftime("%Y-%m-%d %H:%M KST"),
     "us_macro": us_records,
-    "kr_index": kr_records,
-}
-
-with open("macro_data.json", "w", encoding="utf-8") as f:
-    json.dump(output, f, ensure_ascii=False, indent=2)
-
-print("Successfully generated macro_data.json")
+    "us_indicators": us_indicators,
