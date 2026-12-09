@@ -28,6 +28,7 @@ jobs:
       - name: Fetch macro and KRX data
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
         run: python fetch_data.py
 
       - name: Commit and push updated JSON
