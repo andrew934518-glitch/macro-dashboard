@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zone 1 - Market Pulse</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #191919; /* 노션 다크모드 기본 배경색과 일치 */
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .row {
+      width: 100%;
+      margin-bottom: 6px;
+    }
+    .row:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- 1행: 금리 및 환율 -->
+  <div class="row">
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-tickers.js" async>
+      {
+        "symbols": [
+          { "proName": "TVC:US02Y", "title": "US 2Y Yield" },
+          { "proName": "TVC:US10Y", "title": "US 10Y Yield" },
+          { "proName": "TVC:DXY", "title": "DXY (Dollar)" },
+          { "proName": "FX_IDC:USDKRW", "title": "USD/KRW" }
+        ],
+        "isTransparent": false,
+        "showSymbolLogo": false,
+        "colorTheme": "dark",
+        "locale": "kr"
+      }
+      </script>
+    </div>
+  </div>
+
+  <!-- 2행: 변동성 및 실물 원자재 -->
+  <div class="row">
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-tickers.js" async>
+      {
+        "symbols": [
+          { "proName": "CAPITALCOM:VIX", "title": "VIX Index" },
+          { "proName": "TVC:USOIL", "title": "WTI Crude Oil" },
+          { "proName": "CAPITALCOM:COPPER", "title": "Copper (Dr. Copper)" },
+          { "proName": "FOREXCOM:SPX500", "title": "S&P 500" }
+        ],
+        "isTransparent": false,
+        "showSymbolLogo": false,
+        "colorTheme": "dark",
+        "locale": "kr"
+      }
+      </script>
+    </div>
+  </div>
+</body>
+</html>
