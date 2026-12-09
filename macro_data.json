@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 20:17 KST",
+  "updated_at": "2026-12-09 20:30 KST",
   "us_macro": [
     {
       "date": "2024-12-11",
@@ -5230,6 +5230,48 @@
       "tips10": 2.89,
       "bei10": 2.13,
       "hy_spread": 3.63
+    }
+  ],
+  "us_indicators": [
+    {
+      "name": "미국 Core PCE (MoM)",
+      "series_id": "PCEPILFE",
+      "category": "물가",
+      "period": "2026-10",
+      "prev": "+0.32%",
+      "latest": "+0.29%",
+      "diff": "-0.03%p",
+      "direction": "down"
+    },
+    {
+      "name": "미국 Core CPI (YoY)",
+      "series_id": "CPILFESL",
+      "category": "물가",
+      "period": "2026-10",
+      "prev": "2.79%",
+      "latest": "2.87%",
+      "diff": "+0.08%p",
+      "direction": "up"
+    },
+    {
+      "name": "미국 비농업고용 (NFP)",
+      "series_id": "PAYEMS",
+      "category": "고용",
+      "period": "2026-11",
+      "prev": "+144K",
+      "latest": "-6K",
+      "diff": "-150K",
+      "direction": "down"
+    },
+    {
+      "name": "미국 실업률 (Unemployment)",
+      "series_id": "UNRATE",
+      "category": "고용",
+      "period": "2026-11",
+      "prev": "4.1%",
+      "latest": "4.0%",
+      "diff": "-0.1%p",
+      "direction": "down"
     }
   ],
   "kr_index": [
