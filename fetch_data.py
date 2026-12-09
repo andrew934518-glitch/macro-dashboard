@@ -6,7 +6,12 @@ import yfinance as yf
 from datetime import datetime, timedelta, timezone
 
 FRED_API_KEY = os.environ.get("FRED_API_KEY")
-START_DATE = (datetime.now() - timedelta(days=730)).strftime("%Y-%m-%d")
+ECOS_API_KEY = os.environ.get("ECOS_API_KEY", "").strip()
+
+now_dt = datetime.now()
+START_DATE = (now_dt - timedelta(days=730)).strftime("%Y-%m-%d")
+START_YYYYMMDD = (now_dt - timedelta(days=730)).strftime("%Y%m%d")
+END_YYYYMMDD = now_dt.strftime("%Y%m%d")
 
 # 1. FRED 시계열 수집 함수
 def fetch_fred(series_id):
@@ -26,7 +31,28 @@ def fetch_fred(series_id):
             records[obs["date"]] = float(obs["value"])
     return pd.Series(records, name=series_id).sort_index()
 
-# 2. Zone 2용 미국 일간·주간 매크로 지표 병합 및 가공
+# 2. 한국은행 ECOS 기준금리 수집 함수 (통계표 722Y001 / 항목 0101000)
+def fetch_bok_base_rate(api_key, start_ymd, end_ymd):
+    if not api_key:
+        return pd.Series(dtype=float, name="BOK_RATE")
+    url = f"https://ecos.bok.or.kr/api/StatisticSearch/{api_key}/json/kr/1/1000/722Y001/D/{start_ymd}/{end_ymd}/0101000"
+    try:
+        res = requests.get(url, timeout=30)
+        res.raise_for_status()
+        rows = res.json().get("StatisticSearch", {}).get("row", [])
+        records = {}
+        for r in rows:
+            raw_date = r.get("TIME", "")
+            val = r.get("DATA_VALUE", "")
+            if len(raw_date) == 8 and val not in ("", None, "-"):
+                fmt_date = f"{raw_date[:4]}-{raw_date[4:6]}-{raw_date[6:8]}"
+                records[fmt_date] = float(val)
+        return pd.Series(records, name="BOK_RATE").sort_index()
+    except Exception as e:
+        print(f"ECOS fetch warning: {e}")
+        return pd.Series(dtype=float, name="BOK_RATE")
+
+# 3. Zone 2용 미국·한국 매크로 지표 병합 및 가공
 fred_ids = [
     "WALCL",        # 연준 총자산 (백만 달러, 주간)
     "WTREGEN",      # 재무부 일반계정 TGA (백만 달러, 주간)
@@ -35,15 +61,20 @@ fred_ids = [
     "DGS2",         # 미 국채 2년물 금리 (%)
     "DFII10",       # 미 국채 10년물 실질금리 TIPS (%)
     "T10YIE",       # 10년 기대인플레이션 BEI (%)
-    "BAMLH0A0HYM2"  # 미국 하이일드 스프레드 (%)
+    "BAMLH0A0HYM2", # 미국 하이일드 스프레드 (%)
+    "DFEDTARU"      # 미국 기준금리 상단 (%)
 ]
 
 series_list = [fetch_fred(sid) for sid in fred_ids]
+s_bok = fetch_bok_base_rate(ECOS_API_KEY, START_YYYYMMDD, END_YYYYMMDD)
+series_list.append(s_bok)
+
 df_us = pd.concat(series_list, axis=1).sort_index()
 df_us = df_us.ffill().dropna(subset=["DGS10", "WALCL"])
 
 df_us["net_liq"] = (df_us["WALCL"] - df_us["WTREGEN"] - (df_us["RRPONTSYD"] * 1000)) / 1_000_000
 df_us["spread_10y2y"] = df_us["DGS10"] - df_us["DGS2"]
+df_us["policy_diff"] = df_us["DFEDTARU"] - df_us["BOK_RATE"]
 
 us_records = []
 for date_str, row in df_us.iterrows():
@@ -56,9 +87,12 @@ for date_str, row in df_us.iterrows():
         "tips10": round(row["DFII10"], 2) if pd.notna(row["DFII10"]) else None,
         "bei10": round(row["T10YIE"], 2) if pd.notna(row["T10YIE"]) else None,
         "hy_spread": round(row["BAMLH0A0HYM2"], 2) if pd.notna(row["BAMLH0A0HYM2"]) else None,
+        "us_rate": round(row["DFEDTARU"], 2) if pd.notna(row["DFEDTARU"]) else None,
+        "kr_rate": round(row["BOK_RATE"], 2) if pd.notna(row["BOK_RATE"]) else None,
+        "policy_diff": round(row["policy_diff"], 2) if pd.notna(row["policy_diff"]) else None,
     })
 
-# 3. Zone 3용 미국 월간 물가·고용 4대 지표 독립 연산
+# 4. Zone 3용 미국 월간 물가·고용 4대 지표 독립 연산
 s_pce = fetch_fred("PCEPILFE")
 pce_mom = ((s_pce / s_pce.shift(1)) - 1) * 100
 pce_mom = pce_mom.dropna()
@@ -127,7 +161,7 @@ us_indicators = [
     }
 ]
 
-# 4. 코스피(^KS11) 및 코스닥(^KQ11) 종가 수집
+# 5. 코스피(^KS11) 및 코스닥(^KQ11) 종가 수집
 kospi_df = yf.Ticker("^KS11").history(start=START_DATE)[["Close"]].rename(columns={"Close": "kospi"})
 kosdaq_df = yf.Ticker("^KQ11").history(start=START_DATE)[["Close"]].rename(columns={"Close": "kosdaq"})
 
@@ -144,7 +178,7 @@ for date_str, row in df_kr.iterrows():
         "kosdaq": round(float(row["kosdaq"]), 2),
     })
 
-# 5. JSON 저장
+# 6. JSON 저장
 kst = timezone(timedelta(hours=9))
 output = {
     "updated_at": datetime.now(kst).strftime("%Y-%m-%d %H:%M KST"),
@@ -156,4 +190,4 @@ output = {
 with open("macro_data.json", "w", encoding="utf-8") as f:
     json.dump(output, f, ensure_ascii=False, indent=2)
 
-print("Successfully generated macro_data.json with us_indicators")
+print("Successfully generated macro_data.json with US & KR policy rates")
