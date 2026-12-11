@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10 19:41 KST",
+  "updated_at": "2026-12-11 09:31 KST",
   "us_macro": [
     {
       "date": "2024-12-11",
@@ -9467,13 +9467,26 @@
     },
     {
       "date": "2026-12-09",
-      "net_liq": 5.775,
-      "dgs10": 5.01,
-      "dgs2": 4.83,
-      "spread": 0.18,
-      "tips10": 2.88,
+      "net_liq": 5.875,
+      "dgs10": 4.92,
+      "dgs2": 4.78,
+      "spread": 0.14,
+      "tips10": 2.81,
       "bei10": 2.11,
-      "hy_spread": 3.6,
+      "hy_spread": 3.65,
+      "us_rate": 4.0,
+      "kr_rate": 3.25,
+      "policy_diff": 0.75
+    },
+    {
+      "date": "2026-12-10",
+      "net_liq": 5.873,
+      "dgs10": 4.92,
+      "dgs2": 4.78,
+      "spread": 0.14,
+      "tips10": 2.81,
+      "bei10": 2.13,
+      "hy_spread": 3.65,
       "us_rate": 4.0,
       "kr_rate": 3.25,
       "policy_diff": 0.75
@@ -9494,10 +9507,10 @@
       "name": "미국 Core CPI (YoY)",
       "series_id": "CPILFESL",
       "category": "물가",
-      "period": "2026-10",
-      "prev": "2.79%",
-      "latest": "2.87%",
-      "diff": "+0.08%p",
+      "period": "2026-11",
+      "prev": "2.87%",
+      "latest": "2.93%",
+      "diff": "+0.06%p",
       "direction": "up"
     },
     {
@@ -9522,11 +9535,6 @@
     }
   ],
   "kr_index": [
-    {
-      "date": "2024-12-10",
-      "kospi": 2417.84,
-      "kosdaq": 661.59
-    },
     {
       "date": "2024-12-11",
       "kospi": 2442.51,
@@ -11953,9 +11961,9 @@
       "kosdaq": 724.63
     },
     {
-      "date": "2026-12-10",
-      "kospi": 5351.09,
-      "kosdaq": 733.78
+      "date": "2026-12-11",
+      "kospi": 5132.13,
+      "kosdaq": 703.73
     }
   ]
 }
