@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 12:58 KST",
+  "updated_at": "2026-12-16 01:10 KST",
   "us_macro": [
     {
       "date": "2024-12-18",
@@ -9451,6 +9451,19 @@
       "us_rate": 4.25,
       "kr_rate": 3.25,
       "policy_diff": 1.0
+    },
+    {
+      "date": "2026-12-15",
+      "net_liq": 5.875,
+      "dgs10": 4.88,
+      "dgs2": 4.74,
+      "spread": 0.14,
+      "tips10": 2.79,
+      "bei10": 2.08,
+      "hy_spread": 3.8,
+      "us_rate": 4.25,
+      "kr_rate": 3.25,
+      "policy_diff": 1.0
     }
   ],
   "us_indicators": [
@@ -11923,8 +11936,8 @@
     },
     {
       "date": "2026-12-15",
-      "kospi": 4943.7,
-      "kosdaq": 723.79
+      "kospi": 5131.24,
+      "kosdaq": 734.17
     }
   ]
 }
