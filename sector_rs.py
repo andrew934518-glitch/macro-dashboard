@@ -21,8 +21,41 @@ fig.add_hline(y=100, line_dash="dash", line_color="gray")
 fig.update_layout(
     title="미국 11개 섹터 S&P 500(SPY) 대비 상대강도 (최근 6개월, 기준=100)",
     template="plotly_dark",
+    paper_bgcolor="#191919",
+    plot_bgcolor="#191919",
     hovermode="x unified",
-    margin=dict(l=30, r=20, t=45, b=30),
-    legend=dict(orientation="h", y=-0.2)
+    margin=dict(l=35, r=20, t=45, b=35),
+    legend=dict(orientation="h", y=-0.18)
 )
-fig.write_html("docs/sector_rs.html", include_plotlyjs="cdn", full_html=True)
+
+chart_div = fig.to_html(
+    include_plotlyjs="cdn",
+    full_html=False,
+    default_width="100%",
+    default_height="100%",
+    config={"responsive": True, "displayModeBar": False}
+)
+
+html_template = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    html, body {{
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      background-color: #191919;
+      overflow: hidden;
+    }}
+  </style>
+</head>
+<body>
+  {chart_div}
+</body>
+</html>
+"""
+
+with open("docs/sector_rs.html", "w", encoding="utf-8") as f:
+    f.write(html_template)
