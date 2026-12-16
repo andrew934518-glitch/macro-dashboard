@@ -1,3 +1,4 @@
+import time
 import yfinance as yf
 import plotly.graph_objects as go
 
@@ -9,7 +10,11 @@ sectors = {
 }
 tickers = list(sectors.keys()) + ["SPY"]
 
-df = yf.download(tickers, period="6mo", auto_adjust=True, progress=False)["Close"].dropna()
+df = yf.download(tickers, period="6mo", auto_adjust=True, progress=False, threads=False)["Close"].dropna()
+if df.empty:
+    time.sleep(5)
+    df = yf.download(tickers, period="6mo", auto_adjust=True, progress=False, threads=False)["Close"].dropna()
+
 norm = df.div(df.iloc[0])
 rs = norm[list(sectors.keys())].div(norm["SPY"], axis=0) * 100
 
@@ -36,26 +41,27 @@ chart_div = fig.to_html(
     config={"responsive": True, "displayModeBar": False}
 )
 
-html_template = f"""<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <style>
-    html, body {{
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100vh;
-      background-color: #191919;
-      overflow: hidden;
-    }}
-  </style>
-</head>
-<body>
-  {chart_div}
-</body>
-</html>
-"""
+html_template = (
+    '<!DOCTYPE html>\n'
+    '<html lang="ko">\n'
+    '<head>\n'
+    '  <meta charset="UTF-8" />\n'
+    '  <style>\n'
+    '    html, body {\n'
+    '      margin: 0;\n'
+    '      padding: 0;\n'
+    '      width: 100%;\n'
+    '      height: 100vh;\n'
+    '      background-color: #191919;\n'
+    '      overflow: hidden;\n'
+    '    }\n'
+    '  </style>\n'
+    '</head>\n'
+    '<body>\n'
+    + chart_div +
+    '\n</body>\n'
+    '</html>\n'
+)
 
 with open("docs/sector_rs.html", "w", encoding="utf-8") as f:
     f.write(html_template)
