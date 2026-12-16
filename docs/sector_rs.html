@@ -9,19 +9,13 @@ sectors = {
 }
 tickers = list(sectors.keys()) + ["SPY"]
 
-# 배당 재투자 효과를 반영하기 위해 auto_adjust=True 필수 적용
 df = yf.download(tickers, period="6mo", auto_adjust=True, progress=False)["Close"].dropna()
-
-# 기준일(첫 거래일) = 100으로 정규화한 뒤 SPY 대비 상대강도 산출
 norm = df.div(df.iloc[0])
 rs = norm[list(sectors.keys())].div(norm["SPY"], axis=0) * 100
 
 fig = go.Figure()
 for ticker, name in sectors.items():
-    fig.add_trace(go.Scatter(
-        x=rs.index, y=rs[ticker], mode="lines",
-        name=f"{name} ({ticker})"
-    ))
+    fig.add_trace(go.Scatter(x=rs.index, y=rs[ticker], mode="lines", name=f"{name} ({ticker})"))
 
 fig.add_hline(y=100, line_dash="dash", line_color="gray")
 fig.update_layout(
@@ -31,6 +25,4 @@ fig.update_layout(
     margin=dict(l=30, r=20, t=45, b=30),
     legend=dict(orientation="h", y=-0.2)
 )
-
-# include_plotlyjs="cdn"으로 파일 용량을 최소화해 노션 로딩 속도 확보
 fig.write_html("docs/sector_rs.html", include_plotlyjs="cdn", full_html=True)
