@@ -1,0 +1,28 @@
+name: Update Sector Relative Strength Chart
+
+on:
+  schedule:
+    - cron: '30 21 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-chart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install yfinance plotly pandas
+      - run: |
+          mkdir -p docs
+          python scripts/sector_rs.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/sector_rs.html
+          git diff --staged --quiet || git commit -m "Update sector relative strength chart"
+          git push
