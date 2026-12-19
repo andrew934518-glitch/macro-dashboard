@@ -1,6 +1,6 @@
 import json
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -33,6 +33,13 @@ def load_kr_latest() -> dict:
     latest = dict(raw.get("latest", {}))
     latest["has_vkospi"] = bool(raw.get("has_vkospi", False))
     return latest
+
+
+def next_business_day(d: date) -> date:
+    cur = d + timedelta(days=1)
+    while cur.weekday() >= 5:  # 5=토, 6=일
+        cur += timedelta(days=1)
+    return cur
 
 
 def score_us_regime(vix_ratio: float | None, vix: float | None, vrp: float | None, skew: float | None) -> dict:
@@ -150,6 +157,14 @@ def main() -> None:
     kr = load_kr_latest()
     kr_date = kr.get("date", "N/A")
 
+    us_base_d = datetime.strptime(us_date, "%Y-%m-%d").date() if us_date != "N/A" else datetime.now(KST).date()
+    kr_base_d = datetime.strptime(kr_date, "%Y-%m-%d").date() if kr_date != "N/A" else datetime.now(KST).date()
+
+    us_next_date = next_business_day(us_base_d)
+    kr_next_date = next_business_day(kr_base_d)
+    us_next_str = f"{us_next_date} (09:30 EST / 익일 23:30 KST)"
+    kr_next_str = f"{kr_next_date} (09:00 KST)"
+
     us = score_us_regime(vix_ratio, vix, vrp, skew)
     kr_b = score_kr_regime(kr)
     now_str = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
@@ -196,12 +211,13 @@ def main() -> None:
   <div class="card">
     <div class="head">
       <h2>다음 영업일 레짐·가드레일 브리프 (룰 기반 · 확률 예측 아님)</h2>
-      <div class="meta">미장 기준: {us_date} | 국장 기준: {kr_date} | Updated: {now_str}</div>
+      <div class="meta">다음 영업일 — 미장: {us_next_date} · 국장: {kr_next_date} | 데이터 기준: {us_date} / {kr_date} | Updated: {now_str}</div>
     </div>
     <div class="grid">
       <div class="panel">
         <div class="top"><span class="mkt">미국장 (US Session)</span><span class="score {us['cls']}">{us['score']}/100</span></div>
         <div class="badge {us['cls']}">{us['label']}</div>
+        <div class="line"><span class="muted">대상 영업일:</span> {us_next_str}</div>
         <div class="line"><span class="muted">신호:</span> {us['summary']}</div>
         <div class="line"><span class="muted">기본 시나리오:</span> {us['base']}</div>
         <div class="line"><span class="muted">전환 트리거:</span> {us['trigger']}</div>
@@ -210,6 +226,7 @@ def main() -> None:
       <div class="panel">
         <div class="top"><span class="mkt">국내장 (KR Session)</span><span class="score {kr_b['cls']}">{kr_b['score']}/100</span></div>
         <div class="badge {kr_b['cls']}">{kr_b['label']}</div>
+        <div class="line"><span class="muted">대상 영업일:</span> {kr_next_str}</div>
         <div class="line"><span class="muted">신호:</span> {kr_b['summary']}</div>
         <div class="line"><span class="muted">기본 시나리오:</span> {kr_b['base']}</div>
         <div class="line"><span class="muted">전환 트리거:</span> {kr_b['trigger']}</div>
