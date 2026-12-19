@@ -8,19 +8,24 @@ from datetime import datetime, timedelta, timezone
 FRED_API_KEY = os.environ.get("FRED_API_KEY")
 ECOS_API_KEY = os.environ.get("ECOS_API_KEY", "").strip()
 
-now_dt = datetime.now()
+KST = timezone(timedelta(hours=9))
+now_dt = datetime.now(KST)
+
+# 주간 지표(WALCL, WDTGAL) 초입 결측 방지를 위해 15일 버퍼를 두고 수집 후 730일 구간으로 슬라이싱
+FETCH_START_DATE = (now_dt - timedelta(days=745)).strftime("%Y-%m-%d")
 START_DATE = (now_dt - timedelta(days=730)).strftime("%Y-%m-%d")
-START_YYYYMMDD = (now_dt - timedelta(days=730)).strftime("%Y%m%d")
+START_YYYYMMDD = (now_dt - timedelta(days=745)).strftime("%Y%m%d")
 END_YYYYMMDD = now_dt.strftime("%Y%m%d")
 
+
 # 1. FRED 시계열 수집 함수
-def fetch_fred(series_id):
+def fetch_fred(series_id, start_date=FETCH_START_DATE):
     url = "https://api.stlouisfed.org/fred/series/observations"
     params = {
         "series_id": series_id,
         "api_key": FRED_API_KEY,
         "file_type": "json",
-        "observation_start": START_DATE,
+        "observation_start": start_date,
     }
     res = requests.get(url, params=params, timeout=30)
     res.raise_for_status()
@@ -30,6 +35,7 @@ def fetch_fred(series_id):
         if obs["value"] != ".":
             records[obs["date"]] = float(obs["value"])
     return pd.Series(records, name=series_id).sort_index()
+
 
 # 2. 한국은행 ECOS 기준금리 수집 함수 (통계표 722Y001 / 항목 0101000)
 def fetch_bok_base_rate(api_key, start_ymd, end_ymd):
@@ -52,27 +58,32 @@ def fetch_bok_base_rate(api_key, start_ymd, end_ymd):
         print(f"ECOS fetch warning: {e}")
         return pd.Series(dtype=float, name="BOK_RATE")
 
+
 # 3. Zone 2용 미국·한국 매크로 지표 병합 및 가공
 fred_ids = [
-    "WALCL",        # 연준 총자산 (백만 달러, 주간)
-    "WTREGEN",      # 재무부 일반계정 TGA (백만 달러, 주간)
+    "WALCL",        # 연준 총자산 (백만 달러, 주간 수요일 잔액)
+    "WDTGAL",       # 재무부 일반계정 TGA (백만 달러, 주간 수요일 잔액)
     "RRPONTSYD",    # 역레포 RRP (십억 달러, 일간)
     "DGS10",        # 미 국채 10년물 금리 (%)
     "DGS2",         # 미 국채 2년물 금리 (%)
     "DFII10",       # 미 국채 10년물 실질금리 TIPS (%)
     "T10YIE",       # 10년 기대인플레이션 BEI (%)
     "BAMLH0A0HYM2", # 미국 하이일드 스프레드 (%)
-    "DFEDTARU"      # 미국 기준금리 상단 (%)
+    "DFEDTARU",     # 미국 기준금리 상단 (%, 주 7일)
 ]
 
-series_list = [fetch_fred(sid) for sid in fred_ids]
+fred_series = {sid: fetch_fred(sid) for sid in fred_ids}
 s_bok = fetch_bok_base_rate(ECOS_API_KEY, START_YYYYMMDD, END_YYYYMMDD)
-series_list.append(s_bok)
 
-df_us = pd.concat(series_list, axis=1).sort_index()
-df_us = df_us.ffill().dropna(subset=["DGS10", "WALCL"])
+df_us = pd.concat([*fred_series.values(), s_bok], axis=1).sort_index()
+df_us = df_us.ffill()
 
-df_us["net_liq"] = (df_us["WALCL"] - df_us["WTREGEN"] - (df_us["RRPONTSYD"] * 1000)) / 1_000_000
+# DFEDTARU(주 7일)로 유입된 주말 행 제거 및 출력 기준일(730일) 이후 슬라이싱
+df_us = df_us[pd.to_datetime(df_us.index).dayofweek < 5]
+df_us = df_us[df_us.index >= START_DATE]
+df_us = df_us.dropna(subset=["DGS10", "WALCL", "WDTGAL", "RRPONTSYD"])
+
+df_us["net_liq"] = (df_us["WALCL"] - df_us["WDTGAL"] - (df_us["RRPONTSYD"] * 1000)) / 1_000_000
 df_us["spread_10y2y"] = df_us["DGS10"] - df_us["DGS2"]
 df_us["policy_diff"] = df_us["DFEDTARU"] - df_us["BOK_RATE"]
 
@@ -127,7 +138,7 @@ us_indicators = [
         "prev": f"{pce_prev:+.2f}%",
         "latest": f"{pce_latest:+.2f}%",
         "diff": f"{pce_diff:+.2f}%p",
-        "direction": "up" if pce_diff > 0 else ("down" if pce_diff < 0 else "flat")
+        "direction": "up" if pce_diff > 0 else ("down" if pce_diff < 0 else "flat"),
     },
     {
         "name": "미국 Core CPI (YoY)",
@@ -137,7 +148,7 @@ us_indicators = [
         "prev": f"{cpi_prev:.2f}%",
         "latest": f"{cpi_latest:.2f}%",
         "diff": f"{cpi_diff:+.2f}%p",
-        "direction": "up" if cpi_diff > 0 else ("down" if cpi_diff < 0 else "flat")
+        "direction": "up" if cpi_diff > 0 else ("down" if cpi_diff < 0 else "flat"),
     },
     {
         "name": "미국 비농업고용 (NFP)",
@@ -147,7 +158,7 @@ us_indicators = [
         "prev": f"{nfp_prev:+d}K",
         "latest": f"{nfp_latest:+d}K",
         "diff": f"{nfp_diff:+d}K",
-        "direction": "up" if nfp_diff > 0 else ("down" if nfp_diff < 0 else "flat")
+        "direction": "up" if nfp_diff > 0 else ("down" if nfp_diff < 0 else "flat"),
     },
     {
         "name": "미국 실업률 (Unemployment)",
@@ -157,8 +168,8 @@ us_indicators = [
         "prev": f"{unrate_prev:.1f}%",
         "latest": f"{unrate_latest:.1f}%",
         "diff": f"{unrate_diff:+.1f}%p",
-        "direction": "up" if unrate_diff > 0 else ("down" if unrate_diff < 0 else "flat")
-    }
+        "direction": "up" if unrate_diff > 0 else ("down" if unrate_diff < 0 else "flat"),
+    },
 ]
 
 # 5. 코스피(^KS11) 및 코스닥(^KQ11) 종가 수집
@@ -179,9 +190,8 @@ for date_str, row in df_kr.iterrows():
     })
 
 # 6. JSON 저장
-kst = timezone(timedelta(hours=9))
 output = {
-    "updated_at": datetime.now(kst).strftime("%Y-%m-%d %H:%M KST"),
+    "updated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
     "us_macro": us_records,
     "us_indicators": us_indicators,
     "kr_index": kr_records,
@@ -190,4 +200,4 @@ output = {
 with open("macro_data.json", "w", encoding="utf-8") as f:
     json.dump(output, f, ensure_ascii=False, indent=2)
 
-print("Successfully generated macro_data.json with US & KR policy rates")
+print("Successfully generated macro_data.json with WDTGAL & weekday alignment")
