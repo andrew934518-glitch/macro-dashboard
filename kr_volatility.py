@@ -1,0 +1,415 @@
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import yfinance as yf
+
+KST = timezone(timedelta(hours=9))
+
+
+def fetch_close(symbol: str, period: str = "6y") -> pd.Series:
+    hist = yf.Ticker(symbol).history(period=period, auto_adjust=False)
+    if hist.empty or "Close" not in hist.columns:
+        raise RuntimeError(f"데이터 조회 실패: {symbol}")
+    s = hist["Close"].dropna()
+    if s.index.tz is not None:
+        s.index = s.index.tz_localize(None)
+    s.index = s.index.normalize()
+    s = s[~s.index.duplicated(keep="last")]
+    return s
+
+
+def calc_rv20(series: pd.Series) -> pd.Series:
+    """각 시장의 고유 거래일 기준으로 먼저 20거래일 연율화 실현변동성(%) 계산"""
+    log_ret = np.log(series / series.shift(1))
+    return log_ret.rolling(20).std() * np.sqrt(252) * 100
+
+
+def build_dataset() -> dict:
+    ks11 = fetch_close("^KS11")
+    kq11 = fetch_close("^KQ11")
+    spx = fetch_close("^GSPC")
+    usdkrw = fetch_close("KRW=X")
+
+    # 휴장일 중복(0% 수익률)에 의한 변동성 왜곡을 막기 위해 병합 전에 각 시장별 RV20 독립 산출
+    ks_rv = calc_rv20(ks11).rename("KS_RV20")
+    kq_rv = calc_rv20(kq11).rename("KQ_RV20")
+    spx_rv = calc_rv20(spx).rename("SPX_RV20")
+    fx_rv = calc_rv20(usdkrw).rename("FX_RV20")
+    fx_lvl = usdkrw.rename("USDKRW")
+
+    # 한국 거래일(KS_RV20 인덱스) 기준으로 병합
+    df = pd.concat([ks_rv, kq_rv, spx_rv, fx_rv, fx_lvl], axis=1).sort_index()
+    df[["KQ_RV20", "SPX_RV20", "FX_RV20", "USDKRW"]] = df[
+        ["KQ_RV20", "SPX_RV20", "FX_RV20", "USDKRW"]
+    ].ffill(limit=5)
+    df = df.loc[ks_rv.dropna().index].dropna(subset=["KS_RV20", "KQ_RV20", "SPX_RV20", "USDKRW"])
+
+    df["KR_US_SPREAD"] = df["KS_RV20"] - df["SPX_RV20"]
+    df["KQ_KS_RATIO"] = df["KQ_RV20"] / df["KS_RV20"]
+
+    cutoff = df.index.max() - pd.DateOffset(years=5)
+    df = df[df.index >= cutoff]
+
+    def to_list(series: pd.Series, digits: int = 2) -> list:
+        return [None if pd.isna(v) else round(float(v), digits) for v in series]
+
+    latest = df.iloc[-1]
+    return {
+        "dates": [d.strftime("%Y-%m-%d") for d in df.index],
+        "ks_rv": to_list(df["KS_RV20"], 2),
+        "kq_rv": to_list(df["KQ_RV20"], 2),
+        "spread": to_list(df["KR_US_SPREAD"], 2),
+        "usdkrw": to_list(df["USDKRW"], 1),
+        "latest": {
+            "date": df.index[-1].strftime("%Y-%m-%d"),
+            "ks_rv": round(float(latest["KS_RV20"]), 2),
+            "kq_rv": round(float(latest["KQ_RV20"]), 2),
+            "spx_rv": round(float(latest["SPX_RV20"]), 2),
+            "spread": round(float(latest["KR_US_SPREAD"]), 2),
+            "usdkrw": round(float(latest["USDKRW"]), 1),
+            "fx_rv": round(float(latest["FX_RV20"]), 2),
+            "kq_ks_ratio": round(float(latest["KQ_KS_RATIO"]), 2),
+        },
+    }
+
+
+HTML_TEMPLATE = """<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>국내 증시 변동성 및 환율 스트레스 모니터</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #191919;
+    color: #e6e6e6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    padding: 14px;
+  }
+  .card {
+    background: #202020;
+    border: 1px solid #2e2e2e;
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .title-wrap h2 { font-size: 14.5px; font-weight: 700; color: #f3f3f3; }
+  .updated { font-size: 11px; color: #8b949e; margin-top: 3px; }
+  .btn-group { display: flex; gap: 6px; }
+  .btn {
+    background: #2b3036;
+    color: #c9d1d9;
+    border: 1px solid #3a4149;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn.active { background: #3b6ea5; color: #ffffff; border-color: #4f86c6; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .kpi {
+    background: #191919;
+    border: 1px solid #2c2c2c;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .kpi-label { font-size: 11px; color: #8b949e; margin-bottom: 4px; }
+  .kpi-val { font-size: 17px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+  .kpi-sub { font-size: 11px; margin-top: 4px; }
+  .ok { color: #58a6ff; }
+  .warn { color: #e3b341; }
+  .danger { color: #ff7b72; }
+  .chart-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #c9d1d9;
+    margin: 12px 0 6px 2px;
+  }
+  .chart-box { position: relative; height: 210px; width: 100%; }
+  .footnote {
+    margin-top: 12px;
+    font-size: 11px;
+    color: #7d8590;
+    line-height: 1.5;
+  }
+  @media (max-width: 680px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="top-bar">
+      <div class="title-wrap">
+        <h2>국내 증시 변동성 및 환율 스트레스 모니터 (KOSPI · KOSDAQ · KR-US · FX)</h2>
+        <div class="updated">기준일: <span id="base-date"></span> | Updated: __UPDATED__</div>
+      </div>
+      <div class="btn-group">
+        <button class="btn" data-days="90">3M</button>
+        <button class="btn" data-days="180">6M</button>
+        <button class="btn active" data-days="365">1Y</button>
+        <button class="btn" data-days="1825">5Y</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpi-grid"></div>
+
+    <div class="chart-title">1. 국내 실현변동성 (KOSPI RV20 vs KOSDAQ RV20, %) — 20% 돌파 시 고변동 경계</div>
+    <div class="chart-box"><canvas id="krRvChart"></canvas></div>
+
+    <div class="chart-title">2. 한·미 변동성 스프레드 (KOSPI - SPX RV20, 좌축) vs 원/달러 환율 (USD/KRW, 우축)</div>
+    <div class="chart-box"><canvas id="spreadFxChart"></canvas></div>
+
+    <div class="footnote">
+      ※ 판독 기준: KOSPI RV20 &ge; 20%(고변동 국면) | KR-US 스프레드 &gt; +5%p(미국 대비 한국 고유 변동성 확대) | USD/KRW 급등 + FX RV20 &ge; 10%(외국인 수급 이탈 경계)
+    </div>
+  </div>
+
+<script>
+const RAW = __DATA_JSON__;
+
+const hLinePlugin = {
+  id: 'hLinePlugin',
+  afterDatasetsDraw(chart, args, opts) {
+    if (!opts || !opts.lines) return;
+    const { ctx, chartArea: { left, right, top, bottom }, scales } = chart;
+    opts.lines.forEach(line => {
+      const scale = scales[line.scaleId || 'y'];
+      if (!scale) return;
+      const y = scale.getPixelForValue(line.value);
+      if (y < top || y > bottom) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = line.color || '#ff7b72';
+      ctx.lineWidth = 1.2;
+      ctx.moveTo(left, y);
+      ctx.lineTo(right, y);
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+};
+
+function renderKpis() {
+  const L = RAW.latest;
+  document.getElementById('base-date').textContent = L.date;
+
+  const ksStatus = L.ks_rv >= 25
+    ? ['고변동 경계', 'danger']
+    : L.ks_rv >= 18
+      ? ['변동성 확대', 'warn']
+      : ['안정 국면', 'ok'];
+
+  const spStatus = L.spread >= 5
+    ? ['한국 고유 리스크 확대', 'danger']
+    : L.spread > 0
+      ? ['미국 대비 소폭 상회', 'warn']
+      : ['미국 대비 안정', 'ok'];
+
+  const fxStatus = L.fx_rv >= 10
+    ? ['환율 변동성 경계 (FX ' + L.fx_rv.toFixed(1) + '%)', 'danger']
+    : L.fx_rv >= 7.5
+      ? ['환율 흔들림 주의 (FX ' + L.fx_rv.toFixed(1) + '%)', 'warn']
+      : ['환율 안정 (FX ' + L.fx_rv.toFixed(1) + '%)', 'ok'];
+
+  const ratioStatus = L.kq_ks_ratio >= 1.5
+    ? ['코스닥 쏠림·변동 과열', 'danger']
+    : L.kq_ks_ratio >= 1.25
+      ? ['중소형주 변동 우위', 'warn']
+      : ['대형주·중소형주 균형', 'ok'];
+
+  const items = [
+    { label: 'KOSPI RV20 (KQ ' + L.kq_rv.toFixed(1) + '%)', val: L.ks_rv.toFixed(2) + '%', sub: ksStatus[0], cls: ksStatus[1] },
+    { label: 'KR - US RV20 (SPX ' + L.spx_rv.toFixed(1) + '%)', val: (L.spread >= 0 ? '+' : '') + L.spread.toFixed(2) + '%p', sub: spStatus[0], cls: spStatus[1] },
+    { label: 'USD / KRW (야후 기준)', val: L.usdkrw.toLocaleString('en-US', { minimumFractionDigits: 1 }), sub: fxStatus[0], cls: fxStatus[1] },
+    { label: 'KOSDAQ / KOSPI RV 배수', val: L.kq_ks_ratio.toFixed(2) + 'x', sub: ratioStatus[0], cls: ratioStatus[1] },
+  ];
+
+  document.getElementById('kpi-grid').innerHTML = items.map(i => `
+    <div class="kpi">
+      <div class="kpi-label">${i.label}</div>
+      <div class="kpi-val ${i.cls}">${i.val}</div>
+      <div class="kpi-sub ${i.cls}">${i.sub}</div>
+    </div>
+  `).join('');
+}
+
+let krRvChart = null;
+let spreadFxChart = null;
+
+function sliceByDays(days) {
+  const lastDate = new Date(RAW.dates[RAW.dates.length - 1]);
+  const startTime = lastDate.getTime() - days * 86400 * 1000;
+  let startIdx = RAW.dates.findIndex(d => new Date(d).getTime() >= startTime);
+  if (startIdx < 0) startIdx = 0;
+  return {
+    dates: RAW.dates.slice(startIdx),
+    ks_rv: RAW.ks_rv.slice(startIdx),
+    kq_rv: RAW.kq_rv.slice(startIdx),
+    spread: RAW.spread.slice(startIdx),
+    usdkrw: RAW.usdkrw.slice(startIdx),
+  };
+}
+
+function renderCharts(days) {
+  const s = sliceByDays(days);
+  const commonScalesX = {
+    ticks: { color: '#8b949e', maxTicksLimit: 8, font: { size: 10.5 } },
+    grid: { color: 'rgba(255,255,255,0.05)' }
+  };
+
+  if (krRvChart) krRvChart.destroy();
+  krRvChart = new Chart(document.getElementById('krRvChart'), {
+    type: 'line',
+    data: {
+      labels: s.dates,
+      datasets: [
+        {
+          label: 'KOSPI RV20 (%)',
+          data: s.ks_rv,
+          borderColor: '#58a6ff',
+          backgroundColor: 'rgba(88, 166, 255, 0.12)',
+          borderWidth: 1.8,
+          pointRadius: 0,
+          fill: true,
+          spanGaps: true,
+          tension: 0.12
+        },
+        {
+          label: 'KOSDAQ RV20 (%)',
+          data: s.kq_rv,
+          borderColor: '#f78166',
+          borderWidth: 1.5,
+          pointRadius: 0,
+          fill: false,
+          spanGaps: true,
+          tension: 0.12
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { labels: { color: '#c9d1d9', boxWidth: 12, font: { size: 11 } } },
+        hLinePlugin: { lines: [{ value: 20, color: '#ff7b72', scaleId: 'y' }] }
+      },
+      scales: {
+        x: commonScalesX,
+        y: {
+          ticks: { color: '#8b949e', font: { size: 10.5 } },
+          grid: { color: 'rgba(255,255,255,0.06)' }
+        }
+      }
+    },
+    plugins: [hLinePlugin]
+  });
+
+  if (spreadFxChart) spreadFxChart.destroy();
+  spreadFxChart = new Chart(document.getElementById('spreadFxChart'), {
+    type: 'line',
+    data: {
+      labels: s.dates,
+      datasets: [
+        {
+          label: 'KOSPI - SPX RV20 (좌, %p)',
+          data: s.spread,
+          yAxisID: 'y',
+          borderColor: '#3fb950',
+          backgroundColor: 'rgba(63, 185, 80, 0.10)',
+          borderWidth: 1.6,
+          pointRadius: 0,
+          fill: true,
+          spanGaps: true,
+          tension: 0.12
+        },
+        {
+          label: 'USD/KRW (우, 원)',
+          data: s.usdkrw,
+          yAxisID: 'y1',
+          borderColor: '#d29922',
+          borderWidth: 1.5,
+          pointRadius: 0,
+          fill: false,
+          spanGaps: true,
+          tension: 0.12
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { labels: { color: '#c9d1d9', boxWidth: 12, font: { size: 11 } } },
+        hLinePlugin: { lines: [{ value: 0, color: '#ff7b72', scaleId: 'y' }] }
+      },
+      scales: {
+        x: commonScalesX,
+        y: {
+          position: 'left',
+          ticks: { color: '#3fb950', font: { size: 10.5 } },
+          grid: { color: 'rgba(255,255,255,0.06)' }
+        },
+        y1: {
+          position: 'right',
+          ticks: { color: '#d29922', font: { size: 10.5 } },
+          grid: { drawOnChartArea: false }
+        }
+      }
+    },
+    plugins: [hLinePlugin]
+  });
+}
+
+renderKpis();
+renderCharts(365);
+
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCharts(Number(btn.dataset.days));
+  });
+});
+</script>
+</body>
+</html>
+"""
+
+
+def main() -> None:
+    dataset = build_dataset()
+    now_str = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    html = (
+        HTML_TEMPLATE.replace("__DATA_JSON__", json.dumps(dataset, ensure_ascii=False))
+        .replace("__UPDATED__", now_str)
+    )
+    out_path = Path("docs/kr_volatility.html")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(html, encoding="utf-8")
+    print(f"Generated {out_path} (latest={dataset['latest']['date']})")
+
+
+if __name__ == "__main__":
+    main()
