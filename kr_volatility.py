@@ -1,12 +1,18 @@
 import json
+import os
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import requests
 import yfinance as yf
 
 KST = timezone(timedelta(hours=9))
+KRX_API_KEY = os.environ.get("KRX_API_KEY", "").strip()
+KRX_URL = "https://data-dbg.krx.co.kr/svc/apis/idx/drvprod_dd_trd"
+CACHE_PATH = Path("vkospi_cache.json")
 
 
 def fetch_close(symbol: str, period: str = "6y") -> pd.Series:
@@ -22,9 +28,70 @@ def fetch_close(symbol: str, period: str = "6y") -> pd.Series:
 
 
 def calc_rv20(series: pd.Series) -> pd.Series:
-    """각 시장의 고유 거래일 기준으로 먼저 20거래일 연율화 실현변동성(%) 계산"""
     log_ret = np.log(series / series.shift(1))
     return log_ret.rolling(20).std() * np.sqrt(252) * 100
+
+
+def fetch_vkospi_one_day(bas_dd: str) -> float | None:
+    if not KRX_API_KEY:
+        return None
+    try:
+        res = requests.get(
+            KRX_URL,
+            headers={"AUTH_KEY": KRX_API_KEY},
+            params={"basDd": bas_dd},
+            timeout=10,
+        )
+        if res.status_code != 200:
+            return None
+        rows = res.json().get("OutBlock_1", [])
+        for r in rows:
+            name = str(r.get("IDX_NM", "")).replace(" ", "")
+            if "코스피200변동성" in name or "VKOSPI" in name.upper():
+                val_str = str(r.get("CLSPRC_IDX", "")).replace(",", "").strip()
+                if val_str and val_str != "-":
+                    return float(val_str)
+    except Exception:
+        return None
+    return None
+
+
+def update_vkospi_series(target_dates: pd.DatetimeIndex) -> pd.Series:
+    cache: dict[str, float] = {}
+    if CACHE_PATH.exists():
+        try:
+            cache = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            cache = {}
+
+    if KRX_API_KEY:
+        # 최초 실행 시 최근 1년(약 250거래일)만 백필, 이후에는 누락된 최근 거래일만 증분 조회
+        one_year_ago = target_dates.max() - pd.DateOffset(years=1)
+        recent_dates = [d for d in target_dates if d >= one_year_ago]
+        missing = [d for d in recent_dates if d.strftime("%Y-%m-%d") not in cache]
+
+        fetched_cnt = 0
+        for d in missing:
+            key = d.strftime("%Y-%m-%d")
+            val = fetch_vkospi_one_day(d.strftime("%Y%m%d"))
+            if val is not None:
+                cache[key] = val
+                fetched_cnt += 1
+            time.sleep(0.05)
+
+        if fetched_cnt > 0:
+            CACHE_PATH.write_text(
+                json.dumps(dict(sorted(cache.items())), ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+            print(f"Updated vkospi_cache.json (+{fetched_cnt} days, total={len(cache)})")
+
+    if not cache:
+        return pd.Series(dtype=float, name="VKOSPI")
+
+    s = pd.Series(cache, name="VKOSPI", dtype=float)
+    s.index = pd.to_datetime(s.index)
+    return s.sort_index()
 
 
 def build_dataset() -> dict:
@@ -33,22 +100,22 @@ def build_dataset() -> dict:
     spx = fetch_close("^GSPC")
     usdkrw = fetch_close("KRW=X")
 
-    # 휴장일 중복(0% 수익률)에 의한 변동성 왜곡을 막기 위해 병합 전에 각 시장별 RV20 독립 산출
     ks_rv = calc_rv20(ks11).rename("KS_RV20")
     kq_rv = calc_rv20(kq11).rename("KQ_RV20")
     spx_rv = calc_rv20(spx).rename("SPX_RV20")
     fx_rv = calc_rv20(usdkrw).rename("FX_RV20")
     fx_lvl = usdkrw.rename("USDKRW")
 
-    # 한국 거래일(KS_RV20 인덱스) 기준으로 병합
-    df = pd.concat([ks_rv, kq_rv, spx_rv, fx_rv, fx_lvl], axis=1).sort_index()
+    vkospi = update_vkospi_series(ks_rv.dropna().index)
+
+    df = pd.concat([ks_rv, kq_rv, spx_rv, fx_rv, fx_lvl, vkospi], axis=1).sort_index()
     df[["KQ_RV20", "SPX_RV20", "FX_RV20", "USDKRW"]] = df[
         ["KQ_RV20", "SPX_RV20", "FX_RV20", "USDKRW"]
     ].ffill(limit=5)
     df = df.loc[ks_rv.dropna().index].dropna(subset=["KS_RV20", "KQ_RV20", "SPX_RV20", "USDKRW"])
 
     df["KR_US_SPREAD"] = df["KS_RV20"] - df["SPX_RV20"]
-    df["KQ_KS_RATIO"] = df["KQ_RV20"] / df["KS_RV20"]
+    df["KR_VRP"] = df["VKOSPI"] - df["KS_RV20"]
 
     cutoff = df.index.max() - pd.DateOffset(years=5)
     df = df[df.index >= cutoff]
@@ -57,21 +124,28 @@ def build_dataset() -> dict:
         return [None if pd.isna(v) else round(float(v), digits) for v in series]
 
     latest = df.iloc[-1]
+    has_vkospi = df["VKOSPI"].notna().any()
+    latest_vk = None if pd.isna(latest["VKOSPI"]) else round(float(latest["VKOSPI"]), 2)
+    latest_vrp = None if pd.isna(latest["KR_VRP"]) else round(float(latest["KR_VRP"]), 2)
+
     return {
         "dates": [d.strftime("%Y-%m-%d") for d in df.index],
         "ks_rv": to_list(df["KS_RV20"], 2),
         "kq_rv": to_list(df["KQ_RV20"], 2),
+        "vkospi": to_list(df["VKOSPI"], 2),
         "spread": to_list(df["KR_US_SPREAD"], 2),
         "usdkrw": to_list(df["USDKRW"], 1),
+        "has_vkospi": bool(has_vkospi),
         "latest": {
             "date": df.index[-1].strftime("%Y-%m-%d"),
             "ks_rv": round(float(latest["KS_RV20"]), 2),
             "kq_rv": round(float(latest["KQ_RV20"]), 2),
             "spx_rv": round(float(latest["SPX_RV20"]), 2),
+            "vkospi": latest_vk,
+            "kr_vrp": latest_vrp,
             "spread": round(float(latest["KR_US_SPREAD"]), 2),
             "usdkrw": round(float(latest["USDKRW"]), 1),
             "fx_rv": round(float(latest["FX_RV20"]), 2),
-            "kq_ks_ratio": round(float(latest["KQ_KS_RATIO"]), 2),
         },
     }
 
@@ -81,7 +155,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>국내 증시 변동성 및 환율 스트레스 모니터</title>
+<title>국내 증시 변동성 및 VKOSPI 모니터</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -159,7 +233,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <div class="card">
     <div class="top-bar">
       <div class="title-wrap">
-        <h2>국내 증시 변동성 및 환율 스트레스 모니터 (KOSPI · KOSDAQ · KR-US · FX)</h2>
+        <h2>국내 증시 변동성 레짐 모니터 (VKOSPI · KOSPI RV20 · KR-US · FX)</h2>
         <div class="updated">기준일: <span id="base-date"></span> | Updated: __UPDATED__</div>
       </div>
       <div class="btn-group">
@@ -172,14 +246,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     <div class="kpi-grid" id="kpi-grid"></div>
 
-    <div class="chart-title">1. 국내 실현변동성 (KOSPI RV20 vs KOSDAQ RV20, %) — 20% 돌파 시 고변동 경계</div>
+    <div class="chart-title">1. 국내 내재·실현 변동성 (VKOSPI vs KOSPI RV20 · KOSDAQ RV20, %)</div>
     <div class="chart-box"><canvas id="krRvChart"></canvas></div>
 
     <div class="chart-title">2. 한·미 변동성 스프레드 (KOSPI - SPX RV20, 좌축) vs 원/달러 환율 (USD/KRW, 우축)</div>
     <div class="chart-box"><canvas id="spreadFxChart"></canvas></div>
 
     <div class="footnote">
-      ※ 판독 기준: KOSPI RV20 &ge; 20%(고변동 국면) | KR-US 스프레드 &gt; +5%p(미국 대비 한국 고유 변동성 확대) | USD/KRW 급등 + FX RV20 &ge; 10%(외국인 수급 이탈 경계)
+      ※ 판독 기준: VKOSPI &ge; 25(공포 경계) | KR VRP(VKOSPI - RV20) &lt; 0(실제 장세 역전·헤지 압력) | KR-US 스프레드 &gt; +5%p(한국 고유 변동성 확대)
     </div>
   </div>
 
@@ -213,11 +287,23 @@ function renderKpis() {
   const L = RAW.latest;
   document.getElementById('base-date').textContent = L.date;
 
-  const ksStatus = L.ks_rv >= 25
-    ? ['고변동 경계', 'danger']
-    : L.ks_rv >= 18
-      ? ['변동성 확대', 'warn']
-      : ['안정 국면', 'ok'];
+  const vkVal = L.vkospi === null ? 'N/A' : L.vkospi.toFixed(2);
+  const vkStatus = L.vkospi === null
+    ? ['KRX API 대기', 'warn']
+    : L.vkospi >= 25
+      ? ['고변동 공포 경계', 'danger']
+      : L.vkospi >= 18
+        ? ['주의 구간', 'warn']
+        : ['안정 국면', 'ok'];
+
+  const vrpVal = L.kr_vrp === null ? 'N/A' : (L.kr_vrp >= 0 ? '+' : '') + L.kr_vrp.toFixed(2) + 'pt';
+  const vrpStatus = L.kr_vrp === null
+    ? ['RV20 ' + L.ks_rv.toFixed(1) + '%', 'warn']
+    : L.kr_vrp < 0
+      ? ['역전 (변동성 증폭 주의)', 'danger']
+      : L.kr_vrp < 2
+        ? ['프리미엄 축소', 'warn']
+        : ['정상 프리미엄', 'ok'];
 
   const spStatus = L.spread >= 5
     ? ['한국 고유 리스크 확대', 'danger']
@@ -226,22 +312,16 @@ function renderKpis() {
       : ['미국 대비 안정', 'ok'];
 
   const fxStatus = L.fx_rv >= 10
-    ? ['환율 변동성 경계 (FX ' + L.fx_rv.toFixed(1) + '%)', 'danger']
+    ? ['환율 변동성 경계 (' + L.fx_rv.toFixed(1) + '%)', 'danger']
     : L.fx_rv >= 7.5
-      ? ['환율 흔들림 주의 (FX ' + L.fx_rv.toFixed(1) + '%)', 'warn']
-      : ['환율 안정 (FX ' + L.fx_rv.toFixed(1) + '%)', 'ok'];
-
-  const ratioStatus = L.kq_ks_ratio >= 1.5
-    ? ['코스닥 쏠림·변동 과열', 'danger']
-    : L.kq_ks_ratio >= 1.25
-      ? ['중소형주 변동 우위', 'warn']
-      : ['대형주·중소형주 균형', 'ok'];
+      ? ['환율 주의 (' + L.fx_rv.toFixed(1) + '%)', 'warn']
+      : ['환율 안정 (' + L.fx_rv.toFixed(1) + '%)', 'ok'];
 
   const items = [
-    { label: 'KOSPI RV20 (KQ ' + L.kq_rv.toFixed(1) + '%)', val: L.ks_rv.toFixed(2) + '%', sub: ksStatus[0], cls: ksStatus[1] },
+    { label: 'VKOSPI (내재변동성)', val: vkVal, sub: vkStatus[0], cls: vkStatus[1] },
+    { label: 'VKOSPI - RV20 (KR VRP)', val: vrpVal, sub: vrpStatus[0], cls: vrpStatus[1] },
     { label: 'KR - US RV20 (SPX ' + L.spx_rv.toFixed(1) + '%)', val: (L.spread >= 0 ? '+' : '') + L.spread.toFixed(2) + '%p', sub: spStatus[0], cls: spStatus[1] },
     { label: 'USD / KRW (야후 기준)', val: L.usdkrw.toLocaleString('en-US', { minimumFractionDigits: 1 }), sub: fxStatus[0], cls: fxStatus[1] },
-    { label: 'KOSDAQ / KOSPI RV 배수', val: L.kq_ks_ratio.toFixed(2) + 'x', sub: ratioStatus[0], cls: ratioStatus[1] },
   ];
 
   document.getElementById('kpi-grid').innerHTML = items.map(i => `
@@ -265,6 +345,7 @@ function sliceByDays(days) {
     dates: RAW.dates.slice(startIdx),
     ks_rv: RAW.ks_rv.slice(startIdx),
     kq_rv: RAW.kq_rv.slice(startIdx),
+    vkospi: RAW.vkospi.slice(startIdx),
     spread: RAW.spread.slice(startIdx),
     usdkrw: RAW.usdkrw.slice(startIdx),
   };
@@ -277,42 +358,55 @@ function renderCharts(days) {
     grid: { color: 'rgba(255,255,255,0.05)' }
   };
 
+  const rvDatasets = [
+    {
+      label: 'KOSPI RV20 (%)',
+      data: s.ks_rv,
+      borderColor: '#58a6ff',
+      backgroundColor: 'rgba(88, 166, 255, 0.12)',
+      borderWidth: 1.6,
+      pointRadius: 0,
+      fill: true,
+      spanGaps: true,
+      tension: 0.12
+    },
+    {
+      label: 'KOSDAQ RV20 (%)',
+      data: s.kq_rv,
+      borderColor: '#8b949e',
+      borderWidth: 1.2,
+      borderDash: [3, 3],
+      pointRadius: 0,
+      fill: false,
+      spanGaps: true,
+      tension: 0.12
+    }
+  ];
+
+  if (RAW.has_vkospi) {
+    rvDatasets.unshift({
+      label: 'VKOSPI (내재, %)',
+      data: s.vkospi,
+      borderColor: '#f78166',
+      borderWidth: 2.0,
+      pointRadius: 0,
+      fill: false,
+      spanGaps: true,
+      tension: 0.12
+    });
+  }
+
   if (krRvChart) krRvChart.destroy();
   krRvChart = new Chart(document.getElementById('krRvChart'), {
     type: 'line',
-    data: {
-      labels: s.dates,
-      datasets: [
-        {
-          label: 'KOSPI RV20 (%)',
-          data: s.ks_rv,
-          borderColor: '#58a6ff',
-          backgroundColor: 'rgba(88, 166, 255, 0.12)',
-          borderWidth: 1.8,
-          pointRadius: 0,
-          fill: true,
-          spanGaps: true,
-          tension: 0.12
-        },
-        {
-          label: 'KOSDAQ RV20 (%)',
-          data: s.kq_rv,
-          borderColor: '#f78166',
-          borderWidth: 1.5,
-          pointRadius: 0,
-          fill: false,
-          spanGaps: true,
-          tension: 0.12
-        }
-      ]
-    },
+    data: { labels: s.dates, datasets: rvDatasets },
     options: {
       responsive: true,
       maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
       plugins: {
         legend: { labels: { color: '#c9d1d9', boxWidth: 12, font: { size: 11 } } },
-        hLinePlugin: { lines: [{ value: 20, color: '#ff7b72', scaleId: 'y' }] }
+        hLinePlugin: { lines: [{ value: 25, color: '#ff7b72', scaleId: 'y' }] }
       },
       scales: {
         x: commonScalesX,
@@ -408,7 +502,7 @@ def main() -> None:
     out_path = Path("docs/kr_volatility.html")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html, encoding="utf-8")
-    print(f"Generated {out_path} (latest={dataset['latest']['date']})")
+    print(f"Generated {out_path} (latest={dataset['latest']['date']}, vkospi={dataset['latest']['vkospi']})")
 
 
 if __name__ == "__main__":
