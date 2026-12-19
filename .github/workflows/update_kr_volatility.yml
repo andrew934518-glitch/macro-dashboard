@@ -32,7 +32,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/kr_volatility.html vkospi_cache.json
+          git add docs/kr_volatility.html
+          if [ -f vkospi_cache.json ]; then git add vkospi_cache.json; fi
           if ! git diff --staged --quiet; then
             git commit -m "Update KR volatility monitor with VKOSPI"
             git push
