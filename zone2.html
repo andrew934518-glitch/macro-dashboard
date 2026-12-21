@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zone 2 - Macro & KRX Charts</title>
+  <title>Zone 2 - Macro, Liquidity, Rates & Credit</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,7 +24,8 @@
       font-size: 11px;
       color: #888;
     }
-    .filters button {
+    .filters button,
+    .sub-toggle button {
       background: #252525;
       color: #aaa;
       border: 1px solid #333;
@@ -34,7 +35,8 @@
       cursor: pointer;
       margin-left: 4px;
     }
-    .filters button.active {
+    .filters button.active,
+    .sub-toggle button.active {
       background: #373737;
       color: #fff;
       border-color: #555;
@@ -60,8 +62,16 @@
     .card-header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 8px;
+    }
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .card-title {
       font-size: 13px;
@@ -119,19 +129,25 @@
       <div class="canvas-wrap"><canvas id="chart-credit"></canvas></div>
     </div>
 
-    <!-- 차트 4: 코스피 & 코스닥 -->
+    <!-- 차트 4: 채권 변동성(MOVE) & 금융여건지수(NFCI) -->
     <div class="card">
       <div class="card-header">
-        <span class="card-title">4. KOSPI & KOSDAQ 지수</span>
-        <span class="card-val" id="val-krx">-</span>
+        <span class="card-title">4. 채권 변동성(MOVE) · 금융여건(NFCI)</span>
+        <span class="card-val" id="val-stress">-</span>
       </div>
-      <div class="canvas-wrap"><canvas id="chart-krx"></canvas></div>
+      <div class="canvas-wrap"><canvas id="chart-stress"></canvas></div>
     </div>
 
-    <!-- 차트 5: 한·미 기준금리 및 금리차 -->
+    <!-- 차트 5: 한·미 금리 및 금리 격차 (기준금리 / 10Y 시장금리 전환) -->
     <div class="card full-width">
       <div class="card-header">
-        <span class="card-title">5. 한 · 미 기준금리 및 금리 격차 (Fed Upper vs. BOK Base Rate, %)</span>
+        <div class="card-title-group">
+          <span class="card-title" id="title-policy">5. 한 · 미 기준금리 및 금리 격차 (Fed Upper vs. BOK Base Rate, %)</span>
+          <div class="sub-toggle">
+            <button class="active" onclick="setPolicyMode('policy', this)">기준금리</button>
+            <button onclick="setPolicyMode('market10y', this)">10Y 시장금리</button>
+          </div>
+        </div>
         <span class="card-val" id="val-policy">-</span>
       </div>
       <div class="canvas-wrap"><canvas id="chart-policy"></canvas></div>
@@ -142,6 +158,7 @@
     let rawData = null;
     let charts = {};
     let currentDays = 252;
+    let policyMode = 'policy';
 
     const commonOptions = {
       responsive: true,
@@ -164,6 +181,14 @@
       }
     };
 
+    function latestValid(arr, key) {
+      for (let i = arr.length - 1; i >= 0; i--) {
+        const v = arr[i][key];
+        if (v !== null && v !== undefined) return v;
+      }
+      return null;
+    }
+
     function setRange(days, btn) {
       currentDays = days;
       document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
@@ -171,24 +196,28 @@
       if (rawData) renderAll();
     }
 
+    function setPolicyMode(mode, btn) {
+      policyMode = mode;
+      document.querySelectorAll('.sub-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (rawData) renderAll();
+    }
+
     function renderAll() {
       const us = rawData.us_macro.slice(-currentDays);
-      const kr = rawData.kr_index.slice(-currentDays);
-
       const lastUs = us[us.length - 1];
-      const lastKr = kr[kr.length - 1];
+
+      const lastMove = latestValid(us, 'move');
+      const lastNfci = latestValid(us, 'nfci');
 
       document.getElementById('val-liq').textContent = `$${lastUs.net_liq}T`;
       document.getElementById('val-rates').textContent = `10Y ${lastUs.dgs10}% | Spr ${lastUs.spread}%`;
       document.getElementById('val-credit').textContent = `TIPS ${lastUs.tips10}% | HY ${lastUs.hy_spread}%`;
-      document.getElementById('val-krx').textContent = `KP ${lastKr.kospi} | KQ ${lastKr.kosdaq}`;
-
-      const usRateTxt = lastUs.us_rate !== null ? `US ${lastUs.us_rate.toFixed(2)}%` : 'US -';
-      const krRateTxt = lastUs.kr_rate !== null ? `KR ${lastUs.kr_rate.toFixed(2)}%` : 'KR (ECOS 키 필요)';
-      const diffTxt = lastUs.policy_diff !== null ? ` | 격차 ${lastUs.policy_diff >= 0 ? '+' : ''}${lastUs.policy_diff.toFixed(2)}%p` : '';
-      document.getElementById('val-policy').textContent = `${usRateTxt} | ${krRateTxt}${diffTxt}`;
+      document.getElementById('val-stress').textContent =
+        `MOVE ${lastMove !== null ? lastMove.toFixed(1) : '-'} | NFCI ${lastNfci !== null ? lastNfci.toFixed(2) : '-'}`;
 
       Object.values(charts).forEach(c => c.destroy());
+      charts = {};
 
       // 1. 순유동성
       charts.liq = new Chart(document.getElementById('chart-liq'), {
@@ -249,14 +278,39 @@
         }
       });
 
-      // 4. KOSPI & KOSDAQ
-      charts.krx = new Chart(document.getElementById('chart-krx'), {
+      // 4. 채권 변동성(MOVE) & 금융여건지수(NFCI)
+      charts.stress = new Chart(document.getElementById('chart-stress'), {
         type: 'line',
         data: {
-          labels: kr.map(d => d.date),
+          labels: us.map(d => d.date),
           datasets: [
-            { label: 'KOSPI', data: kr.map(d => d.kospi), borderColor: '#f43f5e', borderWidth: 1.8, pointRadius: 0, yAxisID: 'y' },
-            { label: 'KOSDAQ', data: kr.map(d => d.kosdaq), borderColor: '#38bdf8', borderWidth: 1.6, pointRadius: 0, yAxisID: 'y1' }
+            {
+              label: 'MOVE (채권 변동성, 좌)',
+              data: us.map(d => d.move ?? null),
+              borderColor: '#f43f5e',
+              borderWidth: 1.8,
+              pointRadius: 0,
+              spanGaps: true,
+              yAxisID: 'y'
+            },
+            {
+              label: 'NFCI (0 초과=긴축, 우)',
+              data: us.map(d => d.nfci ?? null),
+              borderColor: '#38bdf8',
+              borderWidth: 1.6,
+              pointRadius: 0,
+              spanGaps: true,
+              yAxisID: 'y1'
+            },
+            {
+              label: 'NFCI=0 기준선',
+              data: us.map(() => 0),
+              borderColor: '#666666',
+              borderWidth: 1,
+              borderDash: [4, 4],
+              pointRadius: 0,
+              yAxisID: 'y1'
+            }
           ]
         },
         options: {
@@ -268,25 +322,65 @@
         }
       });
 
-      // 5. 한·미 기준금리 및 금리 격차
-      charts.policy = new Chart(document.getElementById('chart-policy'), {
-        type: 'line',
-        data: {
-          labels: us.map(d => d.date),
-          datasets: [
-            { label: '미국 기준금리 (Fed Upper)', data: us.map(d => d.us_rate), borderColor: '#f59e0b', borderWidth: 2, stepped: true, pointRadius: 0, yAxisID: 'y' },
-            { label: '한국 기준금리 (BOK Base)', data: us.map(d => d.kr_rate), borderColor: '#38bdf8', borderWidth: 2, stepped: true, pointRadius: 0, yAxisID: 'y' },
-            { label: '한·미 금리차 (US - KR, %p)', data: us.map(d => d.policy_diff), borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.08)', borderWidth: 1.4, borderDash: [4, 3], stepped: true, fill: true, pointRadius: 0, yAxisID: 'y1' }
-          ]
-        },
-        options: {
-          ...commonOptions,
-          scales: {
-            ...commonOptions.scales,
-            y1: { position: 'right', ticks: { color: '#10b981', font: { size: 10 } }, grid: { drawOnChartArea: false } }
+      // 5. 한·미 금리 및 금리 격차 (기준금리 / 10Y 시장금리)
+      if (policyMode === 'policy') {
+        const usRate = latestValid(us, 'us_rate');
+        const krRate = latestValid(us, 'kr_rate');
+        const diff = latestValid(us, 'policy_diff');
+
+        document.getElementById('title-policy').textContent =
+          '5. 한 · 미 기준금리 및 금리 격차 (Fed Upper vs. BOK Base Rate, %)';
+        document.getElementById('val-policy').textContent =
+          `US ${usRate !== null ? usRate.toFixed(2) + '%' : '-'} | KR ${krRate !== null ? krRate.toFixed(2) + '%' : '-'} | 격차 ${diff !== null ? (diff >= 0 ? '+' : '') + diff.toFixed(2) + '%p' : '-'}`;
+
+        charts.policy = new Chart(document.getElementById('chart-policy'), {
+          type: 'line',
+          data: {
+            labels: us.map(d => d.date),
+            datasets: [
+              { label: '미국 기준금리 (Fed Upper)', data: us.map(d => d.us_rate), borderColor: '#f59e0b', borderWidth: 2, stepped: true, pointRadius: 0, spanGaps: true, yAxisID: 'y' },
+              { label: '한국 기준금리 (BOK Base)', data: us.map(d => d.kr_rate), borderColor: '#38bdf8', borderWidth: 2, stepped: true, pointRadius: 0, spanGaps: true, yAxisID: 'y' },
+              { label: '한·미 금리차 (US - KR, %p)', data: us.map(d => d.policy_diff), borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.08)', borderWidth: 1.4, borderDash: [4, 3], stepped: true, fill: true, pointRadius: 0, spanGaps: true, yAxisID: 'y1' }
+            ]
+          },
+          options: {
+            ...commonOptions,
+            scales: {
+              ...commonOptions.scales,
+              y1: { position: 'right', ticks: { color: '#10b981', font: { size: 10 } }, grid: { drawOnChartArea: false } }
+            }
           }
-        }
-      });
+        });
+      } else {
+        const us10 = latestValid(us, 'dgs10');
+        const kr10 = latestValid(us, 'kr10y');
+        const diff10 = latestValid(us, 'us_kr_10y_diff');
+
+        document.getElementById('title-policy').textContent =
+          '5. 한 · 미 10년물 국채 시장금리 및 금리 격차 (US 10Y vs. KR 10Y, %)';
+        document.getElementById('val-policy').textContent =
+          `US10Y ${us10 !== null ? us10.toFixed(2) + '%' : '-'} | KR10Y ${kr10 !== null ? kr10.toFixed(2) + '%' : '(ECOS 확인 필요)'}` +
+          (diff10 !== null ? ` | 격차 ${diff10 >= 0 ? '+' : ''}${diff10.toFixed(2)}%p` : '');
+
+        charts.policy = new Chart(document.getElementById('chart-policy'), {
+          type: 'line',
+          data: {
+            labels: us.map(d => d.date),
+            datasets: [
+              { label: '미국 국채 10Y (DGS10)', data: us.map(d => d.dgs10), borderColor: '#f59e0b', borderWidth: 1.8, pointRadius: 0, spanGaps: true, yAxisID: 'y' },
+              { label: '한국 국고채 10Y (KR10Y)', data: us.map(d => d.kr10y ?? null), borderColor: '#38bdf8', borderWidth: 1.8, pointRadius: 0, spanGaps: true, yAxisID: 'y' },
+              { label: '10Y 금리차 (US - KR, %p)', data: us.map(d => d.us_kr_10y_diff ?? null), borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.08)', borderWidth: 1.4, borderDash: [4, 3], fill: true, pointRadius: 0, spanGaps: true, yAxisID: 'y1' }
+            ]
+          },
+          options: {
+            ...commonOptions,
+            scales: {
+              ...commonOptions.scales,
+              y1: { position: 'right', ticks: { color: '#10b981', font: { size: 10 } }, grid: { drawOnChartArea: false } }
+            }
+          }
+        });
+      }
     }
 
     fetch('./macro_data.json?t=' + Date.now())
