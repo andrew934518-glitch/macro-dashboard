@@ -19,6 +19,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync to latest main before running scripts
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -87,7 +94,7 @@ jobs:
           fi
 
           git commit -m "chore: KR close batch update"
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main
           git push origin main
 
       - name: Report partial failures (after safe push)
