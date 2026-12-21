@@ -1,0 +1,103 @@
+name: Master - KR Close Update
+
+on:
+  schedule:
+    # 월~금 16:30 KST (UTC 07:30, 한국장 마감 후)
+    - cron: "30 7 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: macro-dashboard-deploy
+  cancel-in-progress: false
+
+jobs:
+  kr-close-batch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install --no-cache-dir requests pandas numpy yfinance
+
+      - name: Prepare output directories
+        run: mkdir -p docs docs/data
+
+      - name: 1. Fetch Macro & KRX Data (KOSPI/KOSDAQ/ECOS)
+        id: macro
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
+        run: python fetch_data.py
+
+      - name: 2. Update KR Volatility Monitor
+        id: kr_vol
+        continue-on-error: true
+        env:
+          KRX_API_KEY: ${{ secrets.KRX_API_KEY }}
+        run: python kr_volatility.py
+
+      - name: 3. Update FX & Commodities (Afternoon FX)
+        id: fx
+        continue-on-error: true
+        run: python fx_commodities.py
+
+      - name: 4. Update Derivatives Calendar
+        id: derivatives
+        continue-on-error: true
+        run: python derivatives_calendar.py
+
+      - name: 5. Update Next Session Regime Brief (after collectors)
+        id: brief
+        continue-on-error: true
+        run: python next_session_brief.py
+
+      - name: Commit and push updated artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          FILES=(
+            "macro_data.json"
+            "docs/kr_volatility.html"
+            "vkospi_cache.json"
+            "docs/data/fx_commodities.json"
+            "docs/fx_commodities.html"
+            "docs/derivatives_calendar.html"
+            "docs/next_session_brief.html"
+          )
+          for f in "${FILES[@]}"; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore: KR close batch update"
+          git pull --rebase origin main
+          git push origin main
+
+      - name: Report partial failures (after safe push)
+        if: >-
+          steps.macro.outcome == 'failure' ||
+          steps.kr_vol.outcome == 'failure' ||
+          steps.fx.outcome == 'failure' ||
+          steps.derivatives.outcome == 'failure' ||
+          steps.brief.outcome == 'failure'
+        run: |
+          echo "Partial failure detected. Healthy artifacts were committed."
+          echo "macro=${{ steps.macro.outcome }} | kr_vol=${{ steps.kr_vol.outcome }} | fx=${{ steps.fx.outcome }} | derivatives=${{ steps.derivatives.outcome }} | brief=${{ steps.brief.outcome }}"
+          exit 1
