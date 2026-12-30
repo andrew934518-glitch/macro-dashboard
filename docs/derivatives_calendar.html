@@ -5,86 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>한·미 파생 만기·수급 이벤트 트래커</title>
 <style>
+  :root { color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: #191919;
     color: #e6e6e6;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-    padding: 14px;
+    padding: 12px;
   }
   .card {
     background: #202020;
     border: 1px solid #2e2e2e;
     border-radius: 10px;
-    padding: 16px 18px;
+    padding: 14px 16px;
   }
   .header {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
-  .header h2 {
-    font-size: 14px;
-    font-weight: 700;
-    color: #f3f3f3;
-  }
-  .updated {
-    font-size: 11px;
-    color: #8b949e;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12.5px;
-  }
-  th {
-    text-align: left;
-    color: #8b949e;
-    font-weight: 600;
-    padding: 8px 10px;
-    border-bottom: 1px solid #30363d;
+  .header h2 { font-size: 14px; font-weight: 700; color: #f3f3f3; }
+  .updated { font-size: 11px; color: #8b949e; }
+  .alert {
+    background: #181818;
+    border: 1px solid #2c2c2c;
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
     font-size: 11.5px;
+    color: #d1d5db;
   }
-  td {
-    padding: 10px;
-    border-bottom: 1px solid #2a2a2a;
-    vertical-align: middle;
+  .alert.ok { border-left: 3px solid #58a6ff; }
+  .alert.warn { border-left: 3px solid #e3b341; }
+  .alert b { color: #f3f4f6; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th {
+    text-align: left; color: #8b949e; font-weight: 600;
+    padding: 7px 10px; border-bottom: 1px solid #30363d; font-size: 11px;
   }
+  td { padding: 9px 10px; border-bottom: 1px solid #2a2a2a; vertical-align: middle; }
   tr:last-child td { border-bottom: none; }
   .title { font-weight: 600; color: #f0f0f0; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #d0d7de; }
-  .note { color: #9ea7b3; font-size: 12px; }
-  .tag {
-    background: #2b3036;
-    color: #c9d1d9;
-    padding: 2px 7px;
-    border-radius: 4px;
-    font-size: 11px;
-  }
-  .badge {
-    display: inline-block;
-    padding: 3px 8px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 700;
-  }
+  .note { color: #9ea7b3; font-size: 11.5px; }
+  .tag { background: #2b3036; color: #c9d1d9; padding: 2px 7px; border-radius: 4px; font-size: 10.5px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
   .danger { background: rgba(248, 81, 73, 0.18); color: #ff7b72; border: 1px solid rgba(248, 81, 73, 0.4); }
   .warn { background: rgba(210, 153, 34, 0.18); color: #e3b341; border: 1px solid rgba(210, 153, 34, 0.4); }
   .normal { background: rgba(56, 139, 253, 0.15); color: #79c0ff; border: 1px solid rgba(56, 139, 253, 0.3); }
-  .footnote {
-    margin-top: 10px;
-    font-size: 11px;
-    color: #7d8590;
-  }
+  .footnote { margin-top: 10px; font-size: 10.5px; color: #7d8590; line-height: 1.45; }
 </style>
 </head>
 <body>
   <div class="card">
     <div class="header">
       <h2>한·미 파생상품 만기 및 수급 이벤트 트래커</h2>
-      <span class="updated">Updated: 2026-12-30 14:33 KST</span>
+      <span class="updated">Updated: 2026-12-30 21:00 KST</span>
     </div>
+    <div class="alert ok"><b>단기 수급 이벤트 공백기:</b> 가장 가까운 일정은 미국 월간 옵션 만기 (Monthly OPEX) (2027-01-15 (Fri), D-16)입니다.</div>
     <table>
       <thead>
         <tr>
@@ -97,49 +76,51 @@
       </thead>
       <tbody>
         
-            <tr>
-              <td class="title">미국 월간 옵션 만기 (Monthly OPEX)</td>
-              <td><span class="tag">US 파생</span></td>
-              <td class="mono">2027-01-15 (Fri)</td>
-              <td><span class="badge normal">D-16</span></td>
-              <td class="note">행사가 부근 핀 리스크·장중 감마 헤지 점검</td>
-            </tr>
-            
-            <tr>
-              <td class="title">미국 VIX 선물·옵션 만기</td>
-              <td><span class="tag">US 변동성</span></td>
-              <td class="mono">2027-01-20 (Wed)</td>
-              <td><span class="badge normal">D-21</span></td>
-              <td class="note">변동성 헤지 롤오버·VIX 기간구조 왜곡 주의</td>
-            </tr>
-            
-            <tr>
-              <td class="title">MSCI 정기 리밸런싱 (종가 기준)</td>
-              <td><span class="tag">글로벌 수급</span></td>
-              <td class="mono">2027-02-26 (Fri)</td>
-              <td><span class="badge normal">D-58</span></td>
-              <td class="note">편입·편출 종목 장 마감 수급 충격 필터링</td>
-            </tr>
-            
-            <tr>
-              <td class="title">한국 선물·옵션 동시만기</td>
-              <td><span class="tag">KR 파생</span></td>
-              <td class="mono">2027-03-11 (Thu)</td>
-              <td><span class="badge normal">D-71</span></td>
-              <td class="note">동시호가 프로그램 차익거래·베이시스 점검</td>
-            </tr>
-            
-            <tr>
-              <td class="title">미국 네 마녀의 날 (분기 동시만기)</td>
-              <td><span class="tag">US 파생</span></td>
-              <td class="mono">2027-03-19 (Fri)</td>
-              <td><span class="badge normal">D-79</span></td>
-              <td class="note">대규모 미결제약정 소멸·익주 Unpinning 경계</td>
-            </tr>
-            
+        <tr>
+          <td class="title">미국 월간 옵션 만기 (Monthly OPEX)</td>
+          <td><span class="tag">US 파생</span></td>
+          <td class="mono">2027-01-15 (Fri)</td>
+          <td><span class="badge normal">D-16</span></td>
+          <td class="note">행사가 부근 핀 리스크·장중 감마 헤지 점검</td>
+        </tr>
+        
+        <tr>
+          <td class="title">미국 VIX 선물·옵션 만기</td>
+          <td><span class="tag">US 변동성</span></td>
+          <td class="mono">2027-01-20 (Wed)</td>
+          <td><span class="badge normal">D-21</span></td>
+          <td class="note">변동성 헤지 롤오버·VIX 기간구조 왜곡 주의</td>
+        </tr>
+        
+        <tr>
+          <td class="title">MSCI 정기 리밸런싱 (종가 기준)</td>
+          <td><span class="tag">글로벌 수급</span></td>
+          <td class="mono">2027-02-26 (Fri)</td>
+          <td><span class="badge normal">D-58</span></td>
+          <td class="note">편입·편출 종목 장 마감 수급 충격 필터링 (정규장 중반 집행 권장)</td>
+        </tr>
+        
+        <tr>
+          <td class="title">한국 선물·옵션 동시만기</td>
+          <td><span class="tag">KR 파생</span></td>
+          <td class="mono">2027-03-11 (Thu)</td>
+          <td><span class="badge normal">D-71</span></td>
+          <td class="note">15:20 동시호가 프로그램 차익거래·베이시스 급변 주의</td>
+        </tr>
+        
+        <tr>
+          <td class="title">미국 네 마녀의 날 (분기 동시만기)</td>
+          <td><span class="tag">US 파생</span></td>
+          <td class="mono">2027-03-19 (Fri)</td>
+          <td><span class="badge normal">D-79</span></td>
+          <td class="note">대규모 미결제약정 소멸·익주 Unpinning 경계</td>
+        </tr>
+        
       </tbody>
     </table>
-    <div class="footnote">※ 규칙 기반 산출치이며 미국 성금요일·한국 공휴일과 겹치는 경우 실제 만기일이 직전 영업일로 앞당겨질 수 있음.</div>
+    <div class="footnote">
+      ※ 운용 규칙: D-8 이상(무시) · D-5 이내(장중·동시호가 노이즈 필터링) · MSCI/한국 동시만기 당일 월말 리밸런싱 시 15:20 동시호가 회피(10:15–14:30 집행) | 한·미 2026–2028 공식 휴장일 반영
+    </div>
   </div>
 </body>
 </html>
