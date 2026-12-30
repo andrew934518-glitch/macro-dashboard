@@ -2,8 +2,9 @@ name: Master - US Close & Morning Update
 
 on:
   schedule:
-    # 월~토 07:30 KST (UTC 22:30, 일~금)
-    # 화~토: 미국장 마감 반영 / 월: 월요일 개장 전 D-day 및 아시아장 전 상태 갱신
+    # 화~토 00:15 KST (UTC 15:15, 월~금 미국 핵심 거시지표 발표 직후)
+    - cron: "15 15 * * 1-5"
+    # 월~토 07:30 KST (UTC 22:30, 일~금 미국장 마감 반영)
     - cron: "30 22 * * 0-5"
   workflow_dispatch:
 
@@ -34,7 +35,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install --no-cache-dir requests pandas numpy yfinance plotly
+        run: pip install --no-cache-dir requests pandas numpy yfinance
 
       - name: Prepare output directories
         run: mkdir -p docs docs/data
@@ -47,27 +48,58 @@ jobs:
           ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
         run: python fetch_data.py
 
-      - name: 2. Update FX & Commodities
+      - name: 2. Update Institutional Macro Module (Curve · Plumbing · Quadrant · Cross-Asset)
+        id: inst_macro
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python institutional_macro.py
+
+      - name: 3. Update CME FedWatch (if migrated)
+        id: fedwatch
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          if [ -f update_fedwatch.py ]; then
+            python update_fedwatch.py
+          else
+            echo "update_fedwatch.py not found yet - skipped"
+          fi
+
+      - name: 4. Update US Macro Consensus Tracker (if migrated)
+        id: tracker
+        continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          if [ -f update_macro_tracker.py ]; then
+            python update_macro_tracker.py
+          else
+            echo "update_macro_tracker.py not found yet - skipped"
+          fi
+
+      - name: 5. Update FX & Commodities
         id: fx
         continue-on-error: true
         run: python fx_commodities.py
 
-      - name: 3. Update US Volatility Regime
+      - name: 6. Update US Volatility Regime
         id: vol
         continue-on-error: true
         run: python volatility_regime.py
 
-      - name: 4. Update Sector Relative Strength
+      - name: 7. Update Sector Relative Strength
         id: sectors
         continue-on-error: true
         run: python sector_rs.py
 
-      - name: 5. Update Derivatives Calendar
+      - name: 8. Update Derivatives Calendar
         id: derivatives
         continue-on-error: true
         run: python derivatives_calendar.py
 
-      - name: 6. Update Next Session Regime Brief (after collectors)
+      - name: 9. Update Next Session Regime Brief (after collectors)
         id: brief
         continue-on-error: true
         run: python next_session_brief.py
@@ -79,6 +111,12 @@ jobs:
 
           FILES=(
             "macro_data.json"
+            "docs/data/institutional_macro.json"
+            "docs/institutional_macro.html"
+            "fedwatch_latest.json"
+            "docs/fedwatch.html"
+            "macro_tracker_latest.json"
+            "docs/macro_tracker.html"
             "docs/data/fx_commodities.json"
             "docs/fx_commodities.html"
             "docs/volatility_regime.html"
@@ -97,13 +135,16 @@ jobs:
             exit 0
           fi
 
-          git commit -m "chore: US close & morning batch update"
+          git commit -m "chore: US close & institutional macro batch update"
           git pull --rebase -X theirs origin main
           git push origin main
 
       - name: Report partial failures (after safe push)
         if: >-
           steps.macro.outcome == 'failure' ||
+          steps.inst_macro.outcome == 'failure' ||
+          steps.fedwatch.outcome == 'failure' ||
+          steps.tracker.outcome == 'failure' ||
           steps.fx.outcome == 'failure' ||
           steps.vol.outcome == 'failure' ||
           steps.sectors.outcome == 'failure' ||
@@ -111,5 +152,5 @@ jobs:
           steps.brief.outcome == 'failure'
         run: |
           echo "Partial failure detected. Healthy artifacts were committed."
-          echo "macro=${{ steps.macro.outcome }} | fx=${{ steps.fx.outcome }} | vol=${{ steps.vol.outcome }} | sectors=${{ steps.sectors.outcome }} | derivatives=${{ steps.derivatives.outcome }} | brief=${{ steps.brief.outcome }}"
+          echo "macro=${{ steps.macro.outcome }} | inst=${{ steps.inst_macro.outcome }} | fedwatch=${{ steps.fedwatch.outcome }} | tracker=${{ steps.tracker.outcome }} | fx=${{ steps.fx.outcome }} | vol=${{ steps.vol.outcome }} | sectors=${{ steps.sectors.outcome }} | derivatives=${{ steps.derivatives.outcome }} | brief=${{ steps.brief.outcome }}"
           exit 1
