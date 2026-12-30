@@ -1,245 +1,389 @@
-import calendar
-from datetime import date, datetime, timedelta, timezone
+import json
+import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+import pandas as pd
+import yfinance as yf
 
 KST = timezone(timedelta(hours=9))
 
-US_HOLIDAYS = {
-    date(2026, 12, 25),
-    date(2027, 1, 1), date(2027, 1, 18), date(2027, 2, 15), date(2027, 3, 26),
-    date(2027, 5, 31), date(2027, 6, 18), date(2027, 7, 5), date(2027, 9, 6),
-    date(2027, 11, 25), date(2027, 12, 24),
-    date(2028, 1, 17), date(2028, 2, 21), date(2028, 4, 14), date(2028, 5, 29),
-    date(2028, 6, 19), date(2028, 7, 4), date(2028, 9, 4), date(2028, 11, 23),
-    date(2028, 12, 25),
+SECTORS = {
+    "XLK": {"name": "정보기술(IT)", "group": "cyclical", "color": "#38bdf8"},
+    "XLF": {"name": "금융", "group": "cyclical", "color": "#f87171"},
+    "XLY": {"name": "임의소비재", "group": "cyclical", "color": "#34d399"},
+    "XLC": {"name": "커뮤니케이션", "group": "cyclical", "color": "#fb923c"},
+    "XLI": {"name": "산업재", "group": "cyclical", "color": "#22d3ee"},
+    "XLB": {"name": "소재", "group": "cyclical", "color": "#818cf8"},
+    "XLE": {"name": "에너지", "group": "resource", "color": "#a3e635"},
+    "XLV": {"name": "헬스케어", "group": "defensive", "color": "#c084fc"},
+    "XLP": {"name": "필수소비재", "group": "defensive", "color": "#f472b6"},
+    "XLU": {"name": "유틸리티", "group": "defensive", "color": "#e879f9"},
+    "XLRE": {"name": "부동산", "group": "defensive", "color": "#fbbf24"},
 }
 
-KR_HOLIDAYS = {
-    date(2026, 12, 25), date(2026, 12, 31),
-    date(2027, 1, 1), date(2027, 2, 8), date(2027, 2, 9), date(2027, 3, 1),
-    date(2027, 5, 3), date(2027, 5, 5), date(2027, 5, 13), date(2027, 7, 19),
-    date(2027, 8, 16), date(2027, 9, 14), date(2027, 9, 15), date(2027, 9, 16),
-    date(2027, 10, 4), date(2027, 10, 11), date(2027, 12, 27), date(2027, 12, 31),
-}
+SECTOR_KEYS = list(SECTORS.keys())
+CYCLICAL_KEYS = ["XLK", "XLF", "XLY", "XLC", "XLI", "XLB"]
+DEFENSIVE_KEYS = ["XLP", "XLU", "XLV"]
 
 
-def adjust_prev_open(d: date, holidays: set[date]) -> date:
-    while d.weekday() >= 5 or d in holidays:
-        d -= timedelta(days=1)
-    return d
+def download_prices() -> pd.DataFrame:
+    tickers = SECTOR_KEYS + ["SPY"]
+    df = yf.download(tickers, period="5y", auto_adjust=True, progress=False, threads=False)["Close"].dropna()
+    if df.empty:
+        time.sleep(5)
+        df = yf.download(tickers, period="5y", auto_adjust=True, progress=False, threads=False)["Close"].dropna()
+    if df.empty:
+        raise RuntimeError("Failed to download sector ETF prices.")
+    idx = pd.to_datetime(df.index)
+    if idx.tz is not None:
+        idx = idx.tz_localize(None)
+    df.index = idx.normalize()
+    df = df[~df.index.duplicated(keep="last")].sort_index()
+    return df
 
 
-def nth_weekday(year: int, month: int, weekday: int, n: int, holidays: set[date] | None = None) -> date:
-    first_day = date(year, month, 1)
-    offset = (weekday - first_day.weekday()) % 7
-    d = first_day + timedelta(days=offset + (n - 1) * 7)
-    return adjust_prev_open(d, holidays) if holidays else d
-
-
-def last_business_day(year: int, month: int, holidays: set[date]) -> date:
-    last_day = calendar.monthrange(year, month)[1]
-    return adjust_prev_open(date(year, month, last_day), holidays)
-
-
-def vix_expiration(year: int, month: int) -> date:
-    """CBOE 규칙: 익월 셋째 주 금요일(SPX 월간 만기)로부터 30일 전 수요일 (휴장일 시 직전 영업일)"""
-    next_year, next_month = (year + 1, 1) if month == 12 else (year, month + 1)
-    next_spx_exp = nth_weekday(next_year, next_month, 4, 3)
-    return adjust_prev_open(next_spx_exp - timedelta(days=30), US_HOLIDAYS)
-
-
-def next_event(today: date, generator_fn, months: tuple[int, ...]) -> date:
-    for year in (today.year, today.year + 1, today.year + 2):
-        for month in months:
-            d = generator_fn(year, month)
-            if d >= today:
-                return d
-    raise RuntimeError("향후 일정 산출 실패")
-
-
-def build_events(today: date) -> list[dict]:
-    specs = [
-        (
-            "미국 네 마녀의 날 (분기 동시만기)",
-            "US 파생",
-            lambda y, m: nth_weekday(y, m, 4, 3, US_HOLIDAYS),
-            (3, 6, 9, 12),
-            "대규모 미결제약정 소멸·익주 Unpinning 경계",
-        ),
-        (
-            "미국 월간 옵션 만기 (Monthly OPEX)",
-            "US 파생",
-            lambda y, m: nth_weekday(y, m, 4, 3, US_HOLIDAYS),
-            tuple(range(1, 13)),
-            "행사가 부근 핀 리스크·장중 감마 헤지 점검",
-        ),
-        (
-            "미국 VIX 선물·옵션 만기",
-            "US 변동성",
-            vix_expiration,
-            tuple(range(1, 13)),
-            "변동성 헤지 롤오버·VIX 기간구조 왜곡 주의",
-        ),
-        (
-            "한국 선물·옵션 동시만기",
-            "KR 파생",
-            lambda y, m: nth_weekday(y, m, 3, 2, KR_HOLIDAYS),
-            (3, 6, 9, 12),
-            "15:20 동시호가 프로그램 차익거래·베이시스 급변 주의",
-        ),
-        (
-            "MSCI 정기 리밸런싱 (종가 기준)",
-            "글로벌 수급",
-            lambda y, m: last_business_day(y, m, US_HOLIDAYS | KR_HOLIDAYS),
-            (2, 5, 8, 11),
-            "편입·편출 종목 장 마감 수급 충격 필터링 (정규장 중반 집행 권장)",
-        ),
+def build_payload(df: pd.DataFrame) -> dict:
+    end_date = df.index.max()
+    period_specs = [
+        ("3M", "최근 3개월", end_date - pd.DateOffset(months=3)),
+        ("6M", "최근 6개월", end_date - pd.DateOffset(months=6)),
+        ("1Y", "최근 1년", end_date - pd.DateOffset(years=1)),
+        ("5Y", "최근 5년", df.index.min()),
     ]
 
-    rows = []
-    for name, category, fn, months, note in specs:
-        target = next_event(today, fn, months)
-        d_day = (target - today).days
-        rows.append({
-            "name": name,
-            "category": category,
-            "date": target.strftime("%Y-%m-%d (%a)"),
-            "d_day": d_day,
-            "note": note,
-        })
-    return sorted(rows, key=lambda x: x["d_day"])
+    periods_data = {}
+    for code, label, start_dt in period_specs:
+        sub = df.loc[df.index >= start_dt]
+        if code == "5Y" and len(sub) > 400:
+            sub = sub.iloc[::3].copy()
+            if sub.index[-1] != df.index[-1]:
+                sub = pd.concat([sub, df.iloc[[-1]]])
+
+        norm = sub.div(sub.iloc[0])
+        rs = norm[SECTOR_KEYS].div(norm["SPY"], axis=0) * 100.0
+        last_rs = rs.iloc[-1]
+        last_abs = (norm[SECTOR_KEYS].iloc[-1] - 1.0) * 100.0
+        spy_ret = float((norm["SPY"].iloc[-1] - 1.0) * 100.0)
+
+        ranking = []
+        for tk in SECTOR_KEYS:
+            ranking.append({
+                "ticker": tk,
+                "name": SECTORS[tk]["name"],
+                "group": SECTORS[tk]["group"],
+                "color": SECTORS[tk]["color"],
+                "rs": round(float(last_rs[tk]), 2),
+                "excess": round(float(last_rs[tk] - 100.0), 2),
+                "abs_ret": round(float(last_abs[tk]), 1),
+            })
+        ranking.sort(key=lambda x: x["rs"], reverse=True)
+
+        cyc_avg = float(last_rs[CYCLICAL_KEYS].mean())
+        def_avg = float(last_rs[DEFENSIVE_KEYS].mean())
+        cyc_def_spread = round(cyc_avg - def_avg, 2)
+
+        periods_data[code] = {
+            "label": label,
+            "spy_ret": round(spy_ret, 1),
+            "cyc_def_spread": cyc_def_spread,
+            "dates": [d.strftime("%Y-%m-%d") for d in rs.index],
+            "series": {tk: [round(float(v), 2) for v in rs[tk].tolist()] for tk in SECTOR_KEYS},
+            "ranking": ranking,
+        }
+
+    return {
+        "as_of": end_date.strftime("%Y-%m-%d"),
+        "updated_kst": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
+        "meta": SECTORS,
+        "periods": periods_data,
+    }
 
 
-def badge_html(d_day: int) -> str:
-    if d_day == 0:
-        return '<span class="badge danger">D-DAY (당일)</span>'
-    if d_day <= 3:
-        return f'<span class="badge danger">D-{d_day} 경계</span>'
-    if d_day <= 7:
-        return f'<span class="badge warn">D-{d_day} 주의</span>'
-    return f'<span class="badge normal">D-{d_day}</span>'
-
-
-def render_html(rows: list[dict], updated_str: str) -> str:
-    near = [r for r in rows if r["d_day"] <= 7]
-    if near:
-        near_txt = " · ".join(f"{r['name']} ({r['date']}, D-{r['d_day']})" for r in near)
-        alert_html = f'<div class="alert warn"><b>D-7 이내 수급 이벤트 임박:</b> {near_txt} — 장중·동시호가 노이즈를 펀더멘털 추세 이탈로 오인하지 않도록 주의.</div>'
-    else:
-        nxt = rows[0]
-        alert_html = f'<div class="alert ok"><b>단기 수급 이벤트 공백기:</b> 가장 가까운 일정은 {nxt["name"]} ({nxt["date"]}, D-{nxt["d_day"]})입니다.</div>'
-
-    tr_list = [
-        f"""
-        <tr>
-          <td class="title">{r['name']}</td>
-          <td><span class="tag">{r['category']}</span></td>
-          <td class="mono">{r['date']}</td>
-          <td>{badge_html(r['d_day'])}</td>
-          <td class="note">{r['note']}</td>
-        </tr>
-        """
-        for r in rows
-    ]
-
-    return f"""<!DOCTYPE html>
+HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>한·미 파생 만기·수급 이벤트 트래커</title>
+<title>미국 11개 섹터 S&P 500 대비 상대강도</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <style>
-  :root {{ color-scheme: dark; }}
-  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-  body {{
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
     background: #191919;
     color: #e6e6e6;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
     padding: 12px;
-  }}
-  .card {{
+  }
+  .card {
     background: #202020;
     border: 1px solid #2e2e2e;
     border-radius: 10px;
     padding: 14px 16px;
-  }}
-  .header {{
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 10px;
-  }}
-  .header h2 {{ font-size: 14px; font-weight: 700; color: #f3f3f3; }}
-  .updated {{ font-size: 11px; color: #8b949e; }}
-  .alert {{
-    background: #181818;
-    border: 1px solid #2c2c2c;
-    border-radius: 6px;
-    padding: 7px 10px;
-    margin-bottom: 10px;
-    font-size: 11.5px;
-    color: #d1d5db;
-  }}
-  .alert.ok {{ border-left: 3px solid #58a6ff; }}
-  .alert.warn {{ border-left: 3px solid #e3b341; }}
-  .alert b {{ color: #f3f4f6; }}
-  table {{ width: 100%; border-collapse: collapse; font-size: 12px; }}
-  th {{
-    text-align: left; color: #8b949e; font-weight: 600;
-    padding: 7px 10px; border-bottom: 1px solid #30363d; font-size: 11px;
-  }}
-  td {{ padding: 9px 10px; border-bottom: 1px solid #2a2a2a; vertical-align: middle; }}
-  tr:last-child td {{ border-bottom: none; }}
-  .title {{ font-weight: 600; color: #f0f0f0; }}
-  .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #d0d7de; }}
-  .note {{ color: #9ea7b3; font-size: 11.5px; }}
-  .tag {{ background: #2b3036; color: #c9d1d9; padding: 2px 7px; border-radius: 4px; font-size: 10.5px; }}
-  .badge {{ display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }}
-  .danger {{ background: rgba(248, 81, 73, 0.18); color: #ff7b72; border: 1px solid rgba(248, 81, 73, 0.4); }}
-  .warn {{ background: rgba(210, 153, 34, 0.18); color: #e3b341; border: 1px solid rgba(210, 153, 34, 0.4); }}
-  .normal {{ background: rgba(56, 139, 253, 0.15); color: #79c0ff; border: 1px solid rgba(56, 139, 253, 0.3); }}
-  .footnote {{ margin-top: 10px; font-size: 10.5px; color: #7d8590; line-height: 1.45; }}
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+  }
+  .title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h2 { font-size: 14px; font-weight: 700; color: #f3f4f6; }
+  .updated { font-size: 11px; color: #8b949e; margin-top: 2px; }
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tabs, .btn-group {
+    display: inline-flex; background: #171717; border: 1px solid #303030;
+    border-radius: 6px; padding: 2px; gap: 2px;
+  }
+  .tab-btn, .p-btn {
+    background: transparent; color: #9ca3af; border: none; border-radius: 4px;
+    padding: 4px 9px; font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .tab-btn.active { background: #2c2c2c; color: #ffffff; }
+  .p-btn.active { background: #3b6ea5; color: #ffffff; }
+  .summary-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px; background: #181818; border: 1px solid #2b2b2b; border-radius: 7px;
+    padding: 8px 10px; margin-bottom: 12px; font-size: 11.5px;
+  }
+  .group-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .lbl { color: #8b949e; font-size: 11px; font-weight: 600; margin-right: 2px; }
+  .chip {
+    padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 600;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  .chip-up { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.28); }
+  .chip-dn { background: rgba(248, 113, 113, 0.14); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.28); }
+  .chip-rot-on { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.30); }
+  .chip-rot-off { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.30); }
+  .chart-box { position: relative; height: 340px; width: 100%; }
+  .footnote {
+    margin-top: 10px; font-size: 11px; color: #7d8590; line-height: 1.45;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+  }
 </style>
 </head>
 <body>
   <div class="card">
     <div class="header">
-      <h2>한·미 파생상품 만기 및 수급 이벤트 트래커</h2>
-      <span class="updated">Updated: {updated_str}</span>
+      <div>
+        <div class="title-wrap">
+          <h2 id="chartTitle">미국 11개 섹터 S&P 500(SPY) 대비 상대강도</h2>
+          <div class="tabs">
+            <button class="tab-btn active" data-view="line">상대강도 추이</button>
+            <button class="tab-btn" data-view="bar">기간별 랭킹</button>
+          </div>
+        </div>
+        <div class="updated" id="metaLine"></div>
+      </div>
+      <div class="controls">
+        <div class="btn-group">
+          <button class="p-btn" data-period="3M">3M</button>
+          <button class="p-btn active" data-period="6M">6M</button>
+          <button class="p-btn" data-period="1Y">1Y</button>
+          <button class="p-btn" data-period="5Y">5Y</button>
+        </div>
+      </div>
     </div>
-    {alert_html}
-    <table>
-      <thead>
-        <tr>
-          <th>이벤트</th>
-          <th>구분</th>
-          <th>예정일</th>
-          <th>남은 기간</th>
-          <th>체크포인트</th>
-        </tr>
-      </thead>
-      <tbody>
-        {"".join(tr_list)}
-      </tbody>
-    </table>
+
+    <div class="summary-bar" id="summaryBar"></div>
+    <div class="chart-box"><canvas id="sectorChart"></canvas></div>
+
     <div class="footnote">
-      ※ 운용 규칙: D-8 이상(무시) · D-5 이내(장중·동시호가 노이즈 필터링) · MSCI/한국 동시만기 당일 월말 리밸런싱 시 15:20 동시호가 회피(10:15–14:30 집행) | 한·미 2026–2028 공식 휴장일 반영
+      <span>※ 기준선 100 상회 = SPY 초과수익(주도 섹터) · 추이 차트는 상위 3 / 하위 3 섹터 실선 강조, 중간 5개는 반투명 표시 (범례 클릭으로 개별 토글)</span>
+      <span id="spyMeta"></span>
     </div>
   </div>
+
+<script>
+const RAW = __DATA_JSON__;
+let curPeriod = '6M';
+let curView = 'line';
+let chart = null;
+
+const refLinePlugin = {
+  id: 'refLinePlugin',
+  afterDatasetsDraw(c, args, opts) {
+    if (!opts || opts.axis === undefined) return;
+    const { ctx, chartArea: { left, right, top, bottom }, scales } = c;
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    if (opts.axis === 'y') {
+      const y = scales.y.getPixelForValue(opts.value);
+      if (y >= top && y <= bottom) { ctx.moveTo(left, y); ctx.lineTo(right, y); }
+    } else {
+      const x = scales.x.getPixelForValue(opts.value);
+      if (x >= left && x <= right) { ctx.moveTo(x, top); ctx.lineTo(x, bottom); }
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+};
+
+function renderSummary(P) {
+  const top3 = P.ranking.slice(0, 3);
+  const bot3 = P.ranking.slice(-3).reverse();
+  const spread = P.cyc_def_spread;
+  const rotCls = spread >= 0 ? 'chip-rot-on' : 'chip-rot-off';
+  const rotLabel = spread >= 2 ? '경기민감 우위 (Risk-On)'
+    : spread <= -2 ? '방어섹터 우위 (Defensive)' : '로테이션 중립';
+
+  document.getElementById('chartTitle').textContent =
+    `미국 11개 섹터 S&P 500(SPY) 대비 상대강도 (${P.label}, 기준=100)`;
+  document.getElementById('metaLine').textContent =
+    `기준일: ${RAW.as_of} | Updated: ${RAW.updated_kst}`;
+  document.getElementById('spyMeta').textContent =
+    `동일 기간 SPY 절대수익률: ${P.spy_ret >= 0 ? '+' : ''}${P.spy_ret}%`;
+
+  const fmtChip = (r, cls) =>
+    `<span class="chip ${cls}">${r.ticker} ${r.rs.toFixed(1)} (${r.excess >= 0 ? '+' : ''}${r.excess.toFixed(1)})</span>`;
+
+  document.getElementById('summaryBar').innerHTML = `
+    <div class="group-chips">
+      <span class="lbl">강세 TOP 3</span>
+      ${top3.map(r => fmtChip(r, 'chip-up')).join('')}
+    </div>
+    <div class="group-chips">
+      <span class="lbl">약세 BOTTOM 3</span>
+      ${bot3.map(r => fmtChip(r, 'chip-dn')).join('')}
+    </div>
+    <div class="group-chips">
+      <span class="chip ${rotCls}">${rotLabel} ${spread >= 0 ? '+' : ''}${spread.toFixed(1)}pt</span>
+    </div>
+  `;
+}
+
+function renderChart() {
+  const P = RAW.periods[curPeriod];
+  renderSummary(P);
+
+  const ctx = document.getElementById('sectorChart').getContext('2d');
+  if (chart) chart.destroy();
+
+  if (curView === 'line') {
+    const highlightSet = new Set([
+      ...P.ranking.slice(0, 3).map(r => r.ticker),
+      ...P.ranking.slice(-3).map(r => r.ticker),
+    ]);
+    const datasets = P.ranking.map(r => {
+      const hi = highlightSet.has(r.ticker);
+      return {
+        label: `${r.name} (${r.ticker})`,
+        data: P.series[r.ticker],
+        borderColor: hi ? r.color : r.color + '55',
+        borderWidth: hi ? 2.2 : 1.15,
+        pointRadius: 0,
+        tension: 0.12,
+      };
+    });
+
+    chart = new Chart(ctx, {
+      type: 'line',
+      data: { labels: P.dates, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: '#cbd5e1', boxWidth: 11, font: { size: 10.5 }, padding: 10 }
+          },
+          refLinePlugin: { axis: 'y', value: 100 }
+        },
+        scales: {
+          x: { ticks: { color: '#8b949e', maxTicksLimit: 8, font: { size: 10.5 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
+          y: { ticks: { color: '#8b949e', font: { size: 10.5 } }, grid: { color: 'rgba(255,255,255,0.06)' } }
+        }
+      },
+      plugins: [refLinePlugin]
+    });
+  } else {
+    const labels = P.ranking.map(r => `${r.name} (${r.ticker})`);
+    const vals = P.ranking.map(r => r.excess);
+    const bgColors = P.ranking.map(r => r.excess >= 0 ? 'rgba(16, 185, 129, 0.72)' : 'rgba(248, 113, 113, 0.72)');
+    const bdColors = P.ranking.map(r => r.excess >= 0 ? '#10b981' : '#f87171');
+
+    chart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'SPY 대비 초과 상대강도 (pt)',
+          data: vals,
+          backgroundColor: bgColors,
+          borderColor: bdColors,
+          borderWidth: 1,
+          borderRadius: 4,
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (c) => {
+                const r = P.ranking[c.dataIndex];
+                return `상대강도 ${r.rs.toFixed(1)} (${r.excess >= 0 ? '+' : ''}${r.excess.toFixed(1)}pt) · 절대수익 ${r.abs_ret >= 0 ? '+' : ''}${r.abs_ret}%`;
+              }
+            }
+          },
+          refLinePlugin: { axis: 'x', value: 0 }
+        },
+        scales: {
+          x: {
+            ticks: { color: '#9ca3af', font: { size: 10.5 }, callback: v => (v >= 0 ? '+' : '') + v + 'pt' },
+            grid: { color: 'rgba(255,255,255,0.06)' }
+          },
+          y: {
+            ticks: { color: '#e5e7eb', font: { size: 11 } },
+            grid: { display: false }
+          }
+        }
+      },
+      plugins: [refLinePlugin]
+    });
+  }
+}
+
+document.querySelectorAll('.p-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.p-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    curPeriod = btn.dataset.period;
+    renderChart();
+  });
+});
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    curView = btn.dataset.view;
+    renderChart();
+  });
+});
+
+renderChart();
+</script>
 </body>
 </html>
 """
 
 
 def main() -> None:
-    now_kst = datetime.now(KST)
-    rows = build_events(now_kst.date())
-    html = render_html(rows, now_kst.strftime("%Y-%m-%d %H:%M KST"))
-
-    out_path = Path("docs/derivatives_calendar.html")
+    df = download_prices()
+    payload = build_payload(df)
+    html = HTML_TEMPLATE.replace("__DATA_JSON__", json.dumps(payload, ensure_ascii=False))
+    out_path = Path("docs/sector_rs.html")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html, encoding="utf-8")
-    print(f"Generated {out_path}")
+    print(f"Generated {out_path} (as_of={payload['as_of']})")
 
 
 if __name__ == "__main__":

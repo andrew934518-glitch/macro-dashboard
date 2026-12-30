@@ -1,245 +1,378 @@
-import calendar
-from datetime import date, datetime, timedelta, timezone
+import json
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
-KST = timezone(timedelta(hours=9))
+import pandas as pd
+import yfinance as yf
 
-US_HOLIDAYS = {
-    date(2026, 12, 25),
-    date(2027, 1, 1), date(2027, 1, 18), date(2027, 2, 15), date(2027, 3, 26),
-    date(2027, 5, 31), date(2027, 6, 18), date(2027, 7, 5), date(2027, 9, 6),
-    date(2027, 11, 25), date(2027, 12, 24),
-    date(2028, 1, 17), date(2028, 2, 21), date(2028, 4, 14), date(2028, 5, 29),
-    date(2028, 6, 19), date(2028, 7, 4), date(2028, 9, 4), date(2028, 11, 23),
-    date(2028, 12, 25),
+KST = ZoneInfo("Asia/Seoul")
+DATA_DIR = Path("docs/data")
+JSON_PATH = DATA_DIR / "fx_commodities.json"
+HTML_PATH = Path("docs/fx_commodities.html")
+
+TICKERS = {
+    "dxy": "DX-Y.NYB",
+    "usdkrw": "KRW=X",
+    "usdjpy": "JPY=X",
+    "usdcny": "CNY=X",
+    "us10y": "^TNX",
+    "copper": "HG=F",
+    "gold": "GC=F",
+    "wti": "CL=F",
 }
 
-KR_HOLIDAYS = {
-    date(2026, 12, 25), date(2026, 12, 31),
-    date(2027, 1, 1), date(2027, 2, 8), date(2027, 2, 9), date(2027, 3, 1),
-    date(2027, 5, 3), date(2027, 5, 5), date(2027, 5, 13), date(2027, 7, 19),
-    date(2027, 8, 16), date(2027, 9, 14), date(2027, 9, 15), date(2027, 9, 16),
-    date(2027, 10, 4), date(2027, 10, 11), date(2027, 12, 27), date(2027, 12, 31),
-}
+
+def fetch_close_series(symbol: str, period: str = "3y") -> pd.Series:
+    df = yf.download(symbol, period=period, interval="1d", auto_adjust=True, progress=False)
+    if df is None or df.empty:
+        raise ValueError(f"Empty data for {symbol}")
+    close = df["Close"]
+    if isinstance(close, pd.DataFrame):
+        close = close.iloc[:, 0]
+    close = close.dropna().copy()
+    idx = pd.to_datetime(close.index)
+    if idx.tz is not None:
+        idx = idx.tz_localize(None)
+    close.index = idx.normalize()
+    close = close[~close.index.duplicated(keep="last")].sort_index()
+    return close
 
 
-def adjust_prev_open(d: date, holidays: set[date]) -> date:
-    while d.weekday() >= 5 or d in holidays:
-        d -= timedelta(days=1)
-    return d
+def raw_kpi_pct(s: pd.Series, digits: int = 2) -> dict:
+    s = s.dropna()
+    val = float(s.iloc[-1])
+    prev = float(s.iloc[-2]) if len(s) >= 2 else val
+    chg = ((val / prev) - 1.0) * 100.0 if prev else 0.0
+    chg_20d = ((val / float(s.iloc[-21])) - 1.0) * 100.0 if len(s) >= 21 and float(s.iloc[-21]) else None
+    return {
+        "val": round(val, digits),
+        "chg": round(chg, 2),
+        "chg_20d": round(chg_20d, 1) if chg_20d is not None else None,
+        "date": s.index[-1].strftime("%m-%d"),
+    }
 
 
-def nth_weekday(year: int, month: int, weekday: int, n: int, holidays: set[date] | None = None) -> date:
-    first_day = date(year, month, 1)
-    offset = (weekday - first_day.weekday()) % 7
-    d = first_day + timedelta(days=offset + (n - 1) * 7)
-    return adjust_prev_open(d, holidays) if holidays else d
+def raw_kpi_bp(s: pd.Series, digits: int = 2) -> dict:
+    s = s.dropna()
+    val = float(s.iloc[-1])
+    prev = float(s.iloc[-2]) if len(s) >= 2 else val
+    chg_bp = (val - prev) * 100.0
+    chg_20d_bp = (val - float(s.iloc[-21])) * 100.0 if len(s) >= 21 else None
+    return {
+        "val": round(val, digits),
+        "chg_bp": round(chg_bp, 1),
+        "chg_20d_bp": round(chg_20d_bp, 1) if chg_20d_bp is not None else None,
+        "date": s.index[-1].strftime("%m-%d"),
+    }
 
 
-def last_business_day(year: int, month: int, holidays: set[date]) -> date:
-    last_day = calendar.monthrange(year, month)[1]
-    return adjust_prev_open(date(year, month, last_day), holidays)
+def build_dataset() -> dict:
+    series_map = {}
+    errors = []
+    for key, sym in TICKERS.items():
+        try:
+            series_map[key] = fetch_close_series(sym)
+        except Exception as exc:
+            errors.append(f"{key}({sym}): {exc}")
+
+    required = ["dxy", "usdkrw", "usdjpy", "usdcny", "us10y", "copper", "gold", "wti"]
+    missing = [k for k in required if k not in series_map or len(series_map[k]) < 30]
+    if missing:
+        raise RuntimeError(f"Missing critical series: {missing} | errors={errors}")
+
+    # 원본 미보간 시계열로 KPI 1D/20D 등락률 산출 (아시아장 시차 ffill +0bp 버그 방지)
+    cg_raw_df = pd.concat(
+        [series_map["copper"].rename("c"), series_map["gold"].rename("g")], axis=1
+    ).dropna()
+    cg_raw = (cg_raw_df["c"] / cg_raw_df["g"]) * 1000.0
+
+    # 차트 및 20일 상관계수용 정렬 테이블
+    df = pd.DataFrame(series_map).sort_index()
+    df = df.ffill(limit=5).dropna()
+    df = df.tail(520)  # 약 2년 영업일
+    df["copper_gold"] = (df["copper"] / df["gold"]) * 1000.0
+
+    # USD/KRW vs DXY 20영업일 일간수익률 상관계수 (공통 거래일 기준)
+    pair_raw = pd.concat(
+        [series_map["usdkrw"].rename("usdkrw"), series_map["dxy"].rename("dxy")], axis=1
+    ).dropna()
+    pct = pair_raw.pct_change()
+    corr_20d = pct["usdkrw"].rolling(20).corr(pct["dxy"]).iloc[-1]
+    corr_20d = None if pd.isna(corr_20d) else round(float(corr_20d), 2)
+
+    now_kst = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    return {
+        "status": "OK",
+        "updated_kst": now_kst,
+        "as_of_date": df.index[-1].strftime("%Y-%m-%d"),
+        "error": None,
+        "kpi": {
+            "dxy": raw_kpi_pct(series_map["dxy"], 2),
+            "usdkrw": raw_kpi_pct(series_map["usdkrw"], 1),
+            "us10y": raw_kpi_bp(series_map["us10y"], 2),
+            "copper_gold": raw_kpi_pct(cg_raw, 3),
+            "wti": raw_kpi_pct(series_map["wti"], 2),
+            "corr_krw_dxy_20d": corr_20d,
+        },
+        "dates": [d.strftime("%Y-%m-%d") for d in df.index],
+        "series": {
+            col: [round(float(v), 4) for v in df[col].tolist()]
+            for col in ["dxy", "usdkrw", "usdjpy", "usdcny", "us10y", "copper_gold", "wti"]
+        },
+    }
 
 
-def vix_expiration(year: int, month: int) -> date:
-    """CBOE 규칙: 익월 셋째 주 금요일(SPX 월간 만기)로부터 30일 전 수요일 (휴장일 시 직전 영업일)"""
-    next_year, next_month = (year + 1, 1) if month == 12 else (year, month + 1)
-    next_spx_exp = nth_weekday(next_year, next_month, 4, 3)
-    return adjust_prev_open(next_spx_exp - timedelta(days=30), US_HOLIDAYS)
-
-
-def next_event(today: date, generator_fn, months: tuple[int, ...]) -> date:
-    for year in (today.year, today.year + 1, today.year + 2):
-        for month in months:
-            d = generator_fn(year, month)
-            if d >= today:
-                return d
-    raise RuntimeError("향후 일정 산출 실패")
-
-
-def build_events(today: date) -> list[dict]:
-    specs = [
-        (
-            "미국 네 마녀의 날 (분기 동시만기)",
-            "US 파생",
-            lambda y, m: nth_weekday(y, m, 4, 3, US_HOLIDAYS),
-            (3, 6, 9, 12),
-            "대규모 미결제약정 소멸·익주 Unpinning 경계",
-        ),
-        (
-            "미국 월간 옵션 만기 (Monthly OPEX)",
-            "US 파생",
-            lambda y, m: nth_weekday(y, m, 4, 3, US_HOLIDAYS),
-            tuple(range(1, 13)),
-            "행사가 부근 핀 리스크·장중 감마 헤지 점검",
-        ),
-        (
-            "미국 VIX 선물·옵션 만기",
-            "US 변동성",
-            vix_expiration,
-            tuple(range(1, 13)),
-            "변동성 헤지 롤오버·VIX 기간구조 왜곡 주의",
-        ),
-        (
-            "한국 선물·옵션 동시만기",
-            "KR 파생",
-            lambda y, m: nth_weekday(y, m, 3, 2, KR_HOLIDAYS),
-            (3, 6, 9, 12),
-            "15:20 동시호가 프로그램 차익거래·베이시스 급변 주의",
-        ),
-        (
-            "MSCI 정기 리밸런싱 (종가 기준)",
-            "글로벌 수급",
-            lambda y, m: last_business_day(y, m, US_HOLIDAYS | KR_HOLIDAYS),
-            (2, 5, 8, 11),
-            "편입·편출 종목 장 마감 수급 충격 필터링 (정규장 중반 집행 권장)",
-        ),
-    ]
-
-    rows = []
-    for name, category, fn, months, note in specs:
-        target = next_event(today, fn, months)
-        d_day = (target - today).days
-        rows.append({
-            "name": name,
-            "category": category,
-            "date": target.strftime("%Y-%m-%d (%a)"),
-            "d_day": d_day,
-            "note": note,
-        })
-    return sorted(rows, key=lambda x: x["d_day"])
-
-
-def badge_html(d_day: int) -> str:
-    if d_day == 0:
-        return '<span class="badge danger">D-DAY (당일)</span>'
-    if d_day <= 3:
-        return f'<span class="badge danger">D-{d_day} 경계</span>'
-    if d_day <= 7:
-        return f'<span class="badge warn">D-{d_day} 주의</span>'
-    return f'<span class="badge normal">D-{d_day}</span>'
-
-
-def render_html(rows: list[dict], updated_str: str) -> str:
-    near = [r for r in rows if r["d_day"] <= 7]
-    if near:
-        near_txt = " · ".join(f"{r['name']} ({r['date']}, D-{r['d_day']})" for r in near)
-        alert_html = f'<div class="alert warn"><b>D-7 이내 수급 이벤트 임박:</b> {near_txt} — 장중·동시호가 노이즈를 펀더멘털 추세 이탈로 오인하지 않도록 주의.</div>'
-    else:
-        nxt = rows[0]
-        alert_html = f'<div class="alert ok"><b>단기 수급 이벤트 공백기:</b> 가장 가까운 일정은 {nxt["name"]} ({nxt["date"]}, D-{nxt["d_day"]})입니다.</div>'
-
-    tr_list = [
-        f"""
-        <tr>
-          <td class="title">{r['name']}</td>
-          <td><span class="tag">{r['category']}</span></td>
-          <td class="mono">{r['date']}</td>
-          <td>{badge_html(r['d_day'])}</td>
-          <td class="note">{r['note']}</td>
-        </tr>
-        """
-        for r in rows
-    ]
-
+def render_html(payload: dict) -> str:
+    data_json = json.dumps(payload, ensure_ascii=False)
     return f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>한·미 파생 만기·수급 이벤트 트래커</title>
+<title>FX & Commodities Monitor</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <style>
-  :root {{ color-scheme: dark; }}
+  :root {{
+    color-scheme: dark;
+    --bg: #14171f;
+    --card: #1a1e29;
+    --border: #282e3d;
+    --text: #e5e9f0;
+    --muted: #8b94a8;
+    --up: #ef5350;
+    --down: #42a5f5;
+    --ok: #2ecc71;
+    --stale: #f39c12;
+  }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   body {{
-    background: #191919;
-    color: #e6e6e6;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-    padding: 12px;
-  }}
-  .card {{
-    background: #202020;
-    border: 1px solid #2e2e2e;
-    border-radius: 10px;
-    padding: 14px 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 14px;
   }}
   .header {{
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
   }}
-  .header h2 {{ font-size: 14px; font-weight: 700; color: #f3f3f3; }}
-  .updated {{ font-size: 11px; color: #8b949e; }}
-  .alert {{
-    background: #181818;
-    border: 1px solid #2c2c2c;
-    border-radius: 6px;
-    padding: 7px 10px;
-    margin-bottom: 10px;
-    font-size: 11.5px;
-    color: #d1d5db;
+  .title-wrap {{ display: flex; align-items: center; gap: 8px; }}
+  .title {{ font-size: 14px; font-weight: 700; }}
+  .badge {{
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
+    background: rgba(46, 204, 113, 0.15); color: var(--ok);
   }}
-  .alert.ok {{ border-left: 3px solid #58a6ff; }}
-  .alert.warn {{ border-left: 3px solid #e3b341; }}
-  .alert b {{ color: #f3f4f6; }}
-  table {{ width: 100%; border-collapse: collapse; font-size: 12px; }}
-  th {{
-    text-align: left; color: #8b949e; font-weight: 600;
-    padding: 7px 10px; border-bottom: 1px solid #30363d; font-size: 11px;
+  .badge.stale {{ background: rgba(243, 156, 18, 0.18); color: var(--stale); }}
+  .meta {{ font-size: 11px; color: var(--muted); }}
+  .controls {{ display: flex; gap: 6px; align-items: center; }}
+  .btn {{
+    background: var(--card); color: var(--muted); border: 1px solid var(--border);
+    padding: 4px 9px; border-radius: 5px; font-size: 11px; cursor: pointer;
   }}
-  td {{ padding: 9px 10px; border-bottom: 1px solid #2a2a2a; vertical-align: middle; }}
-  tr:last-child td {{ border-bottom: none; }}
-  .title {{ font-weight: 600; color: #f0f0f0; }}
-  .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #d0d7de; }}
-  .note {{ color: #9ea7b3; font-size: 11.5px; }}
-  .tag {{ background: #2b3036; color: #c9d1d9; padding: 2px 7px; border-radius: 4px; font-size: 10.5px; }}
-  .badge {{ display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }}
-  .danger {{ background: rgba(248, 81, 73, 0.18); color: #ff7b72; border: 1px solid rgba(248, 81, 73, 0.4); }}
-  .warn {{ background: rgba(210, 153, 34, 0.18); color: #e3b341; border: 1px solid rgba(210, 153, 34, 0.4); }}
-  .normal {{ background: rgba(56, 139, 253, 0.15); color: #79c0ff; border: 1px solid rgba(56, 139, 253, 0.3); }}
-  .footnote {{ margin-top: 10px; font-size: 10.5px; color: #7d8590; line-height: 1.45; }}
+  .btn.active {{ background: #2b354a; color: #fff; border-color: #4b628f; }}
+  .kpi-grid {{
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 8px; margin-bottom: 12px;
+  }}
+  .kpi {{
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px;
+  }}
+  .kpi-label {{ font-size: 11px; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; }}
+  .kpi-date {{ font-size: 10px; color: #64748b; }}
+  .kpi-val {{ font-size: 16px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; }}
+  .kpi-sub {{ font-size: 11px; margin-top: 3px; color: var(--muted); }}
+  .pos {{ color: var(--up); }}
+  .neg {{ color: var(--down); }}
+  .charts-grid {{
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+  }}
+  .card {{
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px;
+  }}
+  .card.full {{ grid-column: 1 / -1; }}
+  .card-title {{ font-size: 12px; font-weight: 600; margin-bottom: 8px; color: #cfd6e6; }}
+  .canvas-box {{ position: relative; height: 220px; }}
+  .footnote {{
+    margin-top: 10px; font-size: 11px; color: #7c859a; line-height: 1.5;
+  }}
+  @media (max-width: 820px) {{ .charts-grid {{ grid-template-columns: 1fr; }} }}
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="header">
-      <h2>한·미 파생상품 만기 및 수급 이벤트 트래커</h2>
-      <span class="updated">Updated: {updated_str}</span>
+  <div class="header">
+    <div>
+      <div class="title-wrap">
+        <span class="title">환율 · 원자재 거시 전이 모니터</span>
+        <span id="statusBadge" class="badge">OK</span>
+      </div>
+      <div id="metaInfo" class="meta"></div>
     </div>
-    {alert_html}
-    <table>
-      <thead>
-        <tr>
-          <th>이벤트</th>
-          <th>구분</th>
-          <th>예정일</th>
-          <th>남은 기간</th>
-          <th>체크포인트</th>
-        </tr>
-      </thead>
-      <tbody>
-        {"".join(tr_list)}
-      </tbody>
-    </table>
-    <div class="footnote">
-      ※ 운용 규칙: D-8 이상(무시) · D-5 이내(장중·동시호가 노이즈 필터링) · MSCI/한국 동시만기 당일 월말 리밸런싱 시 15:20 동시호가 회피(10:15–14:30 집행) | 한·미 2026–2028 공식 휴장일 반영
+    <div class="controls">
+      <button class="btn" data-days="65">3M</button>
+      <button class="btn active" data-days="130">6M</button>
+      <button class="btn" data-days="260">1Y</button>
+      <button class="btn" data-days="520">2Y</button>
     </div>
   </div>
+
+  <div id="kpiGrid" class="kpi-grid"></div>
+
+  <div class="charts-grid">
+    <div class="card">
+      <div class="card-title">1. 주요 통화 달러 대비 상대 추이 (기간 시작=100, 상승=달러 강세)</div>
+      <div class="canvas-box"><canvas id="fxChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">2. 원/달러 환율(좌) vs 미국 10년물 국채금리(우, %)</div>
+      <div class="canvas-box"><canvas id="krwRateChart"></canvas></div>
+    </div>
+    <div class="card full">
+      <div class="card-title">3. 구리/금 비율(좌, 경기 기대) vs WTI 원유(우, $/bbl)</div>
+      <div class="canvas-box"><canvas id="commChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="footnote">
+    ※ 판독 기준: 구리/금 비율 상승(경기 기대·금리 상방) vs 하락 + WTI 급등(스태그플레이션 경계) | KRW-DXY 20D 상관계수 &lt; 0.20(글로벌 달러와 탈동조화 · 국내 수출·외국인 수급 주도) | 각 KPI 등락률은 시차 왜곡 방지를 위해 원본 최종 종가 기준 산출
+  </div>
+
+<script>
+const RAW = {data_json};
+let charts = [];
+
+function initHeaderAndKpi() {{
+  const badge = document.getElementById("statusBadge");
+  badge.textContent = RAW.status;
+  if (RAW.status !== "OK") badge.classList.add("stale");
+  document.getElementById("metaInfo").textContent =
+    `기준일: ${{RAW.as_of_date}} | 갱신: ${{RAW.updated_kst}}` + (RAW.error ? ` | 사유: ${{RAW.error}}` : "");
+
+  const k = RAW.kpi;
+  const fmtChg = (v, unit="%") =>
+    `<span class="${{v >= 0 ? "pos" : "neg"}}">${{v >= 0 ? "+" : ""}}${{v}}${{unit}}</span>`;
+  const fmt20 = (v, unit="%") =>
+    (v === null || v === undefined) ? "" : ` · 20D ${{v >= 0 ? "+" : ""}}${{v}}${{unit}}`;
+
+  const corr = k.corr_krw_dxy_20d;
+  const corrSub = corr === null ? "계산 대기"
+    : corr < 0.2 ? "탈동조화 (국내 수급 주도)"
+    : corr >= 0.5 ? "글로벌 달러 연동 강함"
+    : "부분 연동 구간";
+
+  const cards = [
+    ["DXY 달러인덱스", k.dxy.date || "", k.dxy.val, fmtChg(k.dxy.chg) + fmt20(k.dxy.chg_20d)],
+    ["USD/KRW", k.usdkrw.date || "", k.usdkrw.val.toLocaleString(), fmtChg(k.usdkrw.chg) + fmt20(k.usdkrw.chg_20d)],
+    ["미국 10Y 금리", k.us10y.date || "", `${{k.us10y.val}}%`, fmtChg(k.us10y.chg_bp, "bp") + fmt20(k.us10y.chg_20d_bp, "bp")],
+    ["KRW-DXY 20D 상관", "", corr ?? "N/A", corrSub],
+    ["구리/금 비율 (x1000)", k.copper_gold.date || "", k.copper_gold.val, fmtChg(k.copper_gold.chg) + fmt20(k.copper_gold.chg_20d)],
+    ["WTI 원유 ($/bbl)", k.wti.date || "", k.wti.val, fmtChg(k.wti.chg) + fmt20(k.wti.chg_20d)],
+  ];
+  document.getElementById("kpiGrid").innerHTML = cards.map(([l, dt, v, s]) =>
+    `<div class="kpi"><div class="kpi-label"><span>${{l}}</span><span class="kpi-date">${{dt}}</span></div><div class="kpi-val">${{v}}</div><div class="kpi-sub">${{s}}</div></div>`
+  ).join("");
+}}
+
+function rebase(arr) {{
+  const base = arr[0] || 1;
+  return arr.map(v => +(v / base * 100).toFixed(2));
+}}
+
+function baseOptions(dual = false) {{
+  const scales = {{
+    x: {{ ticks: {{ color: "#8b94a8", maxTicksLimit: 7, font: {{ size: 10 }} }}, grid: {{ color: "#232836" }} }},
+    y: {{ position: "left", ticks: {{ color: "#8b94a8", font: {{ size: 10 }} }}, grid: {{ color: "#232836" }} }},
+  }};
+  if (dual) {{
+    scales.y1 = {{ position: "right", ticks: {{ color: "#8b94a8", font: {{ size: 10 }} }}, grid: {{ drawOnChartArea: false }} }};
+  }}
+  return {{
+    responsive: true, maintainAspectRatio: false, interaction: {{ mode: "index", intersect: false }},
+    plugins: {{ legend: {{ labels: {{ color: "#cfd6e6", boxWidth: 10, font: {{ size: 11 }} }} }} }},
+    elements: {{ point: {{ radius: 0 }}, line: {{ borderWidth: 1.8 }} }},
+    scales
+  }};
+}}
+
+function renderCharts(days) {{
+  charts.forEach(c => c.destroy());
+  charts = [];
+  const total = RAW.dates.length;
+  const start = Math.max(0, total - days);
+  const labels = RAW.dates.slice(start);
+  const sl = key => RAW.series[key].slice(start);
+
+  charts.push(new Chart(document.getElementById("fxChart"), {{
+    type: "line",
+    data: {{
+      labels,
+      datasets: [
+        {{ label: "DXY", data: rebase(sl("dxy")), borderColor: "#60a5fa" }},
+        {{ label: "USD/KRW", data: rebase(sl("usdkrw")), borderColor: "#f87171" }},
+        {{ label: "USD/JPY", data: rebase(sl("usdjpy")), borderColor: "#fbbf24" }},
+        {{ label: "USD/CNY", data: rebase(sl("usdcny")), borderColor: "#34d399" }},
+      ]
+    }},
+    options: baseOptions(false)
+  }}));
+
+  charts.push(new Chart(document.getElementById("krwRateChart"), {{
+    type: "line",
+    data: {{
+      labels,
+      datasets: [
+        {{ label: "USD/KRW (좌)", data: sl("usdkrw"), borderColor: "#f87171", yAxisID: "y" }},
+        {{ label: "US 10Y % (우)", data: sl("us10y"), borderColor: "#a78bfa", yAxisID: "y1" }},
+      ]
+    }},
+    options: baseOptions(true)
+  }}));
+
+  charts.push(new Chart(document.getElementById("commChart"), {{
+    type: "line",
+    data: {{
+      labels,
+      datasets: [
+        {{ label: "Copper/Gold x1000 (좌)", data: sl("copper_gold"), borderColor: "#38bdf8", yAxisID: "y" }},
+        {{ label: "WTI $/bbl (우)", data: sl("wti"), borderColor: "#fb923c", yAxisID: "y1" }},
+      ]
+    }},
+    options: baseOptions(true)
+  }}));
+}}
+
+document.querySelectorAll(".btn").forEach(btn => {{
+  btn.addEventListener("click", () => {{
+    document.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderCharts(Number(btn.dataset.days));
+  }});
+}});
+
+initHeaderAndKpi();
+renderCharts(130);
+</script>
 </body>
 </html>
 """
 
 
-def main() -> None:
-    now_kst = datetime.now(KST)
-    rows = build_events(now_kst.date())
-    html = render_html(rows, now_kst.strftime("%Y-%m-%d %H:%M KST"))
+def main():
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        payload = build_dataset()
+    except Exception as exc:
+        if JSON_PATH.exists():
+            payload = json.loads(JSON_PATH.read_text(encoding="utf-8"))
+            payload["status"] = "STALE"
+            payload["error"] = str(exc)[:120]
+        else:
+            raise
 
-    out_path = Path("docs/derivatives_calendar.html")
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(html, encoding="utf-8")
-    print(f"Generated {out_path}")
+    JSON_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    HTML_PATH.write_text(render_html(payload), encoding="utf-8")
+    print(f"Generated {JSON_PATH} and {HTML_PATH} (status={payload['status']})")
 
 
 if __name__ == "__main__":

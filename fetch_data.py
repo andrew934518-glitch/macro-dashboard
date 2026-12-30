@@ -1,11 +1,12 @@
-import os
+import io
 import json
+import os
 import time
-from pathlib import Path
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
-import requests
 import pandas as pd
+import requests
 import yfinance as yf
 
 FRED_API_KEY = os.environ.get("FRED_API_KEY", "").strip()
@@ -22,41 +23,72 @@ START_YYYYMMDD = (now_dt - timedelta(days=745)).strftime("%Y%m%d")
 END_YYYYMMDD = now_dt.strftime("%Y%m%d")
 
 SESSION = requests.Session()
+SESSION.headers.update({"User-Agent": "macro-dashboard-bot/1.0"})
 RETRY_STATUS = {429, 500, 502, 503, 504}
 
 
-# 1. FRED 시계열 수집 함수 (502/503/429 일시 장애 자동 재시도)
-def fetch_fred(series_id, start_date=FETCH_START_DATE, max_retries=4):
-    if not FRED_API_KEY:
-        raise RuntimeError("FRED_API_KEY is missing.")
-    url = "https://api.stlouisfed.org/fred/series/observations"
-    params = {
-        "series_id": series_id,
-        "api_key": FRED_API_KEY,
-        "file_type": "json",
-        "observation_start": start_date,
-    }
+def fetch_fred_csv_fallback(series_id: str, start_date: str) -> pd.Series:
+    url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+    res = SESSION.get(url, timeout=30)
+    res.raise_for_status()
+    df = pd.read_csv(io.StringIO(res.text))
+    if df.shape[1] < 2:
+        raise ValueError(f"Unexpected CSV format for {series_id}")
+    date_col, val_col = df.columns[0], df.columns[1]
+    df = df[df[date_col].astype(str) >= start_date]
+    records = {}
+    for dt_val, v in zip(df[date_col], df[val_col]):
+        s_val = str(v).strip()
+        if s_val and s_val != "." and s_val.lower() != "nan":
+            records[str(dt_val).strip()] = float(s_val)
+    if not records:
+        raise ValueError(f"Empty CSV records for {series_id}")
+    return pd.Series(records, dtype=float, name=series_id).sort_index()
+
+
+# 1. FRED 시계열 수집 함수 (502/503/429 자동 재시도 + 공개 CSV 폴백)
+def fetch_fred(series_id: str, start_date: str = FETCH_START_DATE, max_retries: int = 4) -> pd.Series:
     last_err = None
-    for attempt in range(1, max_retries + 1):
+    if FRED_API_KEY:
+        url = "https://api.stlouisfed.org/fred/series/observations"
+        params = {
+            "series_id": series_id,
+            "api_key": FRED_API_KEY,
+            "file_type": "json",
+            "observation_start": start_date,
+        }
+        for attempt in range(1, max_retries + 1):
+            try:
+                res = SESSION.get(url, params=params, timeout=30)
+                if res.status_code in RETRY_STATUS:
+                    raise requests.HTTPError(f"HTTP {res.status_code} for {series_id}", response=res)
+                res.raise_for_status()
+                observations = res.json().get("observations", [])
+                records = {}
+                for obs in observations:
+                    if obs["value"] != ".":
+                        records[obs["date"]] = float(obs["value"])
+                time.sleep(0.2)
+                return pd.Series(records, dtype=float, name=series_id).sort_index()
+            except Exception as e:
+                last_err = e
+                if attempt < max_retries:
+                    wait_sec = 2 ** attempt
+                    print(f"FRED API retry {attempt}/{max_retries} ({series_id}): {e} -> wait {wait_sec}s")
+                    time.sleep(wait_sec)
+
+    # API 키 없거나 일시 502 장애 지속 시 FRED 공개 CSV 폴백
+    for attempt in range(1, 3):
         try:
-            res = SESSION.get(url, params=params, timeout=30)
-            if res.status_code in RETRY_STATUS:
-                raise requests.HTTPError(f"HTTP {res.status_code} for {series_id}", response=res)
-            res.raise_for_status()
-            observations = res.json().get("observations", [])
-            records = {}
-            for obs in observations:
-                if obs["value"] != ".":
-                    records[obs["date"]] = float(obs["value"])
+            print(f"FRED CSV fallback ({series_id}, attempt {attempt}/2)...")
+            s = fetch_fred_csv_fallback(series_id, start_date)
             time.sleep(0.2)
-            return pd.Series(records, dtype=float, name=series_id).sort_index()
+            return s
         except Exception as e:
             last_err = e
-            if attempt < max_retries:
-                wait_sec = 2 ** attempt
-                print(f"FRED retry {attempt}/{max_retries} ({series_id}): {e} -> wait {wait_sec}s")
-                time.sleep(wait_sec)
-    raise RuntimeError(f"FRED fetch failed after {max_retries} attempts ({series_id}): {last_err}")
+            time.sleep(2)
+
+    raise RuntimeError(f"FRED fetch failed ({series_id}): {last_err}")
 
 
 # 2. 한국은행 ECOS 일간 시계열 공용 수집 함수
@@ -255,4 +287,4 @@ output = {
 with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
     json.dump(output, f, ensure_ascii=False, indent=2)
 
-print("Successfully generated macro_data.json with NFCI, MOVE, KR10Y & weekday alignment")
+print("Successfully generated macro_data.json with FRED retry/CSV fallback")

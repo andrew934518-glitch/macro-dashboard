@@ -1,245 +1,453 @@
-import calendar
-from datetime import date, datetime, timedelta, timezone
+import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import yfinance as yf
 
 KST = timezone(timedelta(hours=9))
 
-US_HOLIDAYS = {
-    date(2026, 12, 25),
-    date(2027, 1, 1), date(2027, 1, 18), date(2027, 2, 15), date(2027, 3, 26),
-    date(2027, 5, 31), date(2027, 6, 18), date(2027, 7, 5), date(2027, 9, 6),
-    date(2027, 11, 25), date(2027, 12, 24),
-    date(2028, 1, 17), date(2028, 2, 21), date(2028, 4, 14), date(2028, 5, 29),
-    date(2028, 6, 19), date(2028, 7, 4), date(2028, 9, 4), date(2028, 11, 23),
-    date(2028, 12, 25),
-}
 
-KR_HOLIDAYS = {
-    date(2026, 12, 25), date(2026, 12, 31),
-    date(2027, 1, 1), date(2027, 2, 8), date(2027, 2, 9), date(2027, 3, 1),
-    date(2027, 5, 3), date(2027, 5, 5), date(2027, 5, 13), date(2027, 7, 19),
-    date(2027, 8, 16), date(2027, 9, 14), date(2027, 9, 15), date(2027, 9, 16),
-    date(2027, 10, 4), date(2027, 10, 11), date(2027, 12, 27), date(2027, 12, 31),
-}
+def fetch_close(symbol: str, period: str = "6y") -> pd.Series:
+    hist = yf.Ticker(symbol).history(period=period, auto_adjust=False)
+    if hist.empty or "Close" not in hist.columns:
+        raise RuntimeError(f"데이터 조회 실패: {symbol}")
+    s = hist["Close"].dropna()
+    if s.index.tz is not None:
+        s.index = s.index.tz_localize(None)
+    s.index = s.index.normalize()
+    s = s[~s.index.duplicated(keep="last")]
+    return s
 
 
-def adjust_prev_open(d: date, holidays: set[date]) -> date:
-    while d.weekday() >= 5 or d in holidays:
-        d -= timedelta(days=1)
-    return d
+def pct_rank_last(s: pd.Series) -> int | None:
+    s = s.dropna()
+    if s.empty:
+        return None
+    last = s.iloc[-1]
+    return int(round(float((s <= last).mean() * 100.0)))
 
 
-def nth_weekday(year: int, month: int, weekday: int, n: int, holidays: set[date] | None = None) -> date:
-    first_day = date(year, month, 1)
-    offset = (weekday - first_day.weekday()) % 7
-    d = first_day + timedelta(days=offset + (n - 1) * 7)
-    return adjust_prev_open(d, holidays) if holidays else d
+def build_dataset() -> dict:
+    vix = fetch_close("^VIX").rename("VIX")
+    vix3m = fetch_close("^VIX3M").rename("VIX3M")
+    spx = fetch_close("^GSPC").rename("SPX")
+    skew = fetch_close("^SKEW").rename("SKEW")
+
+    spx_log_ret = np.log(spx / spx.shift(1))
+    rv20 = (spx_log_ret.rolling(20).std() * np.sqrt(252) * 100).rename("RV20")
+
+    df = pd.concat([vix, vix3m, rv20, skew], axis=1).sort_index()
+    df["SKEW"] = df["SKEW"].ffill(limit=5)
+    df = df.dropna(subset=["VIX", "VIX3M", "RV20"])
+
+    df["RATIO"] = df["VIX"] / df["VIX3M"]
+    df["VRP"] = df["VIX"] - df["RV20"]
+
+    cutoff = df.index.max() - pd.DateOffset(years=5)
+    df = df[df.index >= cutoff]
+
+    def to_list(series: pd.Series, digits: int = 2) -> list:
+        return [None if pd.isna(v) else round(float(v), digits) for v in series]
+
+    latest = df.iloc[-1]
+    return {
+        "dates": [d.strftime("%Y-%m-%d") for d in df.index],
+        "ratio": to_list(df["RATIO"], 3),
+        "vix": to_list(df["VIX"], 2),
+        "vrp": to_list(df["VRP"], 2),
+        "skew": to_list(df["SKEW"], 1),
+        "latest": {
+            "date": df.index[-1].strftime("%Y-%m-%d"),
+            "ratio": round(float(latest["RATIO"]), 3),
+            "ratio_pct": pct_rank_last(df["RATIO"]),
+            "vix": round(float(latest["VIX"]), 2),
+            "vix_pct": pct_rank_last(df["VIX"]),
+            "rv20": round(float(latest["RV20"]), 2),
+            "vrp": round(float(latest["VRP"]), 2),
+            "vrp_pct": pct_rank_last(df["VRP"]),
+            "skew": None if pd.isna(latest["SKEW"]) else round(float(latest["SKEW"]), 1),
+            "skew_pct": pct_rank_last(df["SKEW"]),
+        },
+    }
 
 
-def last_business_day(year: int, month: int, holidays: set[date]) -> date:
-    last_day = calendar.monthrange(year, month)[1]
-    return adjust_prev_open(date(year, month, last_day), holidays)
-
-
-def vix_expiration(year: int, month: int) -> date:
-    """CBOE 규칙: 익월 셋째 주 금요일(SPX 월간 만기)로부터 30일 전 수요일 (휴장일 시 직전 영업일)"""
-    next_year, next_month = (year + 1, 1) if month == 12 else (year, month + 1)
-    next_spx_exp = nth_weekday(next_year, next_month, 4, 3)
-    return adjust_prev_open(next_spx_exp - timedelta(days=30), US_HOLIDAYS)
-
-
-def next_event(today: date, generator_fn, months: tuple[int, ...]) -> date:
-    for year in (today.year, today.year + 1, today.year + 2):
-        for month in months:
-            d = generator_fn(year, month)
-            if d >= today:
-                return d
-    raise RuntimeError("향후 일정 산출 실패")
-
-
-def build_events(today: date) -> list[dict]:
-    specs = [
-        (
-            "미국 네 마녀의 날 (분기 동시만기)",
-            "US 파생",
-            lambda y, m: nth_weekday(y, m, 4, 3, US_HOLIDAYS),
-            (3, 6, 9, 12),
-            "대규모 미결제약정 소멸·익주 Unpinning 경계",
-        ),
-        (
-            "미국 월간 옵션 만기 (Monthly OPEX)",
-            "US 파생",
-            lambda y, m: nth_weekday(y, m, 4, 3, US_HOLIDAYS),
-            tuple(range(1, 13)),
-            "행사가 부근 핀 리스크·장중 감마 헤지 점검",
-        ),
-        (
-            "미국 VIX 선물·옵션 만기",
-            "US 변동성",
-            vix_expiration,
-            tuple(range(1, 13)),
-            "변동성 헤지 롤오버·VIX 기간구조 왜곡 주의",
-        ),
-        (
-            "한국 선물·옵션 동시만기",
-            "KR 파생",
-            lambda y, m: nth_weekday(y, m, 3, 2, KR_HOLIDAYS),
-            (3, 6, 9, 12),
-            "15:20 동시호가 프로그램 차익거래·베이시스 급변 주의",
-        ),
-        (
-            "MSCI 정기 리밸런싱 (종가 기준)",
-            "글로벌 수급",
-            lambda y, m: last_business_day(y, m, US_HOLIDAYS | KR_HOLIDAYS),
-            (2, 5, 8, 11),
-            "편입·편출 종목 장 마감 수급 충격 필터링 (정규장 중반 집행 권장)",
-        ),
-    ]
-
-    rows = []
-    for name, category, fn, months, note in specs:
-        target = next_event(today, fn, months)
-        d_day = (target - today).days
-        rows.append({
-            "name": name,
-            "category": category,
-            "date": target.strftime("%Y-%m-%d (%a)"),
-            "d_day": d_day,
-            "note": note,
-        })
-    return sorted(rows, key=lambda x: x["d_day"])
-
-
-def badge_html(d_day: int) -> str:
-    if d_day == 0:
-        return '<span class="badge danger">D-DAY (당일)</span>'
-    if d_day <= 3:
-        return f'<span class="badge danger">D-{d_day} 경계</span>'
-    if d_day <= 7:
-        return f'<span class="badge warn">D-{d_day} 주의</span>'
-    return f'<span class="badge normal">D-{d_day}</span>'
-
-
-def render_html(rows: list[dict], updated_str: str) -> str:
-    near = [r for r in rows if r["d_day"] <= 7]
-    if near:
-        near_txt = " · ".join(f"{r['name']} ({r['date']}, D-{r['d_day']})" for r in near)
-        alert_html = f'<div class="alert warn"><b>D-7 이내 수급 이벤트 임박:</b> {near_txt} — 장중·동시호가 노이즈를 펀더멘털 추세 이탈로 오인하지 않도록 주의.</div>'
-    else:
-        nxt = rows[0]
-        alert_html = f'<div class="alert ok"><b>단기 수급 이벤트 공백기:</b> 가장 가까운 일정은 {nxt["name"]} ({nxt["date"]}, D-{nxt["d_day"]})입니다.</div>'
-
-    tr_list = [
-        f"""
-        <tr>
-          <td class="title">{r['name']}</td>
-          <td><span class="tag">{r['category']}</span></td>
-          <td class="mono">{r['date']}</td>
-          <td>{badge_html(r['d_day'])}</td>
-          <td class="note">{r['note']}</td>
-        </tr>
-        """
-        for r in rows
-    ]
-
-    return f"""<!DOCTYPE html>
+HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>한·미 파생 만기·수급 이벤트 트래커</title>
+<title>미국 옵션 변동성 레짐 모니터</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
-  :root {{ color-scheme: dark; }}
-  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-  body {{
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
     background: #191919;
     color: #e6e6e6;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-    padding: 12px;
-  }}
-  .card {{
+    padding: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #333333 #191919;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #191919; }
+  ::-webkit-scrollbar-thumb { background: #333333; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #484848; }
+  .card {
     background: #202020;
     border: 1px solid #2e2e2e;
     border-radius: 10px;
     padding: 14px 16px;
-  }}
-  .header {{
+  }
+  .top-bar {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-bottom: 10px;
-  }}
-  .header h2 {{ font-size: 14px; font-weight: 700; color: #f3f3f3; }}
-  .updated {{ font-size: 11px; color: #8b949e; }}
-  .alert {{
+  }
+  .title-wrap h2 { font-size: 14px; font-weight: 700; color: #f3f3f3; }
+  .updated { font-size: 11px; color: #8b949e; margin-top: 2px; }
+  .btn-group { display: flex; gap: 5px; }
+  .btn {
+    background: #2b3036;
+    color: #c9d1d9;
+    border: 1px solid #3a4149;
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn.active { background: #3b6ea5; color: #ffffff; border-color: #4f86c6; }
+  .regime-bar {
     background: #181818;
     border: 1px solid #2c2c2c;
+    border-left: 3px solid #58a6ff;
     border-radius: 6px;
     padding: 7px 10px;
     margin-bottom: 10px;
     font-size: 11.5px;
+    line-height: 1.45;
     color: #d1d5db;
-  }}
-  .alert.ok {{ border-left: 3px solid #58a6ff; }}
-  .alert.warn {{ border-left: 3px solid #e3b341; }}
-  .alert b {{ color: #f3f4f6; }}
-  table {{ width: 100%; border-collapse: collapse; font-size: 12px; }}
-  th {{
-    text-align: left; color: #8b949e; font-weight: 600;
-    padding: 7px 10px; border-bottom: 1px solid #30363d; font-size: 11px;
-  }}
-  td {{ padding: 9px 10px; border-bottom: 1px solid #2a2a2a; vertical-align: middle; }}
-  tr:last-child td {{ border-bottom: none; }}
-  .title {{ font-weight: 600; color: #f0f0f0; }}
-  .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #d0d7de; }}
-  .note {{ color: #9ea7b3; font-size: 11.5px; }}
-  .tag {{ background: #2b3036; color: #c9d1d9; padding: 2px 7px; border-radius: 4px; font-size: 10.5px; }}
-  .badge {{ display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }}
-  .danger {{ background: rgba(248, 81, 73, 0.18); color: #ff7b72; border: 1px solid rgba(248, 81, 73, 0.4); }}
-  .warn {{ background: rgba(210, 153, 34, 0.18); color: #e3b341; border: 1px solid rgba(210, 153, 34, 0.4); }}
-  .normal {{ background: rgba(56, 139, 253, 0.15); color: #79c0ff; border: 1px solid rgba(56, 139, 253, 0.3); }}
-  .footnote {{ margin-top: 10px; font-size: 10.5px; color: #7d8590; line-height: 1.45; }}
+  }
+  .regime-bar.warn { border-left-color: #e3b341; }
+  .regime-bar.danger { border-left-color: #ff7b72; }
+  .regime-bar b { color: #f3f4f6; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .kpi {
+    background: #191919;
+    border: 1px solid #2c2c2c;
+    border-radius: 8px;
+    padding: 9px 10px;
+  }
+  .kpi-label { font-size: 10.5px; color: #8b949e; margin-bottom: 3px; display: flex; justify-content: space-between; }
+  .pct-tag { font-size: 9.5px; color: #6b7280; }
+  .kpi-val { font-size: 16px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+  .kpi-sub { font-size: 10.5px; margin-top: 3px; }
+  .ok { color: #58a6ff; }
+  .warn { color: #e3b341; }
+  .danger { color: #ff7b72; }
+  .chart-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #c9d1d9;
+    margin: 10px 0 5px 2px;
+  }
+  .chart-box { position: relative; height: 185px; width: 100%; }
+  .footnote {
+    margin-top: 10px;
+    font-size: 10.5px;
+    color: #7d8590;
+    line-height: 1.45;
+  }
+  @media (max-width: 680px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>
 </head>
 <body>
   <div class="card">
-    <div class="header">
-      <h2>한·미 파생상품 만기 및 수급 이벤트 트래커</h2>
-      <span class="updated">Updated: {updated_str}</span>
+    <div class="top-bar">
+      <div class="title-wrap">
+        <h2>미국 옵션 변동성 레짐 모니터 (VIX 기간구조 · VRP · SKEW)</h2>
+        <div class="updated">기준일: <span id="base-date"></span> | Updated: __UPDATED__</div>
+      </div>
+      <div class="btn-group">
+        <button class="btn" data-days="90">3M</button>
+        <button class="btn" data-days="180">6M</button>
+        <button class="btn active" data-days="365">1Y</button>
+        <button class="btn" data-days="1825">5Y</button>
+      </div>
     </div>
-    {alert_html}
-    <table>
-      <thead>
-        <tr>
-          <th>이벤트</th>
-          <th>구분</th>
-          <th>예정일</th>
-          <th>남은 기간</th>
-          <th>체크포인트</th>
-        </tr>
-      </thead>
-      <tbody>
-        {"".join(tr_list)}
-      </tbody>
-    </table>
+
+    <div class="regime-bar" id="regime-bar"></div>
+    <div class="kpi-grid" id="kpi-grid"></div>
+
+    <div class="chart-title">1. 변동성 기간구조 (VIX / VIX3M) — 1.0 돌파 시 백워데이션(단기 공포)</div>
+    <div class="chart-box"><canvas id="ratioChart"></canvas></div>
+
+    <div class="chart-title">2. 변동성 프리미엄 (VIX - RV20, 좌축) vs 꼬리위험 지수 (SKEW, 우축)</div>
+    <div class="chart-box"><canvas id="vrpChart"></canvas></div>
+
     <div class="footnote">
-      ※ 운용 규칙: D-8 이상(무시) · D-5 이내(장중·동시호가 노이즈 필터링) · MSCI/한국 동시만기 당일 월말 리밸런싱 시 15:20 동시호가 회피(10:15–14:30 집행) | 한·미 2026–2028 공식 휴장일 반영
+      ※ 판독 기준: VIX/VIX3M &ge; 1.0(백워데이션·강제청산 경계) | VIX-RV20 &lt; 0(실현변동성 역전·딜러 헤지 부담) | SKEW &ge; 145(외가격 풋 꼬리위험 헤지 과열) | 우측 상단 %ile은 최근 5년 역사적 백분위
     </div>
   </div>
+
+<script>
+const RAW = __DATA_JSON__;
+
+const hLinePlugin = {
+  id: 'hLinePlugin',
+  afterDatasetsDraw(chart, args, opts) {
+    if (!opts || !opts.lines) return;
+    const { ctx, chartArea: { left, right, top, bottom }, scales } = chart;
+    opts.lines.forEach(line => {
+      const scale = scales[line.scaleId || 'y'];
+      if (!scale) return;
+      const y = scale.getPixelForValue(line.value);
+      if (y < top || y > bottom) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = line.color || '#f85149';
+      ctx.lineWidth = 1.2;
+      ctx.moveTo(left, y);
+      ctx.lineTo(right, y);
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+};
+
+function renderRegimeSummary(L) {
+  const bar = document.getElementById('regime-bar');
+  let cls = 'ok';
+  let headline = '골디락스 (안정 콘탱고)';
+  let guide = '기간구조·프리미엄 정상 — 기본 월말 규율 유지 및 눌림 추세 우호.';
+
+  if (L.ratio >= 1.0 || L.vix >= 25) {
+    cls = 'danger';
+    headline = '단기 공포 · 백워데이션 경계';
+    guide = '강제청산·급등락 구간 — 레버리지 금지, 패닉 매도 대신 월말 방어 시그널 및 1.0 하향 복귀 대기.';
+  } else if (L.ratio >= 0.93) {
+    cls = 'warn';
+    headline = '기간구조 경계 근접';
+    guide = 'VIX/VIX3M 1.0 근접 — 신규 위험자산 진입 분할 접근 및 백워데이션 전환 여부 주시.';
+  } else if (L.vrp < 0 || (L.skew !== null && L.skew >= 145)) {
+    cls = 'warn';
+    headline = '얇은 얼음 (겉은 콘탱고 · 내부 경계)';
+    guide = 'VRP 역전 또는 꼬리위험 헤지 과열 — 보유 유지하되 레버리지·추격매수 자제, 1.0 돌파만 감시.';
+  }
+
+  bar.className = 'regime-bar ' + cls;
+  bar.innerHTML = `<b>자동 진단 · ${headline}:</b> ${guide}`;
+}
+
+function renderKpis() {
+  const L = RAW.latest;
+  document.getElementById('base-date').textContent = L.date;
+  renderRegimeSummary(L);
+
+  const ratioStatus = L.ratio >= 1.0
+    ? ['백워데이션 (공포 경계)', 'danger']
+    : L.ratio >= 0.93
+      ? ['경계 근접', 'warn']
+      : ['콘탱고 (안정)', 'ok'];
+
+  const vrpStatus = L.vrp < 0
+    ? ['역전 (변동성 증폭 주의)', 'danger']
+    : L.vrp < 2.0
+      ? ['프리미엄 축소', 'warn']
+      : ['정상 프리미엄', 'ok'];
+
+  const skewVal = L.skew === null ? 'N/A' : L.skew.toFixed(1);
+  const skewStatus = L.skew === null
+    ? ['데이터 대기', 'warn']
+    : L.skew >= 145
+      ? ['꼬리위험 헤지 과열', 'danger']
+      : L.skew >= 135
+        ? ['헤지 수요 증가', 'warn']
+        : ['정상 범위', 'ok'];
+
+  const vixStatus = L.vix >= 25
+    ? ['고변동성 국면', 'danger']
+    : L.vix >= 18
+      ? ['주의 구간', 'warn']
+      : ['저변동성 국면', 'ok'];
+
+  const pTag = (p) => (p === null || p === undefined) ? '' : `5Y ${p}%`;
+
+  const items = [
+    { label: 'VIX / VIX3M', pct: pTag(L.ratio_pct), val: L.ratio.toFixed(3), sub: ratioStatus[0], cls: ratioStatus[1] },
+    { label: 'VIX (RV20 ' + L.rv20.toFixed(1) + ')', pct: pTag(L.vix_pct), val: L.vix.toFixed(2), sub: vixStatus[0], cls: vixStatus[1] },
+    { label: 'VIX - RV20 (VRP)', pct: pTag(L.vrp_pct), val: (L.vrp >= 0 ? '+' : '') + L.vrp.toFixed(2) + 'pt', sub: vrpStatus[0], cls: vrpStatus[1] },
+    { label: 'CBOE SKEW', pct: pTag(L.skew_pct), val: skewVal, sub: skewStatus[0], cls: skewStatus[1] },
+  ];
+
+  document.getElementById('kpi-grid').innerHTML = items.map(i => `
+    <div class="kpi">
+      <div class="kpi-label"><span>${i.label}</span><span class="pct-tag">${i.pct}</span></div>
+      <div class="kpi-val ${i.cls}">${i.val}</div>
+      <div class="kpi-sub ${i.cls}">${i.sub}</div>
+    </div>
+  `).join('');
+}
+
+let ratioChart = null;
+let vrpChart = null;
+
+function sliceByDays(days) {
+  const lastDate = new Date(RAW.dates[RAW.dates.length - 1]);
+  const startTime = lastDate.getTime() - days * 86400 * 1000;
+  let startIdx = RAW.dates.findIndex(d => new Date(d).getTime() >= startTime);
+  if (startIdx < 0) startIdx = 0;
+  return {
+    dates: RAW.dates.slice(startIdx),
+    ratio: RAW.ratio.slice(startIdx),
+    vrp: RAW.vrp.slice(startIdx),
+    skew: RAW.skew.slice(startIdx),
+  };
+}
+
+function renderCharts(days) {
+  const s = sliceByDays(days);
+  const commonScalesX = {
+    ticks: { color: '#8b949e', maxTicksLimit: 8, font: { size: 10 } },
+    grid: { color: 'rgba(255,255,255,0.05)' }
+  };
+
+  if (ratioChart) ratioChart.destroy();
+  ratioChart = new Chart(document.getElementById('ratioChart'), {
+    type: 'line',
+    data: {
+      labels: s.dates,
+      datasets: [{
+        label: 'VIX / VIX3M',
+        data: s.ratio,
+        borderColor: '#58a6ff',
+        backgroundColor: 'rgba(88, 166, 255, 0.12)',
+        borderWidth: 1.8,
+        pointRadius: 0,
+        fill: true,
+        spanGaps: true,
+        tension: 0.12
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        hLinePlugin: { lines: [{ value: 1.0, color: '#ff7b72', scaleId: 'y' }] }
+      },
+      scales: {
+        x: commonScalesX,
+        y: {
+          ticks: { color: '#8b949e', font: { size: 10 } },
+          grid: { color: 'rgba(255,255,255,0.06)' }
+        }
+      }
+    },
+    plugins: [hLinePlugin]
+  });
+
+  if (vrpChart) vrpChart.destroy();
+  vrpChart = new Chart(document.getElementById('vrpChart'), {
+    type: 'line',
+    data: {
+      labels: s.dates,
+      datasets: [
+        {
+          label: 'VIX - RV20 (좌)',
+          data: s.vrp,
+          yAxisID: 'y',
+          borderColor: '#3fb950',
+          backgroundColor: 'rgba(63, 185, 80, 0.10)',
+          borderWidth: 1.6,
+          pointRadius: 0,
+          fill: true,
+          spanGaps: true,
+          tension: 0.12
+        },
+        {
+          label: 'SKEW (우)',
+          data: s.skew,
+          yAxisID: 'y1',
+          borderColor: '#d29922',
+          borderWidth: 1.5,
+          pointRadius: 0,
+          fill: false,
+          spanGaps: true,
+          tension: 0.12
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          labels: { color: '#c9d1d9', boxWidth: 11, font: { size: 10.5 } }
+        },
+        hLinePlugin: { lines: [{ value: 0, color: '#ff7b72', scaleId: 'y' }] }
+      },
+      scales: {
+        x: commonScalesX,
+        y: {
+          position: 'left',
+          ticks: { color: '#3fb950', font: { size: 10 } },
+          grid: { color: 'rgba(255,255,255,0.06)' }
+        },
+        y1: {
+          position: 'right',
+          ticks: { color: '#d29922', font: { size: 10 } },
+          grid: { drawOnChartArea: false }
+        }
+      }
+    },
+    plugins: [hLinePlugin]
+  });
+}
+
+renderKpis();
+renderCharts(365);
+
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCharts(Number(btn.dataset.days));
+  });
+});
+</script>
 </body>
 </html>
 """
 
 
 def main() -> None:
-    now_kst = datetime.now(KST)
-    rows = build_events(now_kst.date())
-    html = render_html(rows, now_kst.strftime("%Y-%m-%d %H:%M KST"))
-
-    out_path = Path("docs/derivatives_calendar.html")
+    dataset = build_dataset()
+    now_str = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    html = (
+        HTML_TEMPLATE.replace("__DATA_JSON__", json.dumps(dataset, ensure_ascii=False))
+        .replace("__UPDATED__", now_str)
+    )
+    out_path = Path("docs/volatility_regime.html")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html, encoding="utf-8")
-    print(f"Generated {out_path}")
+    print(f"Generated {out_path} (latest={dataset['latest']['date']})")
 
 
 if __name__ == "__main__":
