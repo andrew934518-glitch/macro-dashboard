@@ -15,6 +15,48 @@ FX_JSON_PATH = Path("docs/data/fx_commodities.json")
 KR_HTML_PATH = Path("docs/kr_volatility.html")
 OUT_HTML_PATH = Path("docs/next_session_brief.html")
 
+# 2026년 말 ~ 2027년 미국(NYSE) 공식 휴장일
+US_HOLIDAYS = {
+    date(2026, 12, 25),
+    date(2027, 1, 1),   # New Year's Day
+    date(2027, 1, 18),  # MLK Day
+    date(2027, 2, 15),  # Washington's Birthday
+    date(2027, 3, 26),  # Good Friday
+    date(2027, 5, 31),  # Memorial Day
+    date(2027, 6, 18),  # Juneteenth (Observed)
+    date(2027, 7, 5),   # Independence Day (Observed)
+    date(2027, 9, 6),   # Labor Day
+    date(2027, 11, 25), # Thanksgiving Day
+    date(2027, 12, 24), # Christmas Day (Observed)
+}
+
+# 2026년 말 ~ 2027년 한국(KRX) 공식 휴장일 (연말 휴장일·대체공휴일 포함)
+KR_HOLIDAYS = {
+    date(2026, 12, 25), # 성탄절
+    date(2026, 12, 31), # 연말 휴장일
+    date(2027, 1, 1),   # 신정
+    date(2027, 2, 8),   # 설날 연휴
+    date(2027, 2, 9),   # 설날 대체공휴일
+    date(2027, 3, 1),   # 삼일절
+    date(2027, 5, 3),   # 노동절 대체공휴일
+    date(2027, 5, 5),   # 어린이날
+    date(2027, 5, 13),  # 부처님오신날
+    date(2027, 7, 19),  # 제헌절 대체공휴일
+    date(2027, 8, 16),  # 광복절 대체공휴일
+    date(2027, 9, 14),  # 추석 연휴
+    date(2027, 9, 15),  # 추석
+    date(2027, 9, 16),  # 추석 연휴
+    date(2027, 10, 4),  # 개천절 대체공휴일
+    date(2027, 10, 11), # 한글날 대체공휴일
+    date(2027, 12, 27), # 성탄절 대체공휴일
+    date(2027, 12, 31), # 연말 휴장일
+}
+
+# 새해 첫 개장일 등 정규장 10:00 개장 예외일
+KR_LATE_OPEN_DATES = {
+    date(2027, 1, 4): time(10, 0),
+}
+
 
 def fetch_series(symbol: str, period: str = "1y"):
     try:
@@ -119,11 +161,53 @@ def load_fx_commodities() -> dict:
     }
 
 
-def next_business_day(d: date) -> date:
+def is_open_day(d: date, holidays: set[date]) -> bool:
+    return d.weekday() < 5 and d not in holidays
+
+
+def next_open_day(d: date, holidays: set[date]) -> date:
     cur = d + timedelta(days=1)
-    while cur.weekday() >= 5:
+    while not is_open_day(cur, holidays):
         cur += timedelta(days=1)
     return cur
+
+
+def prev_open_day(d: date, holidays: set[date]) -> date:
+    cur = d - timedelta(days=1)
+    while not is_open_day(cur, holidays):
+        cur -= timedelta(days=1)
+    return cur
+
+
+def get_next_us_session(now_ny: datetime, us_data_date: date | None) -> date:
+    today_ny = now_ny.date()
+    if is_open_day(today_ny, US_HOLIDAYS) and now_ny.time() < time(9, 30):
+        target = today_ny
+    else:
+        target = next_open_day(today_ny, US_HOLIDAYS)
+    if us_data_date is not None and us_data_date >= target:
+        target = next_open_day(us_data_date, US_HOLIDAYS)
+    return target
+
+
+def get_next_kr_session(now_kst: datetime, kr_data_date: date | None) -> tuple[date, str]:
+    today_kr = now_kst.date()
+    open_t = KR_LATE_OPEN_DATES.get(today_kr, time(9, 0))
+    if is_open_day(today_kr, KR_HOLIDAYS) and now_kst.time() < open_t:
+        target = today_kr
+    else:
+        target = next_open_day(today_kr, KR_HOLIDAYS)
+    if kr_data_date is not None and kr_data_date >= target:
+        target = next_open_day(kr_data_date, KR_HOLIDAYS)
+    target_open = KR_LATE_OPEN_DATES.get(target, time(9, 0))
+    return target, f"{target_open.strftime('%H:%M')} KST"
+
+
+def get_expected_kr_latest_date(now_kst: datetime) -> date:
+    today_kr = now_kst.date()
+    if is_open_day(today_kr, KR_HOLIDAYS) and now_kst.time() >= time(16, 0):
+        return today_kr
+    return prev_open_day(today_kr, KR_HOLIDAYS)
 
 
 def format_us_open_kst(us_date: date) -> str:
@@ -175,7 +259,12 @@ def evaluate_us_macro_flags(macro: dict, fx: dict) -> list[dict]:
     return flags
 
 
-def evaluate_kr_fx_flags(macro: dict, fx: dict) -> list[dict]:
+def evaluate_kr_fx_flags(
+    macro: dict,
+    fx: dict,
+    kr_data_date: date | None = None,
+    expected_kr_date: date | None = None,
+) -> list[dict]:
     flags = []
     corr = fx.get("corr_20d")
     krw_1d = fx.get("usdkrw_1d")
@@ -211,6 +300,9 @@ def evaluate_kr_fx_flags(macro: dict, fx: dict) -> list[dict]:
 
     if fx.get("status") == "STALE":
         flags.append({"level": "warn", "text": "환율·원자재 데이터 지연(STALE)"})
+
+    if kr_data_date is not None and expected_kr_date is not None and kr_data_date < expected_kr_date:
+        flags.append({"level": "warn", "text": f"국내 변동성 데이터 지연 (KR {kr_data_date})"})
 
     if not flags:
         c_txt = f"상관계수 {corr:.2f}" if corr is not None else "상관계수 N/A"
@@ -399,6 +491,9 @@ CSS = """
 
 
 def main() -> None:
+    now_kst = datetime.now(KST)
+    now_ny = now_kst.astimezone(NY_TZ)
+
     vix_s = fetch_series("^VIX")
     vix3m_s = fetch_series("^VIX3M")
     skew_s = fetch_series("^SKEW")
@@ -421,20 +516,21 @@ def main() -> None:
     macro = load_macro_latest()
     fx = load_fx_commodities()
 
-    us_base_d = datetime.strptime(us_date, "%Y-%m-%d").date() if us_date != "N/A" else datetime.now(KST).date()
-    kr_base_d = datetime.strptime(kr_date, "%Y-%m-%d").date() if kr_date != "N/A" else datetime.now(KST).date()
+    us_base_d = datetime.strptime(us_date, "%Y-%m-%d").date() if us_date != "N/A" else None
+    kr_base_d = datetime.strptime(kr_date, "%Y-%m-%d").date() if kr_date != "N/A" else None
 
-    us_next_date = next_business_day(us_base_d)
-    kr_next_date = next_business_day(kr_base_d)
+    us_next_date = get_next_us_session(now_ny, us_base_d)
+    kr_next_date, kr_open_label = get_next_kr_session(now_kst, kr_base_d)
     us_next_str = format_us_open_kst(us_next_date)
-    kr_next_str = f"{kr_next_date} (09:00 KST)"
+    kr_next_str = f"{kr_next_date} ({kr_open_label})"
 
+    expected_kr_date = get_expected_kr_latest_date(now_kst)
     us_flags = evaluate_us_macro_flags(macro, fx)
-    kr_flags = evaluate_kr_fx_flags(macro, fx)
+    kr_flags = evaluate_kr_fx_flags(macro, fx, kr_base_d, expected_kr_date)
 
     us = score_us_regime(vix_ratio, vix, vrp, skew, us_flags)
     kr_b = score_kr_regime(kr, fx, kr_flags)
-    now_str = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    now_str = now_kst.strftime("%Y-%m-%d %H:%M KST")
     fx_date = fx.get("as_of_date", "N/A")
 
     html = f"""<!DOCTYPE html>
@@ -479,7 +575,7 @@ def main() -> None:
 """
     OUT_HTML_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_HTML_PATH.write_text(html, encoding="utf-8")
-    print(f"Generated {OUT_HTML_PATH} (US={us['score']}, KR={kr_b['score']})")
+    print(f"Generated {OUT_HTML_PATH} (US={us['score']}, KR={kr_b['score']}, next_us={us_next_date}, next_kr={kr_next_date})")
 
 
 if __name__ == "__main__":
