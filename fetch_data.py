@@ -159,7 +159,7 @@ df_us = pd.concat([*fred_series.values(), s_bok, s_kr10y, s_move], axis=1).sort_
 df_us = df_us.ffill()
 
 # 주말 행 제거 및 출력 기준일(730일) 이후 슬라이싱
-df_us = df_us[pd.to_datetime(df_us.index).dayofweek < 5]
+df_us = df_us[pd.to_datetime(df_us.index).day_of_week < 5]
 df_us = df_us[df_us.index >= START_DATE]
 # 보조 지표(MOVE, KR10Y, NFCI) 일시 결측 시 핵심 FRED 시계열이 잘리지 않도록 subset 유지
 df_us = df_us.dropna(subset=["DGS10", "WALCL", "WDTGAL", "RRPONTSYD"])
@@ -196,7 +196,7 @@ pce_mom = pce_mom.dropna()
 
 s_cpi = fetch_fred("CPILFESL")
 cpi_yoy = ((s_cpi / s_cpi.shift(12)) - 1) * 100
-cpi_yoy = cpi_y.dropna()
+cpi_yoy = cpi_yoy.dropna()
 
 s_payems = fetch_fred("PAYEMS")
 nfp_chg = s_payems.diff().dropna()
