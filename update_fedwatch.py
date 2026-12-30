@@ -711,12 +711,12 @@ def main():
         "week_ago_map": w1_map,
     }
 
-    with open("docs/fedwatch_widget.html", "w", encoding="utf-8") as f:
+    with open("docs/fedwatch.html", "w", encoding="utf-8") as f:
         f.write(build_html(payload))
     with open("fedwatch_latest.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    print(f"[OK] Generated docs/fedwatch_widget.html | asof={payload['asof_date']} | meetings={len(cur_meetings)}")
+    print(f"[OK] Generated docs/fedwatch_.html | asof={payload['asof_date']} | meetings={len(cur_meetings)}")
 
 
 if __name__ == "__main__":
