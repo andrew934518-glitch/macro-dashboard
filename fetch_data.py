@@ -1,5 +1,6 @@
 import os
 import json
+import time
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
@@ -20,9 +21,12 @@ START_DATE = (now_dt - timedelta(days=730)).strftime("%Y-%m-%d")
 START_YYYYMMDD = (now_dt - timedelta(days=745)).strftime("%Y%m%d")
 END_YYYYMMDD = now_dt.strftime("%Y%m%d")
 
+SESSION = requests.Session()
+RETRY_STATUS = {429, 500, 502, 503, 504}
 
-# 1. FRED 시계열 수집 함수
-def fetch_fred(series_id, start_date=FETCH_START_DATE):
+
+# 1. FRED 시계열 수집 함수 (502/503/429 일시 장애 자동 재시도)
+def fetch_fred(series_id, start_date=FETCH_START_DATE, max_retries=4):
     if not FRED_API_KEY:
         raise RuntimeError("FRED_API_KEY is missing.")
     url = "https://api.stlouisfed.org/fred/series/observations"
@@ -32,14 +36,27 @@ def fetch_fred(series_id, start_date=FETCH_START_DATE):
         "file_type": "json",
         "observation_start": start_date,
     }
-    res = requests.get(url, params=params, timeout=30)
-    res.raise_for_status()
-    observations = res.json().get("observations", [])
-    records = {}
-    for obs in observations:
-        if obs["value"] != ".":
-            records[obs["date"]] = float(obs["value"])
-    return pd.Series(records, dtype=float, name=series_id).sort_index()
+    last_err = None
+    for attempt in range(1, max_retries + 1):
+        try:
+            res = SESSION.get(url, params=params, timeout=30)
+            if res.status_code in RETRY_STATUS:
+                raise requests.HTTPError(f"HTTP {res.status_code} for {series_id}", response=res)
+            res.raise_for_status()
+            observations = res.json().get("observations", [])
+            records = {}
+            for obs in observations:
+                if obs["value"] != ".":
+                    records[obs["date"]] = float(obs["value"])
+            time.sleep(0.2)
+            return pd.Series(records, dtype=float, name=series_id).sort_index()
+        except Exception as e:
+            last_err = e
+            if attempt < max_retries:
+                wait_sec = 2 ** attempt
+                print(f"FRED retry {attempt}/{max_retries} ({series_id}): {e} -> wait {wait_sec}s")
+                time.sleep(wait_sec)
+    raise RuntimeError(f"FRED fetch failed after {max_retries} attempts ({series_id}): {last_err}")
 
 
 # 2. 한국은행 ECOS 일간 시계열 공용 수집 함수
@@ -51,7 +68,7 @@ def fetch_ecos_series(api_key, stat_code, item_code, start_ymd, end_ymd, name):
         f"{stat_code}/D/{start_ymd}/{end_ymd}/{item_code}"
     )
     try:
-        res = requests.get(url, timeout=30)
+        res = SESSION.get(url, timeout=30)
         res.raise_for_status()
         rows = res.json().get("StatisticSearch", {}).get("row", [])
         records = {}
@@ -134,7 +151,6 @@ for date_str, row in df_us.iterrows():
         "us_rate": round(float(row["DFEDTARU"]), 2) if pd.notna(row["DFEDTARU"]) else None,
         "kr_rate": round(float(row["BOK_RATE"]), 2) if pd.notna(row["BOK_RATE"]) else None,
         "policy_diff": round(float(row["policy_diff"]), 2) if pd.notna(row["policy_diff"]) else None,
-        # 신규 추가 필드 (Domain 1 4번 슬롯 교체 및 시장금리 격차 분석용)
         "nfci": round(float(row["NFCI"]), 3) if pd.notna(row["NFCI"]) else None,
         "move": round(float(row["MOVE"]), 2) if pd.notna(row["MOVE"]) else None,
         "kr10y": round(float(row["KR10Y"]), 2) if pd.notna(row["KR10Y"]) else None,
@@ -148,7 +164,7 @@ pce_mom = pce_mom.dropna()
 
 s_cpi = fetch_fred("CPILFESL")
 cpi_yoy = ((s_cpi / s_cpi.shift(12)) - 1) * 100
-cpi_yoy = cpi_yoy.dropna()
+cpi_yoy = cpi_y.dropna()
 
 s_payems = fetch_fred("PAYEMS")
 nfp_chg = s_payems.diff().dropna()
@@ -224,7 +240,6 @@ if not df_kr.empty:
             "kosdaq": round(float(row["kosdaq"]), 2),
         })
 elif OUTPUT_PATH.exists():
-    # yfinance 일시 장애 시 기존 kr_index 보존
     prev_data = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
     kr_records = prev_data.get("kr_index", [])
     print("Preserved previous kr_index due to empty yfinance response.")
