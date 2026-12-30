@@ -124,9 +124,22 @@ def build_dataset() -> dict:
         return [None if pd.isna(v) else round(float(v), digits) for v in series]
 
     latest = df.iloc[-1]
-    has_vkospi = df["VKOSPI"].notna().any()
-    latest_vk = None if pd.isna(latest["VKOSPI"]) else round(float(latest["VKOSPI"]), 2)
-    latest_vrp = None if pd.isna(latest["KR_VRP"]) else round(float(latest["KR_VRP"]), 2)
+    latest_dt = df.index[-1]
+    valid_vk = df["VKOSPI"].dropna()
+    has_vkospi = not valid_vk.empty
+
+    if has_vkospi:
+        vk_dt = valid_vk.index[-1]
+        latest_vk = round(float(valid_vk.iloc[-1]), 2)
+        vk_date_str = vk_dt.strftime("%Y-%m-%d")
+        vk_is_fallback = bool(vk_dt != latest_dt)
+        vrp_val = df.loc[vk_dt, "KR_VRP"]
+        latest_vrp = None if pd.isna(vrp_val) else round(float(vrp_val), 2)
+    else:
+        latest_vk = None
+        latest_vrp = None
+        vk_date_str = None
+        vk_is_fallback = False
 
     return {
         "dates": [d.strftime("%Y-%m-%d") for d in df.index],
@@ -137,11 +150,13 @@ def build_dataset() -> dict:
         "usdkrw": to_list(df["USDKRW"], 1),
         "has_vkospi": bool(has_vkospi),
         "latest": {
-            "date": df.index[-1].strftime("%Y-%m-%d"),
+            "date": latest_dt.strftime("%Y-%m-%d"),
             "ks_rv": round(float(latest["KS_RV20"]), 2),
             "kq_rv": round(float(latest["KQ_RV20"]), 2),
             "spx_rv": round(float(latest["SPX_RV20"]), 2),
             "vkospi": latest_vk,
+            "vkospi_date": vk_date_str,
+            "vkospi_fallback": vk_is_fallback,
             "kr_vrp": latest_vrp,
             "spread": round(float(latest["KR_US_SPREAD"]), 2),
             "usdkrw": round(float(latest["USDKRW"]), 1),
@@ -158,71 +173,92 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <title>국내 증시 변동성 및 VKOSPI 모니터</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
+  :root { color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
+  html, body {
     background: #191919;
     color: #e6e6e6;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-    padding: 14px;
+    padding: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #333333 #191919;
   }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #191919; }
+  ::-webkit-scrollbar-thumb { background: #333333; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #484848; }
   .card {
     background: #202020;
     border: 1px solid #2e2e2e;
     border-radius: 10px;
-    padding: 16px 18px;
+    padding: 14px 16px;
   }
   .top-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 8px;
+    margin-bottom: 10px;
   }
-  .title-wrap h2 { font-size: 14.5px; font-weight: 700; color: #f3f3f3; }
-  .updated { font-size: 11px; color: #8b949e; margin-top: 3px; }
-  .btn-group { display: flex; gap: 6px; }
+  .title-wrap h2 { font-size: 14px; font-weight: 700; color: #f3f3f3; }
+  .updated { font-size: 11px; color: #8b949e; margin-top: 2px; }
+  .btn-group { display: flex; gap: 5px; }
   .btn {
     background: #2b3036;
     color: #c9d1d9;
     border: 1px solid #3a4149;
     border-radius: 5px;
-    padding: 4px 10px;
-    font-size: 11.5px;
+    padding: 3px 9px;
+    font-size: 11px;
     font-weight: 600;
     cursor: pointer;
   }
   .btn.active { background: #3b6ea5; color: #ffffff; border-color: #4f86c6; }
+  .regime-bar {
+    background: #181818;
+    border: 1px solid #2c2c2c;
+    border-left: 3px solid #58a6ff;
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #d1d5db;
+  }
+  .regime-bar.warn { border-left-color: #e3b341; }
+  .regime-bar.danger { border-left-color: #ff7b72; }
+  .regime-bar b { color: #f3f4f6; }
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 12px;
   }
   .kpi {
     background: #191919;
     border: 1px solid #2c2c2c;
     border-radius: 8px;
-    padding: 10px 12px;
+    padding: 9px 10px;
   }
-  .kpi-label { font-size: 11px; color: #8b949e; margin-bottom: 4px; }
-  .kpi-val { font-size: 17px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
-  .kpi-sub { font-size: 11px; margin-top: 4px; }
+  .kpi-label { font-size: 10.5px; color: #8b949e; margin-bottom: 3px; }
+  .kpi-val { font-size: 16px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; }
+  .kpi-sub { font-size: 10.5px; margin-top: 3px; }
   .ok { color: #58a6ff; }
   .warn { color: #e3b341; }
   .danger { color: #ff7b72; }
   .chart-title {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     color: #c9d1d9;
-    margin: 12px 0 6px 2px;
+    margin: 10px 0 5px 2px;
   }
-  .chart-box { position: relative; height: 210px; width: 100%; }
+  .chart-box { position: relative; height: 185px; width: 100%; }
   .footnote {
-    margin-top: 12px;
-    font-size: 11px;
+    margin-top: 10px;
+    font-size: 10.5px;
     color: #7d8590;
-    line-height: 1.5;
+    line-height: 1.45;
   }
   @media (max-width: 680px) {
     .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -244,6 +280,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       </div>
     </div>
 
+    <div class="regime-bar" id="regime-bar"></div>
     <div class="kpi-grid" id="kpi-grid"></div>
 
     <div class="chart-title">1. 국내 내재·실현 변동성 (VKOSPI vs KOSPI RV20 · KOSDAQ RV20, %)</div>
@@ -253,7 +290,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <div class="chart-box"><canvas id="spreadFxChart"></canvas></div>
 
     <div class="footnote">
-      ※ 판독 기준: VKOSPI &ge; 25(공포 경계) | KR VRP(VKOSPI - RV20) &lt; 0(실제 장세 역전·헤지 압력) | KR-US 스프레드 &gt; +5%p(한국 고유 변동성 확대)
+      ※ 판독 기준: VKOSPI &ge; 25(공포 경계) | KR VRP(VKOSPI - RV20) &lt; 0(실제 장세 역전·변동성 증폭) | KR-US 스프레드 &gt; +5%p(한국 고유 변동성 확대) | 환율 20D 변동성 &ge; 10%(외환 스트레스)
     </div>
   </div>
 
@@ -283,27 +320,59 @@ const hLinePlugin = {
   }
 };
 
+function renderRegimeSummary(L) {
+  const bar = document.getElementById('regime-bar');
+  let cls = 'ok';
+  let headline = '국내 변동성 안정 국면';
+  let guide = '정상 추세 대응 가능 — 주도 업종·목표 비중 기준 분할 운용.';
+
+  if ((L.vkospi !== null && L.vkospi >= 25) || L.spread >= 10) {
+    cls = 'danger';
+    if (L.spread >= 10) {
+      headline = '한국 고유 고변동 스트레스 국면';
+      guide = '미국 대비 한국 변동성 과다 — 국내 지수 추격·레버리지 자제, 달러·방어 코어는 흔들지 말고 유지.';
+    } else {
+      headline = '국내 고변동 공포 경계 국면';
+      guide = 'VKOSPI 25 상회 — 장중 급등락 대비, 변동성 축소 확인 전까지 분할·방어 우선.';
+    }
+  } else if ((L.vkospi !== null && L.vkospi >= 18) || (L.kr_vrp !== null && L.kr_vrp < 0) || L.spread >= 5) {
+    cls = 'warn';
+    headline = '국내 변동성 경계 · 선별 국면';
+    guide = 'VRP 역전 또는 스프레드 확대 — 지수 추격보다 업종 선별·밴드 규율 유지.';
+  }
+
+  const fbNote = (L.vkospi_fallback && L.vkospi_date)
+    ? ` <span style="color:#8b949e;">(VKOSPI는 ${L.vkospi_date.slice(5)} 마감 확정치 기준)</span>`
+    : '';
+
+  bar.className = 'regime-bar ' + cls;
+  bar.innerHTML = `<b>자동 진단 · ${headline}:</b> ${guide}${fbNote}`;
+}
+
 function renderKpis() {
   const L = RAW.latest;
   document.getElementById('base-date').textContent = L.date;
+  renderRegimeSummary(L);
+
+  const vkDateTag = (L.vkospi_fallback && L.vkospi_date) ? ' (' + L.vkospi_date.slice(5) + ' 기준)' : '';
 
   const vkVal = L.vkospi === null ? 'N/A' : L.vkospi.toFixed(2);
   const vkStatus = L.vkospi === null
     ? ['KRX API 대기', 'warn']
     : L.vkospi >= 25
-      ? ['고변동 공포 경계', 'danger']
+      ? ['고변동 공포 경계' + vkDateTag, 'danger']
       : L.vkospi >= 18
-        ? ['주의 구간', 'warn']
-        : ['안정 국면', 'ok'];
+        ? ['주의 구간' + vkDateTag, 'warn']
+        : ['안정 국면' + vkDateTag, 'ok'];
 
   const vrpVal = L.kr_vrp === null ? 'N/A' : (L.kr_vrp >= 0 ? '+' : '') + L.kr_vrp.toFixed(2) + 'pt';
   const vrpStatus = L.kr_vrp === null
     ? ['RV20 ' + L.ks_rv.toFixed(1) + '%', 'warn']
     : L.kr_vrp < 0
-      ? ['역전 (변동성 증폭 주의)', 'danger']
+      ? ['역전 · 변동성 증폭' + vkDateTag, 'danger']
       : L.kr_vrp < 2
-        ? ['프리미엄 축소', 'warn']
-        : ['정상 프리미엄', 'ok'];
+        ? ['프리미엄 축소' + vkDateTag, 'warn']
+        : ['정상 프리미엄' + vkDateTag, 'ok'];
 
   const spStatus = L.spread >= 5
     ? ['한국 고유 리스크 확대', 'danger']
@@ -312,10 +381,10 @@ function renderKpis() {
       : ['미국 대비 안정', 'ok'];
 
   const fxStatus = L.fx_rv >= 10
-    ? ['환율 변동성 경계 (' + L.fx_rv.toFixed(1) + '%)', 'danger']
+    ? ['20D 변동성 경계 (' + L.fx_rv.toFixed(1) + '%)', 'danger']
     : L.fx_rv >= 7.5
-      ? ['환율 주의 (' + L.fx_rv.toFixed(1) + '%)', 'warn']
-      : ['환율 안정 (' + L.fx_rv.toFixed(1) + '%)', 'ok'];
+      ? ['20D 변동성 주의 (' + L.fx_rv.toFixed(1) + '%)', 'warn']
+      : ['20D 변동성 안정 (' + L.fx_rv.toFixed(1) + '%)', 'ok'];
 
   const items = [
     { label: 'VKOSPI (내재변동성)', val: vkVal, sub: vkStatus[0], cls: vkStatus[1] },
@@ -354,7 +423,7 @@ function sliceByDays(days) {
 function renderCharts(days) {
   const s = sliceByDays(days);
   const commonScalesX = {
-    ticks: { color: '#8b949e', maxTicksLimit: 8, font: { size: 10.5 } },
+    ticks: { color: '#8b949e', maxTicksLimit: 8, font: { size: 10 } },
     grid: { color: 'rgba(255,255,255,0.05)' }
   };
 
@@ -405,13 +474,13 @@ function renderCharts(days) {
       maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: { labels: { color: '#c9d1d9', boxWidth: 12, font: { size: 11 } } },
+        legend: { labels: { color: '#c9d1d9', boxWidth: 11, font: { size: 10.5 } } },
         hLinePlugin: { lines: [{ value: 25, color: '#ff7b72', scaleId: 'y' }] }
       },
       scales: {
         x: commonScalesX,
         y: {
-          ticks: { color: '#8b949e', font: { size: 10.5 } },
+          ticks: { color: '#8b949e', font: { size: 10 } },
           grid: { color: 'rgba(255,255,255,0.06)' }
         }
       }
@@ -455,19 +524,19 @@ function renderCharts(days) {
       maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: { labels: { color: '#c9d1d9', boxWidth: 12, font: { size: 11 } } },
+        legend: { labels: { color: '#c9d1d9', boxWidth: 11, font: { size: 10.5 } } },
         hLinePlugin: { lines: [{ value: 0, color: '#ff7b72', scaleId: 'y' }] }
       },
       scales: {
         x: commonScalesX,
         y: {
           position: 'left',
-          ticks: { color: '#3fb950', font: { size: 10.5 } },
+          ticks: { color: '#3fb950', font: { size: 10 } },
           grid: { color: 'rgba(255,255,255,0.06)' }
         },
         y1: {
           position: 'right',
-          ticks: { color: '#d29922', font: { size: 10.5 } },
+          ticks: { color: '#d29922', font: { size: 10 } },
           grid: { drawOnChartArea: false }
         }
       }
@@ -502,7 +571,10 @@ def main() -> None:
     out_path = Path("docs/kr_volatility.html")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html, encoding="utf-8")
-    print(f"Generated {out_path} (latest={dataset['latest']['date']}, vkospi={dataset['latest']['vkospi']})")
+    print(
+        f"Generated {out_path} (latest={dataset['latest']['date']}, "
+        f"vkospi={dataset['latest']['vkospi']}, vk_date={dataset['latest']['vkospi_date']})"
+    )
 
 
 if __name__ == "__main__":
