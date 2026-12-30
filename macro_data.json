@@ -1,23 +1,6 @@
 {
-  "updated_at": "2026-12-30 21:57 KST",
+  "updated_at": "2026-12-31 00:23 KST",
   "us_macro": [
-    {
-      "date": "2024-12-30",
-      "net_liq": 5.89,
-      "dgs10": 4.55,
-      "dgs2": 4.24,
-      "spread": 0.31,
-      "tips10": 2.24,
-      "bei10": 2.31,
-      "hy_spread": 2.94,
-      "us_rate": 4.5,
-      "kr_rate": 3.0,
-      "policy_diff": 1.5,
-      "nfci": -0.485,
-      "move": 99.08,
-      "kr10y": 2.85,
-      "us_kr_10y_diff": 1.69
-    },
     {
       "date": "2024-12-31",
       "net_liq": 5.677,
@@ -30,7 +13,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.485,
+      "nfci": -0.483,
       "move": 98.8,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.73
@@ -47,7 +30,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.485,
+      "nfci": -0.483,
       "move": 98.8,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.73
@@ -64,7 +47,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.485,
+      "nfci": -0.483,
       "move": 96.67,
       "kr10y": 2.75,
       "us_kr_10y_diff": 1.82
@@ -81,7 +64,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.49,
+      "nfci": -0.488,
       "move": 93.35,
       "kr10y": 2.75,
       "us_kr_10y_diff": 1.85
@@ -98,7 +81,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.49,
+      "nfci": -0.488,
       "move": 97.89,
       "kr10y": 2.82,
       "us_kr_10y_diff": 1.8
@@ -115,7 +98,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.49,
+      "nfci": -0.488,
       "move": 102.78,
       "kr10y": 2.79,
       "us_kr_10y_diff": 1.88
@@ -132,7 +115,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.49,
+      "nfci": -0.488,
       "move": 100.76,
       "kr10y": 2.8,
       "us_kr_10y_diff": 1.87
@@ -149,7 +132,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.49,
+      "nfci": -0.488,
       "move": 100.76,
       "kr10y": 2.78,
       "us_kr_10y_diff": 1.9
@@ -166,7 +149,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.496,
+      "nfci": -0.494,
       "move": 96.57,
       "kr10y": 2.84,
       "us_kr_10y_diff": 1.93
@@ -183,7 +166,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.496,
+      "nfci": -0.494,
       "move": 103.51,
       "kr10y": 2.87,
       "us_kr_10y_diff": 1.92
@@ -200,7 +183,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.496,
+      "nfci": -0.494,
       "move": 101.99,
       "kr10y": 2.84,
       "us_kr_10y_diff": 1.94
@@ -217,7 +200,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.496,
+      "nfci": -0.494,
       "move": 93.1,
       "kr10y": 2.86,
       "us_kr_10y_diff": 1.8
@@ -234,7 +217,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.496,
+      "nfci": -0.494,
       "move": 92.72,
       "kr10y": 2.8,
       "us_kr_10y_diff": 1.81
@@ -251,7 +234,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.501,
+      "nfci": -0.499,
       "move": 95.6,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.8
@@ -268,7 +251,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.501,
+      "nfci": -0.499,
       "move": 95.6,
       "kr10y": 2.87,
       "us_kr_10y_diff": 1.74
@@ -285,7 +268,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.501,
+      "nfci": -0.499,
       "move": 96.78,
       "kr10y": 2.82,
       "us_kr_10y_diff": 1.75
@@ -302,7 +285,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.501,
+      "nfci": -0.499,
       "move": 89.9,
       "kr10y": 2.83,
       "us_kr_10y_diff": 1.77
@@ -319,7 +302,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.501,
+      "nfci": -0.499,
       "move": 88.51,
       "kr10y": 2.84,
       "us_kr_10y_diff": 1.81
@@ -336,7 +319,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.506,
+      "nfci": -0.504,
       "move": 86.75,
       "kr10y": 2.86,
       "us_kr_10y_diff": 1.77
@@ -353,7 +336,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.506,
+      "nfci": -0.504,
       "move": 95.05,
       "kr10y": 2.86,
       "us_kr_10y_diff": 1.67
@@ -370,7 +353,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.506,
+      "nfci": -0.504,
       "move": 92.83,
       "kr10y": 2.86,
       "us_kr_10y_diff": 1.69
@@ -387,7 +370,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.506,
+      "nfci": -0.504,
       "move": 90.73,
       "kr10y": 2.86,
       "us_kr_10y_diff": 1.69
@@ -404,7 +387,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.506,
+      "nfci": -0.504,
       "move": 90.54,
       "kr10y": 2.86,
       "us_kr_10y_diff": 1.66
@@ -421,7 +404,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.509,
+      "nfci": -0.507,
       "move": 91.76,
       "kr10y": 2.86,
       "us_kr_10y_diff": 1.72
@@ -438,7 +421,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.509,
+      "nfci": -0.507,
       "move": 94.15,
       "kr10y": 2.83,
       "us_kr_10y_diff": 1.71
@@ -455,7 +438,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.509,
+      "nfci": -0.507,
       "move": 90.28,
       "kr10y": 2.84,
       "us_kr_10y_diff": 1.68
@@ -472,7 +455,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.509,
+      "nfci": -0.507,
       "move": 94.68,
       "kr10y": 2.82,
       "us_kr_10y_diff": 1.61
@@ -489,7 +472,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.509,
+      "nfci": -0.507,
       "move": 93.9,
       "kr10y": 2.8,
       "us_kr_10y_diff": 1.65
@@ -506,7 +489,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.508,
+      "nfci": -0.506,
       "move": 93.13,
       "kr10y": 2.84,
       "us_kr_10y_diff": 1.65
@@ -523,7 +506,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.508,
+      "nfci": -0.506,
       "move": 87.68,
       "kr10y": 2.83,
       "us_kr_10y_diff": 1.68
@@ -540,7 +523,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.508,
+      "nfci": -0.506,
       "move": 85.58,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.69
@@ -557,7 +540,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.508,
+      "nfci": -0.506,
       "move": 86.58,
       "kr10y": 2.88,
       "us_kr_10y_diff": 1.74
@@ -574,7 +557,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.508,
+      "nfci": -0.506,
       "move": 84.57,
       "kr10y": 2.87,
       "us_kr_10y_diff": 1.65
@@ -591,7 +574,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.504,
+      "nfci": -0.502,
       "move": 84.67,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.62
@@ -608,7 +591,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.504,
+      "nfci": -0.502,
       "move": 84.67,
       "kr10y": 2.87,
       "us_kr_10y_diff": 1.6
@@ -625,7 +608,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.504,
+      "nfci": -0.502,
       "move": 84.51,
       "kr10y": 2.88,
       "us_kr_10y_diff": 1.67
@@ -642,7 +625,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.504,
+      "nfci": -0.502,
       "move": 83.86,
       "kr10y": 2.87,
       "us_kr_10y_diff": 1.66
@@ -659,7 +642,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.504,
+      "nfci": -0.502,
       "move": 86.26,
       "kr10y": 2.89,
       "us_kr_10y_diff": 1.61
@@ -676,7 +659,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.494,
+      "nfci": -0.492,
       "move": 91.83,
       "kr10y": 2.86,
       "us_kr_10y_diff": 1.56
@@ -693,7 +676,7 @@
       "us_rate": 4.5,
       "kr_rate": 3.0,
       "policy_diff": 1.5,
-      "nfci": -0.494,
+      "nfci": -0.492,
       "move": 88.44,
       "kr10y": 2.83,
       "us_kr_10y_diff": 1.58
@@ -710,7 +693,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.494,
+      "nfci": -0.492,
       "move": 96.61,
       "kr10y": 2.8,
       "us_kr_10y_diff": 1.5
@@ -727,7 +710,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.494,
+      "nfci": -0.492,
       "move": 97.52,
       "kr10y": 2.75,
       "us_kr_10y_diff": 1.5
@@ -744,7 +727,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.494,
+      "nfci": -0.492,
       "move": 96.27,
       "kr10y": 2.75,
       "us_kr_10y_diff": 1.54
@@ -761,7 +744,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.481,
+      "nfci": -0.479,
       "move": 104.46,
       "kr10y": 2.71,
       "us_kr_10y_diff": 1.53
@@ -778,7 +761,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.481,
+      "nfci": -0.479,
       "move": 105.65,
       "kr10y": 2.71,
       "us_kr_10y_diff": 1.45
@@ -795,7 +778,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.481,
+      "nfci": -0.479,
       "move": 108.87,
       "kr10y": 2.7,
       "us_kr_10y_diff": 1.52
@@ -812,7 +795,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.481,
+      "nfci": -0.479,
       "move": 104.32,
       "kr10y": 2.77,
       "us_kr_10y_diff": 1.51
@@ -829,7 +812,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.481,
+      "nfci": -0.479,
       "move": 108.95,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.48
@@ -846,7 +829,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.464,
+      "nfci": -0.462,
       "move": 104.41,
       "kr10y": 2.77,
       "us_kr_10y_diff": 1.55
@@ -863,7 +846,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.464,
+      "nfci": -0.462,
       "move": 112.5,
       "kr10y": 2.8,
       "us_kr_10y_diff": 1.42
@@ -880,7 +863,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.464,
+      "nfci": -0.462,
       "move": 114.6,
       "kr10y": 2.76,
       "us_kr_10y_diff": 1.52
@@ -897,7 +880,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.464,
+      "nfci": -0.462,
       "move": 104.11,
       "kr10y": 2.76,
       "us_kr_10y_diff": 1.56
@@ -914,7 +897,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.464,
+      "nfci": -0.462,
       "move": 106.19,
       "kr10y": 2.77,
       "us_kr_10y_diff": 1.5
@@ -931,7 +914,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.445,
+      "nfci": -0.443,
       "move": 101.01,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.5
@@ -948,7 +931,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.445,
+      "nfci": -0.443,
       "move": 99.78,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.5
@@ -965,7 +948,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.445,
+      "nfci": -0.443,
       "move": 96.68,
       "kr10y": 2.79,
       "us_kr_10y_diff": 1.5
@@ -982,7 +965,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.445,
+      "nfci": -0.443,
       "move": 91.4,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.44
@@ -999,7 +982,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.445,
+      "nfci": -0.443,
       "move": 95.74,
       "kr10y": 2.79,
       "us_kr_10y_diff": 1.45
@@ -1016,7 +999,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.427,
+      "nfci": -0.425,
       "move": 94.54,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.44
@@ -1033,7 +1016,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.427,
+      "nfci": -0.425,
       "move": 95.22,
       "kr10y": 2.82,
       "us_kr_10y_diff": 1.52
@@ -1050,7 +1033,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.427,
+      "nfci": -0.425,
       "move": 93.57,
       "kr10y": 2.82,
       "us_kr_10y_diff": 1.49
@@ -1067,7 +1050,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.427,
+      "nfci": -0.425,
       "move": 91.41,
       "kr10y": 2.84,
       "us_kr_10y_diff": 1.51
@@ -1084,7 +1067,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.427,
+      "nfci": -0.425,
       "move": 91.03,
       "kr10y": 2.84,
       "us_kr_10y_diff": 1.54
@@ -1101,7 +1084,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.41,
+      "nfci": -0.408,
       "move": 96.83,
       "kr10y": 2.84,
       "us_kr_10y_diff": 1.43
@@ -1118,7 +1101,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.41,
+      "nfci": -0.408,
       "move": 101.35,
       "kr10y": 2.77,
       "us_kr_10y_diff": 1.46
@@ -1135,7 +1118,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.41,
+      "nfci": -0.408,
       "move": 104.73,
       "kr10y": 2.79,
       "us_kr_10y_diff": 1.38
@@ -1152,7 +1135,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.41,
+      "nfci": -0.408,
       "move": 106.39,
       "kr10y": 2.77,
       "us_kr_10y_diff": 1.43
@@ -1169,7 +1152,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.41,
+      "nfci": -0.408,
       "move": 112.0,
       "kr10y": 2.74,
       "us_kr_10y_diff": 1.32
@@ -1186,7 +1169,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.395,
+      "nfci": -0.393,
       "move": 125.71,
       "kr10y": 2.69,
       "us_kr_10y_diff": 1.32
@@ -1203,7 +1186,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.395,
+      "nfci": -0.393,
       "move": 137.3,
       "kr10y": 2.65,
       "us_kr_10y_diff": 1.5
@@ -1220,7 +1203,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.395,
+      "nfci": -0.393,
       "move": 139.88,
       "kr10y": 2.69,
       "us_kr_10y_diff": 1.57
@@ -1237,7 +1220,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.395,
+      "nfci": -0.393,
       "move": 128.83,
       "kr10y": 2.73,
       "us_kr_10y_diff": 1.61
@@ -1254,7 +1237,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.395,
+      "nfci": -0.393,
       "move": 128.35,
       "kr10y": 2.7,
       "us_kr_10y_diff": 1.7
@@ -1271,7 +1254,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.385,
+      "nfci": -0.382,
       "move": 137.26,
       "kr10y": 2.7,
       "us_kr_10y_diff": 1.78
@@ -1288,7 +1271,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.385,
+      "nfci": -0.382,
       "move": 132.46,
       "kr10y": 2.69,
       "us_kr_10y_diff": 1.69
@@ -1305,7 +1288,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.385,
+      "nfci": -0.382,
       "move": 122.56,
       "kr10y": 2.66,
       "us_kr_10y_diff": 1.69
@@ -1322,7 +1305,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.385,
+      "nfci": -0.382,
       "move": 119.4,
       "kr10y": 2.63,
       "us_kr_10y_diff": 1.66
@@ -1339,7 +1322,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.385,
+      "nfci": -0.382,
       "move": 114.64,
       "kr10y": 2.65,
       "us_kr_10y_diff": 1.69
@@ -1356,7 +1339,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.385,
+      "nfci": -0.382,
       "move": 114.64,
       "kr10y": 2.62,
       "us_kr_10y_diff": 1.72
@@ -1373,7 +1356,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.385,
+      "nfci": -0.382,
       "move": 128.56,
       "kr10y": 2.6,
       "us_kr_10y_diff": 1.82
@@ -1390,7 +1373,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.385,
+      "nfci": -0.382,
       "move": 118.35,
       "kr10y": 2.62,
       "us_kr_10y_diff": 1.79
@@ -1407,7 +1390,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.385,
+      "nfci": -0.382,
       "move": 116.6,
       "kr10y": 2.6,
       "us_kr_10y_diff": 1.8
@@ -1424,7 +1407,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.385,
+      "nfci": -0.382,
       "move": 108.28,
       "kr10y": 2.62,
       "us_kr_10y_diff": 1.7
@@ -1441,7 +1424,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.391,
+      "nfci": -0.389,
       "move": 105.79,
       "kr10y": 2.58,
       "us_kr_10y_diff": 1.71
@@ -1458,7 +1441,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.391,
+      "nfci": -0.389,
       "move": 110.01,
       "kr10y": 2.59,
       "us_kr_10y_diff": 1.64
@@ -1475,7 +1458,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.391,
+      "nfci": -0.389,
       "move": 112.27,
       "kr10y": 2.6,
       "us_kr_10y_diff": 1.59
@@ -1492,7 +1475,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.391,
+      "nfci": -0.389,
       "move": 112.48,
       "kr10y": 2.56,
       "us_kr_10y_diff": 1.61
@@ -1509,7 +1492,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.391,
+      "nfci": -0.389,
       "move": 107.33,
       "kr10y": 2.56,
       "us_kr_10y_diff": 1.69
@@ -1526,7 +1509,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.405,
+      "nfci": -0.402,
       "move": 101.4,
       "kr10y": 2.59,
       "us_kr_10y_diff": 1.74
@@ -1543,7 +1526,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.405,
+      "nfci": -0.402,
       "move": 104.45,
       "kr10y": 2.59,
       "us_kr_10y_diff": 1.77
@@ -1560,7 +1543,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.405,
+      "nfci": -0.402,
       "move": 106.18,
       "kr10y": 2.59,
       "us_kr_10y_diff": 1.71
@@ -1577,7 +1560,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.405,
+      "nfci": -0.402,
       "move": 99.87,
       "kr10y": 2.6,
       "us_kr_10y_diff": 1.66
@@ -1594,7 +1577,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.405,
+      "nfci": -0.402,
       "move": 98.66,
       "kr10y": 2.62,
       "us_kr_10y_diff": 1.75
@@ -1611,7 +1594,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.422,
+      "nfci": -0.419,
       "move": 100.4,
       "kr10y": 2.67,
       "us_kr_10y_diff": 1.7
@@ -1628,7 +1611,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.422,
+      "nfci": -0.419,
       "move": 102.9,
       "kr10y": 2.69,
       "us_kr_10y_diff": 1.77
@@ -1645,7 +1628,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.422,
+      "nfci": -0.419,
       "move": 100.13,
       "kr10y": 2.72,
       "us_kr_10y_diff": 1.77
@@ -1662,7 +1645,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.422,
+      "nfci": -0.419,
       "move": 100.73,
       "kr10y": 2.72,
       "us_kr_10y_diff": 1.81
@@ -1679,7 +1662,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.422,
+      "nfci": -0.419,
       "move": 98.65,
       "kr10y": 2.73,
       "us_kr_10y_diff": 1.72
@@ -1696,7 +1679,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.439,
+      "nfci": -0.437,
       "move": 96.7,
       "kr10y": 2.68,
       "us_kr_10y_diff": 1.75
@@ -1713,7 +1696,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.439,
+      "nfci": -0.437,
       "move": 103.81,
       "kr10y": 2.75,
       "us_kr_10y_diff": 1.71
@@ -1730,7 +1713,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.439,
+      "nfci": -0.437,
       "move": 101.37,
       "kr10y": 2.71,
       "us_kr_10y_diff": 1.77
@@ -1747,7 +1730,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.439,
+      "nfci": -0.437,
       "move": 102.1,
       "kr10y": 2.76,
       "us_kr_10y_diff": 1.82
@@ -1764,7 +1747,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.439,
+      "nfci": -0.437,
       "move": 99.47,
       "kr10y": 2.75,
       "us_kr_10y_diff": 1.79
@@ -1781,7 +1764,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.454,
+      "nfci": -0.452,
       "move": 100.91,
       "kr10y": 2.77,
       "us_kr_10y_diff": 1.74
@@ -1798,7 +1781,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.454,
+      "nfci": -0.452,
       "move": 100.91,
       "kr10y": 2.77,
       "us_kr_10y_diff": 1.74
@@ -1815,7 +1798,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.454,
+      "nfci": -0.452,
       "move": 97.93,
       "kr10y": 2.71,
       "us_kr_10y_diff": 1.72
@@ -1832,7 +1815,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.75,
       "policy_diff": 1.75,
-      "nfci": -0.454,
+      "nfci": -0.452,
       "move": 93.2,
       "kr10y": 2.71,
       "us_kr_10y_diff": 1.76
@@ -1849,7 +1832,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.454,
+      "nfci": -0.452,
       "move": 92.67,
       "kr10y": 2.76,
       "us_kr_10y_diff": 1.67
@@ -1866,7 +1849,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.466,
+      "nfci": -0.464,
       "move": 92.11,
       "kr10y": 2.79,
       "us_kr_10y_diff": 1.62
@@ -1883,7 +1866,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.466,
+      "nfci": -0.464,
       "move": 95.76,
       "kr10y": 2.79,
       "us_kr_10y_diff": 1.67
@@ -1900,7 +1883,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.466,
+      "nfci": -0.464,
       "move": 100.0,
       "kr10y": 2.79,
       "us_kr_10y_diff": 1.67
@@ -1917,7 +1900,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.466,
+      "nfci": -0.464,
       "move": 96.98,
       "kr10y": 2.89,
       "us_kr_10y_diff": 1.48
@@ -1934,7 +1917,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.466,
+      "nfci": -0.464,
       "move": 94.65,
       "kr10y": 2.89,
       "us_kr_10y_diff": 1.51
@@ -1951,7 +1934,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.476,
+      "nfci": -0.473,
       "move": 89.65,
       "kr10y": 2.89,
       "us_kr_10y_diff": 1.62
@@ -1968,7 +1951,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.476,
+      "nfci": -0.473,
       "move": 92.62,
       "kr10y": 2.87,
       "us_kr_10y_diff": 1.62
@@ -1985,7 +1968,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.476,
+      "nfci": -0.473,
       "move": 91.22,
       "kr10y": 2.83,
       "us_kr_10y_diff": 1.64
@@ -2002,7 +1985,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.476,
+      "nfci": -0.473,
       "move": 89.36,
       "kr10y": 2.84,
       "us_kr_10y_diff": 1.57
@@ -2019,7 +2002,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.476,
+      "nfci": -0.473,
       "move": 88.99,
       "kr10y": 2.83,
       "us_kr_10y_diff": 1.53
@@ -2036,7 +2019,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.483,
+      "nfci": -0.481,
       "move": 95.31,
       "kr10y": 2.82,
       "us_kr_10y_diff": 1.59
@@ -2053,7 +2036,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.483,
+      "nfci": -0.481,
       "move": 93.48,
       "kr10y": 2.86,
       "us_kr_10y_diff": 1.6
@@ -2070,7 +2053,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.483,
+      "nfci": -0.481,
       "move": 97.18,
       "kr10y": 2.87,
       "us_kr_10y_diff": 1.52
@@ -2087,7 +2070,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.483,
+      "nfci": -0.481,
       "move": 93.64,
       "kr10y": 2.88,
       "us_kr_10y_diff": 1.5
@@ -2104,7 +2087,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.483,
+      "nfci": -0.481,
       "move": 93.64,
       "kr10y": 2.87,
       "us_kr_10y_diff": 1.51
@@ -2121,7 +2104,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.49,
+      "nfci": -0.487,
       "move": 90.1,
       "kr10y": 2.87,
       "us_kr_10y_diff": 1.51
@@ -2138,7 +2121,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.49,
+      "nfci": -0.487,
       "move": 95.03,
       "kr10y": 2.87,
       "us_kr_10y_diff": 1.47
@@ -2155,7 +2138,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.49,
+      "nfci": -0.487,
       "move": 92.62,
       "kr10y": 2.82,
       "us_kr_10y_diff": 1.48
@@ -2172,7 +2155,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.49,
+      "nfci": -0.487,
       "move": 91.24,
       "kr10y": 2.82,
       "us_kr_10y_diff": 1.47
@@ -2189,7 +2172,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.49,
+      "nfci": -0.487,
       "move": 89.47,
       "kr10y": 2.79,
       "us_kr_10y_diff": 1.47
@@ -2206,7 +2189,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.496,
+      "nfci": -0.494,
       "move": 87.93,
       "kr10y": 2.79,
       "us_kr_10y_diff": 1.5
@@ -2223,7 +2206,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.496,
+      "nfci": -0.494,
       "move": 90.26,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.44
@@ -2240,7 +2223,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.496,
+      "nfci": -0.494,
       "move": 93.48,
       "kr10y": 2.78,
       "us_kr_10y_diff": 1.48
@@ -2257,7 +2240,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.496,
+      "nfci": -0.494,
       "move": 91.37,
       "kr10y": 2.83,
       "us_kr_10y_diff": 1.47
@@ -2274,7 +2257,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.496,
+      "nfci": -0.494,
       "move": 86.09,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.54
@@ -2291,7 +2274,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.503,
+      "nfci": -0.501,
       "move": 86.09,
       "kr10y": 2.83,
       "us_kr_10y_diff": 1.52
@@ -2308,7 +2291,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.503,
+      "nfci": -0.501,
       "move": 88.53,
       "kr10y": 2.84,
       "us_kr_10y_diff": 1.56
@@ -2325,7 +2308,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.503,
+      "nfci": -0.501,
       "move": 88.05,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.57
@@ -2342,7 +2325,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.503,
+      "nfci": -0.501,
       "move": 84.31,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.49
@@ -2359,7 +2342,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.503,
+      "nfci": -0.501,
       "move": 81.58,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.54
@@ -2376,7 +2359,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.509,
+      "nfci": -0.507,
       "move": 85.48,
       "kr10y": 2.82,
       "us_kr_10y_diff": 1.61
@@ -2393,7 +2376,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.509,
+      "nfci": -0.507,
       "move": 90.73,
       "kr10y": 2.89,
       "us_kr_10y_diff": 1.54
@@ -2410,7 +2393,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.509,
+      "nfci": -0.507,
       "move": 88.95,
       "kr10y": 2.88,
       "us_kr_10y_diff": 1.62
@@ -2427,7 +2410,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.509,
+      "nfci": -0.507,
       "move": 89.52,
       "kr10y": 2.88,
       "us_kr_10y_diff": 1.58
@@ -2444,7 +2427,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.509,
+      "nfci": -0.507,
       "move": 85.57,
       "kr10y": 2.9,
       "us_kr_10y_diff": 1.56
@@ -2461,7 +2444,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.514,
+      "nfci": -0.511,
       "move": 83.29,
       "kr10y": 2.87,
       "us_kr_10y_diff": 1.57
@@ -2478,7 +2461,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.514,
+      "nfci": -0.511,
       "move": 86.62,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.52
@@ -2495,7 +2478,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.514,
+      "nfci": -0.511,
       "move": 89.89,
       "kr10y": 2.84,
       "us_kr_10y_diff": 1.51
@@ -2512,7 +2495,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.514,
+      "nfci": -0.511,
       "move": 85.95,
       "kr10y": 2.83,
       "us_kr_10y_diff": 1.57
@@ -2529,7 +2512,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.514,
+      "nfci": -0.511,
       "move": 82.75,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.58
@@ -2546,7 +2529,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.518,
+      "nfci": -0.515,
       "move": 82.09,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.55
@@ -2563,7 +2546,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.518,
+      "nfci": -0.515,
       "move": 83.73,
       "kr10y": 2.83,
       "us_kr_10y_diff": 1.59
@@ -2580,7 +2563,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.518,
+      "nfci": -0.515,
       "move": 85.07,
       "kr10y": 2.82,
       "us_kr_10y_diff": 1.52
@@ -2597,7 +2580,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.518,
+      "nfci": -0.515,
       "move": 81.88,
       "kr10y": 2.8,
       "us_kr_10y_diff": 1.58
@@ -2614,7 +2597,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.518,
+      "nfci": -0.515,
       "move": 79.84,
       "kr10y": 2.79,
       "us_kr_10y_diff": 1.58
@@ -2631,7 +2614,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.521,
+      "nfci": -0.518,
       "move": 83.83,
       "kr10y": 2.83,
       "us_kr_10y_diff": 1.4
@@ -2648,7 +2631,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.521,
+      "nfci": -0.518,
       "move": 87.95,
       "kr10y": 2.78,
       "us_kr_10y_diff": 1.44
@@ -2665,7 +2648,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.521,
+      "nfci": -0.518,
       "move": 89.2,
       "kr10y": 2.77,
       "us_kr_10y_diff": 1.45
@@ -2682,7 +2665,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.521,
+      "nfci": -0.518,
       "move": 83.89,
       "kr10y": 2.78,
       "us_kr_10y_diff": 1.44
@@ -2699,7 +2682,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.521,
+      "nfci": -0.518,
       "move": 80.15,
       "kr10y": 2.77,
       "us_kr_10y_diff": 1.46
@@ -2716,7 +2699,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.522,
+      "nfci": -0.52,
       "move": 79.2,
       "kr10y": 2.78,
       "us_kr_10y_diff": 1.49
@@ -2733,7 +2716,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.522,
+      "nfci": -0.52,
       "move": 81.76,
       "kr10y": 2.78,
       "us_kr_10y_diff": 1.49
@@ -2750,7 +2733,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.522,
+      "nfci": -0.52,
       "move": 77.42,
       "kr10y": 2.8,
       "us_kr_10y_diff": 1.49
@@ -2767,7 +2750,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.522,
+      "nfci": -0.52,
       "move": 77.31,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.43
@@ -2784,7 +2767,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.522,
+      "nfci": -0.52,
       "move": 76.77,
       "kr10y": 2.79,
       "us_kr_10y_diff": 1.5
@@ -2801,7 +2784,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.524,
+      "nfci": -0.522,
       "move": 76.66,
       "kr10y": 2.79,
       "us_kr_10y_diff": 1.54
@@ -2818,7 +2801,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.524,
+      "nfci": -0.522,
       "move": 81.82,
       "kr10y": 2.84,
       "us_kr_10y_diff": 1.5
@@ -2835,7 +2818,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.524,
+      "nfci": -0.522,
       "move": 82.15,
       "kr10y": 2.86,
       "us_kr_10y_diff": 1.44
@@ -2852,7 +2835,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.524,
+      "nfci": -0.522,
       "move": 80.75,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.44
@@ -2869,7 +2852,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.524,
+      "nfci": -0.522,
       "move": 80.52,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.48
@@ -2886,7 +2869,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 78.1,
       "kr10y": 2.86,
       "us_kr_10y_diff": 1.4
@@ -2903,7 +2886,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 77.56,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.43
@@ -2920,7 +2903,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 79.36,
       "kr10y": 2.86,
       "us_kr_10y_diff": 1.4
@@ -2937,7 +2920,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 77.66,
       "kr10y": 2.83,
       "us_kr_10y_diff": 1.42
@@ -2954,7 +2937,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 77.55,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.4
@@ -2971,7 +2954,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.526,
+      "nfci": -0.524,
       "move": 79.39,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.42
@@ -2988,7 +2971,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.526,
+      "nfci": -0.524,
       "move": 79.39,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.38
@@ -3005,7 +2988,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.526,
+      "nfci": -0.524,
       "move": 85.28,
       "kr10y": 2.87,
       "us_kr_10y_diff": 1.41
@@ -3022,7 +3005,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.526,
+      "nfci": -0.524,
       "move": 89.67,
       "kr10y": 2.91,
       "us_kr_10y_diff": 1.31
@@ -3039,7 +3022,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.526,
+      "nfci": -0.524,
       "move": 88.26,
       "kr10y": 2.88,
       "us_kr_10y_diff": 1.29
@@ -3056,7 +3039,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.526,
+      "nfci": -0.524,
       "move": 85.29,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.24
@@ -3073,7 +3056,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.526,
+      "nfci": -0.524,
       "move": 84.0,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.2
@@ -3090,7 +3073,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.526,
+      "nfci": -0.524,
       "move": 82.2,
       "kr10y": 2.82,
       "us_kr_10y_diff": 1.26
@@ -3107,7 +3090,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.526,
+      "nfci": -0.524,
       "move": 79.58,
       "kr10y": 2.83,
       "us_kr_10y_diff": 1.21
@@ -3124,7 +3107,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.526,
+      "nfci": -0.524,
       "move": 75.07,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.2
@@ -3141,7 +3124,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.527,
+      "nfci": -0.524,
       "move": 73.37,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.25
@@ -3158,7 +3141,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.527,
+      "nfci": -0.524,
       "move": 76.88,
       "kr10y": 2.82,
       "us_kr_10y_diff": 1.23
@@ -3175,7 +3158,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.527,
+      "nfci": -0.524,
       "move": 77.09,
       "kr10y": 2.8,
       "us_kr_10y_diff": 1.24
@@ -3192,7 +3175,7 @@
       "us_rate": 4.5,
       "kr_rate": 2.5,
       "policy_diff": 2.0,
-      "nfci": -0.527,
+      "nfci": -0.524,
       "move": 75.95,
       "kr10y": 2.79,
       "us_kr_10y_diff": 1.27
@@ -3209,7 +3192,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.527,
+      "nfci": -0.524,
       "move": 71.91,
       "kr10y": 2.76,
       "us_kr_10y_diff": 1.35
@@ -3226,7 +3209,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 72.51,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.32
@@ -3243,7 +3226,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 75.8,
       "kr10y": 2.83,
       "us_kr_10y_diff": 1.32
@@ -3260,7 +3243,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 75.66,
       "kr10y": 2.81,
       "us_kr_10y_diff": 1.31
@@ -3277,7 +3260,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 75.13,
       "kr10y": 2.85,
       "us_kr_10y_diff": 1.31
@@ -3294,7 +3277,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 75.44,
       "kr10y": 2.88,
       "us_kr_10y_diff": 1.29
@@ -3311,7 +3294,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.525,
+      "nfci": -0.523,
       "move": 74.38,
       "kr10y": 2.94,
       "us_kr_10y_diff": 1.26
@@ -3328,7 +3311,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.525,
+      "nfci": -0.523,
       "move": 75.51,
       "kr10y": 2.94,
       "us_kr_10y_diff": 1.21
@@ -3345,7 +3328,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.525,
+      "nfci": -0.523,
       "move": 77.93,
       "kr10y": 2.95,
       "us_kr_10y_diff": 1.21
@@ -3362,7 +3345,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.525,
+      "nfci": -0.523,
       "move": 73.5,
       "kr10y": 2.96,
       "us_kr_10y_diff": 1.16
@@ -3379,7 +3362,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.525,
+      "nfci": -0.523,
       "move": 71.21,
       "kr10y": 2.96,
       "us_kr_10y_diff": 1.14
@@ -3396,7 +3379,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.524,
+      "nfci": -0.522,
       "move": 69.53,
       "kr10y": 2.96,
       "us_kr_10y_diff": 1.17
@@ -3413,7 +3396,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.524,
+      "nfci": -0.522,
       "move": 72.99,
       "kr10y": 2.96,
       "us_kr_10y_diff": 1.22
@@ -3430,7 +3413,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.524,
+      "nfci": -0.522,
       "move": 75.43,
       "kr10y": 2.96,
       "us_kr_10y_diff": 1.18
@@ -3447,7 +3430,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.524,
+      "nfci": -0.522,
       "move": 74.87,
       "kr10y": 2.96,
       "us_kr_10y_diff": 1.17
@@ -3464,7 +3447,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.524,
+      "nfci": -0.522,
       "move": 74.12,
       "kr10y": 2.96,
       "us_kr_10y_diff": 1.18
@@ -3481,7 +3464,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.523,
+      "nfci": -0.52,
       "move": 81.65,
       "kr10y": 2.96,
       "us_kr_10y_diff": 1.09
@@ -3498,7 +3481,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.523,
+      "nfci": -0.52,
       "move": 81.65,
       "kr10y": 2.9,
       "us_kr_10y_diff": 1.15
@@ -3515,7 +3498,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.523,
+      "nfci": -0.52,
       "move": 79.95,
       "kr10y": 2.87,
       "us_kr_10y_diff": 1.16
@@ -3532,7 +3515,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.523,
+      "nfci": -0.52,
       "move": 75.11,
       "kr10y": 2.86,
       "us_kr_10y_diff": 1.19
@@ -3549,7 +3532,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.523,
+      "nfci": -0.52,
       "move": 81.23,
       "kr10y": 2.91,
       "us_kr_10y_diff": 1.08
@@ -3566,7 +3549,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.52,
+      "nfci": -0.517,
       "move": 78.62,
       "kr10y": 2.88,
       "us_kr_10y_diff": 1.13
@@ -3583,7 +3566,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.52,
+      "nfci": -0.517,
       "move": 77.22,
       "kr10y": 2.89,
       "us_kr_10y_diff": 1.11
@@ -3600,7 +3583,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.52,
+      "nfci": -0.517,
       "move": 77.18,
       "kr10y": 2.9,
       "us_kr_10y_diff": 1.08
@@ -3617,7 +3600,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.52,
+      "nfci": -0.517,
       "move": 75.49,
       "kr10y": 2.87,
       "us_kr_10y_diff": 1.1
@@ -3634,7 +3617,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.52,
+      "nfci": -0.517,
       "move": 74.05,
       "kr10y": 2.91,
       "us_kr_10y_diff": 1.1
@@ -3651,7 +3634,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.517,
+      "nfci": -0.514,
       "move": 68.94,
       "kr10y": 2.91,
       "us_kr_10y_diff": 1.11
@@ -3668,7 +3651,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.517,
+      "nfci": -0.514,
       "move": 66.87,
       "kr10y": 2.96,
       "us_kr_10y_diff": 1.05
@@ -3685,7 +3668,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.517,
+      "nfci": -0.514,
       "move": 67.3,
       "kr10y": 2.94,
       "us_kr_10y_diff": 1.06
@@ -3702,7 +3685,7 @@
       "us_rate": 4.25,
       "kr_rate": 2.5,
       "policy_diff": 1.75,
-      "nfci": -0.517,
+      "nfci": -0.514,
       "move": 65.75,
       "kr10y": 2.98,
       "us_kr_10y_diff": 1.1
@@ -3719,7 +3702,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.517,
+      "nfci": -0.514,
       "move": 66.88,
       "kr10y": 3.05,
       "us_kr_10y_diff": 1.06
@@ -3736,7 +3719,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.513,
+      "nfci": -0.511,
       "move": 66.61,
       "kr10y": 3.06,
       "us_kr_10y_diff": 1.05
@@ -3753,7 +3736,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.513,
+      "nfci": -0.511,
       "move": 67.23,
       "kr10y": 3.09,
       "us_kr_10y_diff": 1.04
@@ -3770,7 +3753,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.513,
+      "nfci": -0.511,
       "move": 68.02,
       "kr10y": 3.08,
       "us_kr_10y_diff": 1.02
@@ -3787,7 +3770,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.513,
+      "nfci": -0.511,
       "move": 72.42,
       "kr10y": 3.12,
       "us_kr_10y_diff": 1.04
@@ -3804,7 +3787,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.513,
+      "nfci": -0.511,
       "move": 72.44,
       "kr10y": 3.2,
       "us_kr_10y_diff": 0.91
@@ -3821,7 +3804,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.51,
+      "nfci": -0.507,
       "move": 74.41,
       "kr10y": 3.23,
       "us_kr_10y_diff": 0.88
@@ -3838,7 +3821,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.51,
+      "nfci": -0.507,
       "move": 78.86,
       "kr10y": 3.23,
       "us_kr_10y_diff": 0.9
@@ -3855,7 +3838,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.51,
+      "nfci": -0.507,
       "move": 78.86,
       "kr10y": 3.2,
       "us_kr_10y_diff": 0.93
@@ -3872,7 +3855,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.51,
+      "nfci": -0.507,
       "move": 81.12,
       "kr10y": 3.28,
       "us_kr_10y_diff": 0.8
@@ -3889,7 +3872,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.51,
+      "nfci": -0.507,
       "move": 79.1,
       "kr10y": 3.27,
       "us_kr_10y_diff": 0.84
@@ -3906,7 +3889,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.508,
+      "nfci": -0.505,
       "move": 79.71,
       "kr10y": 3.32,
       "us_kr_10y_diff": 0.82
@@ -3923,7 +3906,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.508,
+      "nfci": -0.505,
       "move": 82.58,
       "kr10y": 3.3,
       "us_kr_10y_diff": 0.83
@@ -3940,7 +3923,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.508,
+      "nfci": -0.505,
       "move": 83.18,
       "kr10y": 3.27,
       "us_kr_10y_diff": 0.85
@@ -3957,7 +3940,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.508,
+      "nfci": -0.505,
       "move": 84.32,
       "kr10y": 3.28,
       "us_kr_10y_diff": 0.85
@@ -3974,7 +3957,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.508,
+      "nfci": -0.505,
       "move": 77.81,
       "kr10y": 3.33,
       "us_kr_10y_diff": 0.77
@@ -3991,7 +3974,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.507,
+      "nfci": -0.505,
       "move": 78.81,
       "kr10y": 3.27,
       "us_kr_10y_diff": 0.79
@@ -4008,7 +3991,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.507,
+      "nfci": -0.505,
       "move": 76.82,
       "kr10y": 3.29,
       "us_kr_10y_diff": 0.75
@@ -4025,7 +4008,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.507,
+      "nfci": -0.505,
       "move": 72.82,
       "kr10y": 3.26,
       "us_kr_10y_diff": 0.75
@@ -4042,7 +4025,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.507,
+      "nfci": -0.505,
       "move": 71.9,
       "kr10y": 3.25,
       "us_kr_10y_diff": 0.75
@@ -4059,7 +4042,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.507,
+      "nfci": -0.505,
       "move": 71.9,
       "kr10y": 3.35,
       "us_kr_10y_diff": 0.65
@@ -4076,7 +4059,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.509,
+      "nfci": -0.506,
       "move": 68.95,
       "kr10y": 3.34,
       "us_kr_10y_diff": 0.68
@@ -4093,7 +4076,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.509,
+      "nfci": -0.506,
       "move": 71.35,
       "kr10y": 3.39,
       "us_kr_10y_diff": 0.7
@@ -4110,7 +4093,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.509,
+      "nfci": -0.506,
       "move": 69.91,
       "kr10y": 3.35,
       "us_kr_10y_diff": 0.74
@@ -4127,7 +4110,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.509,
+      "nfci": -0.506,
       "move": 66.46,
       "kr10y": 3.37,
       "us_kr_10y_diff": 0.69
@@ -4144,7 +4127,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.509,
+      "nfci": -0.506,
       "move": 65.69,
       "kr10y": 3.38,
       "us_kr_10y_diff": 0.73
@@ -4161,7 +4144,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.512,
+      "nfci": -0.509,
       "move": 67.28,
       "kr10y": 3.36,
       "us_kr_10y_diff": 0.78
@@ -4178,7 +4161,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.512,
+      "nfci": -0.509,
       "move": 72.3,
       "kr10y": 3.4,
       "us_kr_10y_diff": 0.77
@@ -4195,7 +4178,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.512,
+      "nfci": -0.509,
       "move": 75.38,
       "kr10y": 3.45,
       "us_kr_10y_diff": 0.73
@@ -4212,7 +4195,7 @@
       "us_rate": 4.0,
       "kr_rate": 2.5,
       "policy_diff": 1.5,
-      "nfci": -0.512,
+      "nfci": -0.509,
       "move": 68.62,
       "kr10y": 3.37,
       "us_kr_10y_diff": 0.76
@@ -4229,7 +4212,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.512,
+      "nfci": -0.509,
       "move": 69.24,
       "kr10y": 3.38,
       "us_kr_10y_diff": 0.76
@@ -4246,7 +4229,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.517,
+      "nfci": -0.514,
       "move": 69.25,
       "kr10y": 3.41,
       "us_kr_10y_diff": 0.78
@@ -4263,7 +4246,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.517,
+      "nfci": -0.514,
       "move": 73.31,
       "kr10y": 3.33,
       "us_kr_10y_diff": 0.85
@@ -4280,7 +4263,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.517,
+      "nfci": -0.514,
       "move": 67.14,
       "kr10y": 3.31,
       "us_kr_10y_diff": 0.84
@@ -4297,7 +4280,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.517,
+      "nfci": -0.514,
       "move": 62.74,
       "kr10y": 3.32,
       "us_kr_10y_diff": 0.84
@@ -4314,7 +4297,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.517,
+      "nfci": -0.514,
       "move": 60.01,
       "kr10y": 3.31,
       "us_kr_10y_diff": 0.81
@@ -4331,7 +4314,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 59.41,
       "kr10y": 3.34,
       "us_kr_10y_diff": 0.82
@@ -4348,7 +4331,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 61.7,
       "kr10y": 3.36,
       "us_kr_10y_diff": 0.81
@@ -4365,7 +4348,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 61.17,
       "kr10y": 3.38,
       "us_kr_10y_diff": 0.8
@@ -4382,7 +4365,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 59.48,
       "kr10y": 3.35,
       "us_kr_10y_diff": 0.81
@@ -4399,7 +4382,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 59.48,
       "kr10y": 3.35,
       "us_kr_10y_diff": 0.81
@@ -4416,7 +4399,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.537,
+      "nfci": -0.534,
       "move": 58.5,
       "kr10y": 3.37,
       "us_kr_10y_diff": 0.77
@@ -4433,7 +4416,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.537,
+      "nfci": -0.534,
       "move": 59.21,
       "kr10y": 3.35,
       "us_kr_10y_diff": 0.77
@@ -4450,7 +4433,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.537,
+      "nfci": -0.534,
       "move": 63.98,
       "kr10y": 3.38,
       "us_kr_10y_diff": 0.75
@@ -4467,7 +4450,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.537,
+      "nfci": -0.534,
       "move": 63.96,
       "kr10y": 3.38,
       "us_kr_10y_diff": 0.79
@@ -4484,7 +4467,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.537,
+      "nfci": -0.534,
       "move": 63.96,
       "kr10y": 3.38,
       "us_kr_10y_diff": 0.79
@@ -4501,7 +4484,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.548,
+      "nfci": -0.546,
       "move": 62.36,
       "kr10y": 3.39,
       "us_kr_10y_diff": 0.8
@@ -4518,7 +4501,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.548,
+      "nfci": -0.546,
       "move": 64.71,
       "kr10y": 3.4,
       "us_kr_10y_diff": 0.77
@@ -4535,7 +4518,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.548,
+      "nfci": -0.546,
       "move": 65.82,
       "kr10y": 3.4,
       "us_kr_10y_diff": 0.78
@@ -4552,7 +4535,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.548,
+      "nfci": -0.546,
       "move": 66.15,
       "kr10y": 3.35,
       "us_kr_10y_diff": 0.8
@@ -4569,7 +4552,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.548,
+      "nfci": -0.546,
       "move": 66.94,
       "kr10y": 3.34,
       "us_kr_10y_diff": 0.85
@@ -4586,7 +4569,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.559,
+      "nfci": -0.557,
       "move": 61.55,
       "kr10y": 3.39,
       "us_kr_10y_diff": 0.79
@@ -4603,7 +4586,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.559,
+      "nfci": -0.557,
       "move": 62.9,
       "kr10y": 3.39,
       "us_kr_10y_diff": 0.8
@@ -4620,7 +4603,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.559,
+      "nfci": -0.557,
       "move": 60.79,
       "kr10y": 3.41,
       "us_kr_10y_diff": 0.77
@@ -4637,7 +4620,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.559,
+      "nfci": -0.557,
       "move": 58.11,
       "kr10y": 3.42,
       "us_kr_10y_diff": 0.73
@@ -4654,7 +4637,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.559,
+      "nfci": -0.557,
       "move": 56.14,
       "kr10y": 3.49,
       "us_kr_10y_diff": 0.68
@@ -4671,7 +4654,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.566,
+      "nfci": -0.564,
       "move": 58.05,
       "kr10y": 3.49,
       "us_kr_10y_diff": 0.75
@@ -4688,7 +4671,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.566,
+      "nfci": -0.564,
       "move": 58.05,
       "kr10y": 3.56,
       "us_kr_10y_diff": 0.68
@@ -4705,7 +4688,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.566,
+      "nfci": -0.564,
       "move": 66.67,
       "kr10y": 3.65,
       "us_kr_10y_diff": 0.65
@@ -4722,7 +4705,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.566,
+      "nfci": -0.564,
       "move": 59.56,
       "kr10y": 3.6,
       "us_kr_10y_diff": 0.66
@@ -4739,7 +4722,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.566,
+      "nfci": -0.564,
       "move": 56.5,
       "kr10y": 3.56,
       "us_kr_10y_diff": 0.7
@@ -4756,7 +4739,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.568,
+      "nfci": -0.565,
       "move": 56.25,
       "kr10y": 3.59,
       "us_kr_10y_diff": 0.65
@@ -4773,7 +4756,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.568,
+      "nfci": -0.565,
       "move": 55.77,
       "kr10y": 3.54,
       "us_kr_10y_diff": 0.68
@@ -4790,7 +4773,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.568,
+      "nfci": -0.565,
       "move": 56.12,
       "kr10y": 3.53,
       "us_kr_10y_diff": 0.71
@@ -4807,7 +4790,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.568,
+      "nfci": -0.565,
       "move": 57.43,
       "kr10y": 3.52,
       "us_kr_10y_diff": 0.74
@@ -4824,7 +4807,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.568,
+      "nfci": -0.565,
       "move": 60.73,
       "kr10y": 3.56,
       "us_kr_10y_diff": 0.68
@@ -4841,7 +4824,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.564,
+      "nfci": -0.562,
       "move": 59.2,
       "kr10y": 3.61,
       "us_kr_10y_diff": 0.65
@@ -4858,7 +4841,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.564,
+      "nfci": -0.562,
       "move": 59.3,
       "kr10y": 3.6,
       "us_kr_10y_diff": 0.69
@@ -4875,7 +4858,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.564,
+      "nfci": -0.562,
       "move": 57.54,
       "kr10y": 3.66,
       "us_kr_10y_diff": 0.62
@@ -4892,7 +4875,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.564,
+      "nfci": -0.562,
       "move": 57.51,
       "kr10y": 3.71,
       "us_kr_10y_diff": 0.58
@@ -4909,7 +4892,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.564,
+      "nfci": -0.562,
       "move": 62.16,
       "kr10y": 3.69,
       "us_kr_10y_diff": 0.52
@@ -4926,7 +4909,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.556,
+      "nfci": -0.553,
       "move": 63.62,
       "kr10y": 3.71,
       "us_kr_10y_diff": 0.51
@@ -4943,7 +4926,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.556,
+      "nfci": -0.553,
       "move": 62.74,
       "kr10y": 3.75,
       "us_kr_10y_diff": 0.47
@@ -4960,7 +4943,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.556,
+      "nfci": -0.553,
       "move": 64.55,
       "kr10y": 3.68,
       "us_kr_10y_diff": 0.48
@@ -4977,7 +4960,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.556,
+      "nfci": -0.553,
       "move": 61.35,
       "kr10y": 3.64,
       "us_kr_10y_diff": 0.54
@@ -4994,7 +4977,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.556,
+      "nfci": -0.553,
       "move": 68.57,
       "kr10y": 3.62,
       "us_kr_10y_diff": 0.47
@@ -5011,7 +4994,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.543,
+      "nfci": -0.54,
       "move": 70.1,
       "kr10y": 3.57,
       "us_kr_10y_diff": 0.47
@@ -5028,7 +5011,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.543,
+      "nfci": -0.54,
       "move": 70.1,
       "kr10y": 3.57,
       "us_kr_10y_diff": 0.47
@@ -5045,7 +5028,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.543,
+      "nfci": -0.54,
       "move": 68.84,
       "kr10y": 3.57,
       "us_kr_10y_diff": 0.48
@@ -5062,7 +5045,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.543,
+      "nfci": -0.54,
       "move": 64.19,
       "kr10y": 3.57,
       "us_kr_10y_diff": 0.52
@@ -5079,7 +5062,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.543,
+      "nfci": -0.54,
       "move": 68.03,
       "kr10y": 3.59,
       "us_kr_10y_diff": 0.49
@@ -5096,7 +5079,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 64.27,
       "kr10y": 3.54,
       "us_kr_10y_diff": 0.54
@@ -5113,7 +5096,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 68.03,
       "kr10y": 3.58,
       "us_kr_10y_diff": 0.45
@@ -5130,7 +5113,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 65.27,
       "kr10y": 3.59,
       "us_kr_10y_diff": 0.45
@@ -5147,7 +5130,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 62.43,
       "kr10y": 3.56,
       "us_kr_10y_diff": 0.49
@@ -5164,7 +5147,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 63.93,
       "kr10y": 3.47,
       "us_kr_10y_diff": 0.55
@@ -5181,7 +5164,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.507,
+      "nfci": -0.505,
       "move": 73.38,
       "kr10y": 3.45,
       "us_kr_10y_diff": 0.52
@@ -5198,7 +5181,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.507,
+      "nfci": -0.505,
       "move": 73.21,
       "kr10y": 3.45,
       "us_kr_10y_diff": 0.6
@@ -5215,7 +5198,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.507,
+      "nfci": -0.505,
       "move": 77.75,
       "kr10y": 3.59,
       "us_kr_10y_diff": 0.47
@@ -5232,7 +5215,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.507,
+      "nfci": -0.505,
       "move": 70.03,
       "kr10y": 3.63,
       "us_kr_10y_diff": 0.46
@@ -5249,7 +5232,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.507,
+      "nfci": -0.505,
       "move": 74.53,
       "kr10y": 3.59,
       "us_kr_10y_diff": 0.54
@@ -5266,7 +5249,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.489,
+      "nfci": -0.486,
       "move": 81.26,
       "kr10y": 3.62,
       "us_kr_10y_diff": 0.53
@@ -5283,7 +5266,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.489,
+      "nfci": -0.486,
       "move": 79.74,
       "kr10y": 3.74,
       "us_kr_10y_diff": 0.38
@@ -5300,7 +5283,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.489,
+      "nfci": -0.486,
       "move": 76.33,
       "kr10y": 3.63,
       "us_kr_10y_diff": 0.52
@@ -5317,7 +5300,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.489,
+      "nfci": -0.486,
       "move": 78.59,
       "kr10y": 3.61,
       "us_kr_10y_diff": 0.6
@@ -5334,7 +5317,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.489,
+      "nfci": -0.486,
       "move": 95.3,
       "kr10y": 3.65,
       "us_kr_10y_diff": 0.62
@@ -5351,7 +5334,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.473,
+      "nfci": -0.47,
       "move": 91.17,
       "kr10y": 3.7,
       "us_kr_10y_diff": 0.58
@@ -5368,7 +5351,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.473,
+      "nfci": -0.47,
       "move": 85.25,
       "kr10y": 3.68,
       "us_kr_10y_diff": 0.55
@@ -5385,7 +5368,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.473,
+      "nfci": -0.47,
       "move": 79.23,
       "kr10y": 3.69,
       "us_kr_10y_diff": 0.51
@@ -5402,7 +5385,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.473,
+      "nfci": -0.47,
       "move": 81.25,
       "kr10y": 3.61,
       "us_kr_10y_diff": 0.65
@@ -5419,7 +5402,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.473,
+      "nfci": -0.47,
       "move": 84.88,
       "kr10y": 3.69,
       "us_kr_10y_diff": 0.56
@@ -5436,7 +5419,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.464,
+      "nfci": -0.461,
       "move": 108.84,
       "kr10y": 3.74,
       "us_kr_10y_diff": 0.65
@@ -5453,7 +5436,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.464,
+      "nfci": -0.461,
       "move": 98.15,
       "kr10y": 3.88,
       "us_kr_10y_diff": 0.46
@@ -5470,7 +5453,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.464,
+      "nfci": -0.461,
       "move": 103.01,
       "kr10y": 3.83,
       "us_kr_10y_diff": 0.55
@@ -5487,7 +5470,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.464,
+      "nfci": -0.461,
       "move": 97.59,
       "kr10y": 3.86,
       "us_kr_10y_diff": 0.47
@@ -5504,7 +5487,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.464,
+      "nfci": -0.461,
       "move": 115.02,
       "kr10y": 3.87,
       "us_kr_10y_diff": 0.55
@@ -5521,7 +5504,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.46,
+      "nfci": -0.458,
       "move": 111.95,
       "kr10y": 3.92,
       "us_kr_10y_diff": 0.53
@@ -5538,7 +5521,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.46,
+      "nfci": -0.458,
       "move": 108.33,
       "kr10y": 3.89,
       "us_kr_10y_diff": 0.46
@@ -5555,7 +5538,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.46,
+      "nfci": -0.458,
       "move": 96.05,
       "kr10y": 3.88,
       "us_kr_10y_diff": 0.42
@@ -5572,7 +5555,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.46,
+      "nfci": -0.458,
       "move": 90.19,
       "kr10y": 3.69,
       "us_kr_10y_diff": 0.64
@@ -5589,7 +5572,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.46,
+      "nfci": -0.458,
       "move": 84.41,
       "kr10y": 3.8,
       "us_kr_10y_diff": 0.51
@@ -5606,7 +5589,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.465,
+      "nfci": -0.462,
       "move": 84.41,
       "kr10y": 3.75,
       "us_kr_10y_diff": 0.6
@@ -5623,7 +5606,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.465,
+      "nfci": -0.462,
       "move": 81.68,
       "kr10y": 3.73,
       "us_kr_10y_diff": 0.61
@@ -5640,7 +5623,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.465,
+      "nfci": -0.462,
       "move": 83.15,
       "kr10y": 3.75,
       "us_kr_10y_diff": 0.58
@@ -5657,7 +5640,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.465,
+      "nfci": -0.462,
       "move": 78.74,
       "kr10y": 3.63,
       "us_kr_10y_diff": 0.66
@@ -5674,7 +5657,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.465,
+      "nfci": -0.462,
       "move": 74.01,
       "kr10y": 3.66,
       "us_kr_10y_diff": 0.63
@@ -5691,7 +5674,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.474,
+      "nfci": -0.472,
       "move": 72.15,
       "kr10y": 3.69,
       "us_kr_10y_diff": 0.62
@@ -5708,7 +5691,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.474,
+      "nfci": -0.472,
       "move": 74.42,
       "kr10y": 3.71,
       "us_kr_10y_diff": 0.58
@@ -5725,7 +5708,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.474,
+      "nfci": -0.472,
       "move": 74.35,
       "kr10y": 3.66,
       "us_kr_10y_diff": 0.6
@@ -5742,7 +5725,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.474,
+      "nfci": -0.472,
       "move": 67.94,
       "kr10y": 3.65,
       "us_kr_10y_diff": 0.64
@@ -5759,7 +5742,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.474,
+      "nfci": -0.472,
       "move": 65.89,
       "kr10y": 3.67,
       "us_kr_10y_diff": 0.65
@@ -5776,7 +5759,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.485,
+      "nfci": -0.483,
       "move": 65.7,
       "kr10y": 3.72,
       "us_kr_10y_diff": 0.54
@@ -5793,7 +5776,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.485,
+      "nfci": -0.483,
       "move": 67.9,
       "kr10y": 3.69,
       "us_kr_10y_diff": 0.57
@@ -5810,7 +5793,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.485,
+      "nfci": -0.483,
       "move": 70.78,
       "kr10y": 3.65,
       "us_kr_10y_diff": 0.65
@@ -5827,7 +5810,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.485,
+      "nfci": -0.483,
       "move": 69.88,
       "kr10y": 3.7,
       "us_kr_10y_diff": 0.6
@@ -5844,7 +5827,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.485,
+      "nfci": -0.483,
       "move": 67.7,
       "kr10y": 3.79,
       "us_kr_10y_diff": 0.55
@@ -5861,7 +5844,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.495,
+      "nfci": -0.493,
       "move": 66.97,
       "kr10y": 3.82,
       "us_kr_10y_diff": 0.49
@@ -5878,7 +5861,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.495,
+      "nfci": -0.493,
       "move": 68.42,
       "kr10y": 3.82,
       "us_kr_10y_diff": 0.53
@@ -5895,7 +5878,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.495,
+      "nfci": -0.493,
       "move": 68.68,
       "kr10y": 3.86,
       "us_kr_10y_diff": 0.5
@@ -5912,7 +5895,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.495,
+      "nfci": -0.493,
       "move": 74.33,
       "kr10y": 3.84,
       "us_kr_10y_diff": 0.58
@@ -5929,7 +5912,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.495,
+      "nfci": -0.493,
       "move": 72.07,
       "kr10y": 3.92,
       "us_kr_10y_diff": 0.48
@@ -5946,7 +5929,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.503,
+      "nfci": -0.5,
       "move": 70.41,
       "kr10y": 3.92,
       "us_kr_10y_diff": 0.47
@@ -5963,7 +5946,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.503,
+      "nfci": -0.5,
       "move": 77.86,
       "kr10y": 3.93,
       "us_kr_10y_diff": 0.52
@@ -5980,7 +5963,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.503,
+      "nfci": -0.5,
       "move": 76.78,
       "kr10y": 3.93,
       "us_kr_10y_diff": 0.5
@@ -5997,7 +5980,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.503,
+      "nfci": -0.5,
       "move": 70.63,
       "kr10y": 3.93,
       "us_kr_10y_diff": 0.43
@@ -6014,7 +5997,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.503,
+      "nfci": -0.5,
       "move": 72.24,
       "kr10y": 3.89,
       "us_kr_10y_diff": 0.52
@@ -6031,7 +6014,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.507,
+      "nfci": -0.505,
       "move": 67.25,
       "kr10y": 3.91,
       "us_kr_10y_diff": 0.47
@@ -6048,7 +6031,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.507,
+      "nfci": -0.505,
       "move": 70.74,
       "kr10y": 3.95,
       "us_kr_10y_diff": 0.47
@@ -6065,7 +6048,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.507,
+      "nfci": -0.505,
       "move": 71.68,
       "kr10y": 4.06,
       "us_kr_10y_diff": 0.4
@@ -6082,7 +6065,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.507,
+      "nfci": -0.505,
       "move": 70.24,
       "kr10y": 4.04,
       "us_kr_10y_diff": 0.42
@@ -6099,7 +6082,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.507,
+      "nfci": -0.505,
       "move": 69.63,
       "kr10y": 4.08,
       "us_kr_10y_diff": 0.38
@@ -6116,7 +6099,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.508,
+      "nfci": -0.506,
       "move": 79.87,
       "kr10y": 4.22,
       "us_kr_10y_diff": 0.37
@@ -6133,7 +6116,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.508,
+      "nfci": -0.506,
       "move": 86.07,
       "kr10y": 4.24,
       "us_kr_10y_diff": 0.37
@@ -6150,7 +6133,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.508,
+      "nfci": -0.506,
       "move": 85.32,
       "kr10y": 4.21,
       "us_kr_10y_diff": 0.46
@@ -6167,7 +6150,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.508,
+      "nfci": -0.506,
       "move": 81.53,
       "kr10y": 4.2,
       "us_kr_10y_diff": 0.37
@@ -6184,7 +6167,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.508,
+      "nfci": -0.506,
       "move": 79.72,
       "kr10y": 4.17,
       "us_kr_10y_diff": 0.4
@@ -6201,7 +6184,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.508,
+      "nfci": -0.505,
       "move": 78.43,
       "kr10y": 4.13,
       "us_kr_10y_diff": 0.43
@@ -6218,7 +6201,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.508,
+      "nfci": -0.505,
       "move": 78.43,
       "kr10y": 4.13,
       "us_kr_10y_diff": 0.43
@@ -6235,7 +6218,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.508,
+      "nfci": -0.505,
       "move": 74.95,
       "kr10y": 4.07,
       "us_kr_10y_diff": 0.43
@@ -6252,7 +6235,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.508,
+      "nfci": -0.505,
       "move": 70.9,
       "kr10y": 4.1,
       "us_kr_10y_diff": 0.38
@@ -6269,7 +6252,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.508,
+      "nfci": -0.505,
       "move": 69.74,
       "kr10y": 4.15,
       "us_kr_10y_diff": 0.3
@@ -6286,7 +6269,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.506,
+      "nfci": -0.504,
       "move": 70.22,
       "kr10y": 4.07,
       "us_kr_10y_diff": 0.38
@@ -6303,7 +6286,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.506,
+      "nfci": -0.504,
       "move": 73.33,
       "kr10y": 4.17,
       "us_kr_10y_diff": 0.3
@@ -6320,7 +6303,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.506,
+      "nfci": -0.504,
       "move": 73.43,
       "kr10y": 4.13,
       "us_kr_10y_diff": 0.33
@@ -6337,7 +6320,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.506,
+      "nfci": -0.504,
       "move": 73.58,
       "kr10y": 4.13,
       "us_kr_10y_diff": 0.36
@@ -6354,7 +6337,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.506,
+      "nfci": -0.504,
       "move": 71.16,
       "kr10y": 4.23,
       "us_kr_10y_diff": 0.24
@@ -6371,7 +6354,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.505,
+      "nfci": -0.503,
       "move": 75.2,
       "kr10y": 4.25,
       "us_kr_10y_diff": 0.3
@@ -6388,7 +6371,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.505,
+      "nfci": -0.503,
       "move": 76.98,
       "kr10y": 4.35,
       "us_kr_10y_diff": 0.21
@@ -6405,7 +6388,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.505,
+      "nfci": -0.503,
       "move": 77.03,
       "kr10y": 4.27,
       "us_kr_10y_diff": 0.26
@@ -6422,7 +6405,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.505,
+      "nfci": -0.503,
       "move": 73.95,
       "kr10y": 4.27,
       "us_kr_10y_diff": 0.28
@@ -6439,7 +6422,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.505,
+      "nfci": -0.503,
       "move": 69.45,
       "kr10y": 4.3,
       "us_kr_10y_diff": 0.15
@@ -6456,7 +6439,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.504,
+      "nfci": -0.502,
       "move": 69.36,
       "kr10y": 4.2,
       "us_kr_10y_diff": 0.29
@@ -6473,7 +6456,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.504,
+      "nfci": -0.502,
       "move": 69.38,
       "kr10y": 4.12,
       "us_kr_10y_diff": 0.35
@@ -6490,7 +6473,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.504,
+      "nfci": -0.502,
       "move": 67.28,
       "kr10y": 4.11,
       "us_kr_10y_diff": 0.32
@@ -6507,7 +6490,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.504,
+      "nfci": -0.502,
       "move": 70.66,
       "kr10y": 4.07,
       "us_kr_10y_diff": 0.42
@@ -6524,7 +6507,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.504,
+      "nfci": -0.502,
       "move": 65.39,
       "kr10y": 4.12,
       "us_kr_10y_diff": 0.34
@@ -6541,7 +6524,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.506,
+      "nfci": -0.503,
       "move": 65.39,
       "kr10y": 4.17,
       "us_kr_10y_diff": 0.29
@@ -6558,7 +6541,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.506,
+      "nfci": -0.503,
       "move": 70.02,
       "kr10y": 4.2,
       "us_kr_10y_diff": 0.31
@@ -6575,7 +6558,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.506,
+      "nfci": -0.503,
       "move": 68.78,
       "kr10y": 4.17,
       "us_kr_10y_diff": 0.33
@@ -6592,7 +6575,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.506,
+      "nfci": -0.503,
       "move": 69.06,
       "kr10y": 4.17,
       "us_kr_10y_diff": 0.24
@@ -6609,7 +6592,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.506,
+      "nfci": -0.503,
       "move": 67.1,
       "kr10y": 4.14,
       "us_kr_10y_diff": 0.26
@@ -6626,7 +6609,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.509,
+      "nfci": -0.507,
       "move": 66.79,
       "kr10y": 4.12,
       "us_kr_10y_diff": 0.26
@@ -6643,7 +6626,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.509,
+      "nfci": -0.507,
       "move": 68.14,
       "kr10y": 4.14,
       "us_kr_10y_diff": 0.24
@@ -6660,7 +6643,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.509,
+      "nfci": -0.507,
       "move": 71.96,
       "kr10y": 4.09,
       "us_kr_10y_diff": 0.35
@@ -6677,7 +6660,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.509,
+      "nfci": -0.507,
       "move": 68.56,
       "kr10y": 4.21,
       "us_kr_10y_diff": 0.28
@@ -6694,7 +6677,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.509,
+      "nfci": -0.507,
       "move": 65.4,
       "kr10y": 4.18,
       "us_kr_10y_diff": 0.31
@@ -6711,7 +6694,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.514,
+      "nfci": -0.512,
       "move": 65.4,
       "kr10y": 4.2,
       "us_kr_10y_diff": 0.29
@@ -6728,7 +6711,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.514,
+      "nfci": -0.512,
       "move": 65.76,
       "kr10y": 4.2,
       "us_kr_10y_diff": 0.28
@@ -6745,7 +6728,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.514,
+      "nfci": -0.512,
       "move": 70.25,
       "kr10y": 4.21,
       "us_kr_10y_diff": 0.34
@@ -6762,7 +6745,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.514,
+      "nfci": -0.512,
       "move": 72.41,
       "kr10y": 4.25,
       "us_kr_10y_diff": 0.31
@@ -6779,7 +6762,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.514,
+      "nfci": -0.512,
       "move": 68.89,
       "kr10y": 4.25,
       "us_kr_10y_diff": 0.29
@@ -6796,7 +6779,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.52,
+      "nfci": -0.518,
       "move": 69.55,
       "kr10y": 4.23,
       "us_kr_10y_diff": 0.33
@@ -6813,7 +6796,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.52,
+      "nfci": -0.518,
       "move": 77.77,
       "kr10y": 4.26,
       "us_kr_10y_diff": 0.36
@@ -6830,7 +6813,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.52,
+      "nfci": -0.518,
       "move": 75.03,
       "kr10y": 4.33,
       "us_kr_10y_diff": 0.25
@@ -6847,7 +6830,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.5,
       "policy_diff": 1.25,
-      "nfci": -0.52,
+      "nfci": -0.518,
       "move": 68.48,
       "kr10y": 4.33,
       "us_kr_10y_diff": 0.22
@@ -6864,7 +6847,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.52,
+      "nfci": -0.518,
       "move": 68.16,
       "kr10y": 4.3,
       "us_kr_10y_diff": 0.27
@@ -6881,7 +6864,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 70.88,
       "kr10y": 4.3,
       "us_kr_10y_diff": 0.25
@@ -6898,7 +6881,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 72.66,
       "kr10y": 4.34,
       "us_kr_10y_diff": 0.26
@@ -6915,7 +6898,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 74.67,
       "kr10y": 4.33,
       "us_kr_10y_diff": 0.3
@@ -6932,7 +6915,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 76.31,
       "kr10y": 4.39,
       "us_kr_10y_diff": 0.28
@@ -6949,7 +6932,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.526,
+      "nfci": -0.523,
       "move": 80.08,
       "kr10y": 4.39,
       "us_kr_10y_diff": 0.32
@@ -6966,7 +6949,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.532,
+      "nfci": -0.529,
       "move": 76.82,
       "kr10y": 4.45,
       "us_kr_10y_diff": 0.24
@@ -6983,7 +6966,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.532,
+      "nfci": -0.529,
       "move": 77.21,
       "kr10y": 4.33,
       "us_kr_10y_diff": 0.32
@@ -7000,7 +6983,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.532,
+      "nfci": -0.529,
       "move": 76.09,
       "kr10y": 4.29,
       "us_kr_10y_diff": 0.32
@@ -7017,7 +7000,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.532,
+      "nfci": -0.529,
       "move": 74.18,
       "kr10y": 4.26,
       "us_kr_10y_diff": 0.41
@@ -7034,7 +7017,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.532,
+      "nfci": -0.529,
       "move": 77.09,
       "kr10y": 4.31,
       "us_kr_10y_diff": 0.37
@@ -7051,7 +7034,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.537,
+      "nfci": -0.534,
       "move": 83.02,
       "kr10y": 4.26,
       "us_kr_10y_diff": 0.49
@@ -7068,7 +7051,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.537,
+      "nfci": -0.534,
       "move": 80.48,
       "kr10y": 4.26,
       "us_kr_10y_diff": 0.44
@@ -7085,7 +7068,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.537,
+      "nfci": -0.534,
       "move": 77.56,
       "kr10y": 4.26,
       "us_kr_10y_diff": 0.37
@@ -7102,7 +7085,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.537,
+      "nfci": -0.534,
       "move": 73.58,
       "kr10y": 4.15,
       "us_kr_10y_diff": 0.48
@@ -7119,7 +7102,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.537,
+      "nfci": -0.534,
       "move": 76.12,
       "kr10y": 4.2,
       "us_kr_10y_diff": 0.5
@@ -7136,7 +7119,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.541,
+      "nfci": -0.538,
       "move": 72.03,
       "kr10y": 4.21,
       "us_kr_10y_diff": 0.44
@@ -7153,7 +7136,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.541,
+      "nfci": -0.538,
       "move": 75.46,
       "kr10y": 4.24,
       "us_kr_10y_diff": 0.48
@@ -7170,7 +7153,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.541,
+      "nfci": -0.538,
       "move": 77.92,
       "kr10y": 4.3,
       "us_kr_10y_diff": 0.4
@@ -7187,7 +7170,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.541,
+      "nfci": -0.538,
       "move": 72.09,
       "kr10y": 4.29,
       "us_kr_10y_diff": 0.39
@@ -7204,7 +7187,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.541,
+      "nfci": -0.538,
       "move": 69.23,
       "kr10y": 4.3,
       "us_kr_10y_diff": 0.33
@@ -7221,7 +7204,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.544,
+      "nfci": -0.542,
       "move": 69.58,
       "kr10y": 4.31,
       "us_kr_10y_diff": 0.37
@@ -7238,7 +7221,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.544,
+      "nfci": -0.542,
       "move": 75.63,
       "kr10y": 4.31,
       "us_kr_10y_diff": 0.41
@@ -7255,7 +7238,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.544,
+      "nfci": -0.542,
       "move": 74.98,
       "kr10y": 4.38,
       "us_kr_10y_diff": 0.33
@@ -7272,7 +7255,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.544,
+      "nfci": -0.542,
       "move": 71.26,
       "kr10y": 4.34,
       "us_kr_10y_diff": 0.31
@@ -7289,7 +7272,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.544,
+      "nfci": -0.542,
       "move": 73.18,
       "kr10y": 4.32,
       "us_kr_10y_diff": 0.37
@@ -7306,7 +7289,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.545,
+      "nfci": -0.542,
       "move": 73.4,
       "kr10y": 4.38,
       "us_kr_10y_diff": 0.36
@@ -7323,7 +7306,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.545,
+      "nfci": -0.542,
       "move": 73.98,
       "kr10y": 4.33,
       "us_kr_10y_diff": 0.37
@@ -7340,7 +7323,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.545,
+      "nfci": -0.542,
       "move": 71.92,
       "kr10y": 4.32,
       "us_kr_10y_diff": 0.32
@@ -7357,7 +7340,7 @@
       "us_rate": 3.75,
       "kr_rate": 2.75,
       "policy_diff": 1.0,
-      "nfci": -0.545,
+      "nfci": -0.542,
       "move": 69.44,
       "kr10y": 4.29,
       "us_kr_10y_diff": 0.37
@@ -7374,7 +7357,7 @@
       "us_rate": 3.75,
       "kr_rate": 3.0,
       "policy_diff": 0.75,
-      "nfci": -0.545,
+      "nfci": -0.542,
       "move": 69.86,
       "kr10y": 4.24,
       "us_kr_10y_diff": 0.43
@@ -7391,7 +7374,7 @@
       "us_rate": 3.75,
       "kr_rate": 3.0,
       "policy_diff": 0.75,
-      "nfci": -0.543,
+      "nfci": -0.54,
       "move": 70.97,
       "kr10y": 4.28,
       "us_kr_10y_diff": 0.45
@@ -7408,7 +7391,7 @@
       "us_rate": 3.75,
       "kr_rate": 3.0,
       "policy_diff": 0.75,
-      "nfci": -0.543,
+      "nfci": -0.54,
       "move": 75.32,
       "kr10y": 4.31,
       "us_kr_10y_diff": 0.44
@@ -7425,7 +7408,7 @@
       "us_rate": 3.75,
       "kr_rate": 3.0,
       "policy_diff": 0.75,
-      "nfci": -0.543,
+      "nfci": -0.54,
       "move": 77.88,
       "kr10y": 4.37,
       "us_kr_10y_diff": 0.42
@@ -7442,7 +7425,7 @@
       "us_rate": 3.75,
       "kr_rate": 3.0,
       "policy_diff": 0.75,
-      "nfci": -0.543,
+      "nfci": -0.54,
       "move": 79.71,
       "kr10y": 4.42,
       "us_kr_10y_diff": 0.37
@@ -7459,7 +7442,7 @@
       "us_rate": 3.75,
       "kr_rate": 3.0,
       "policy_diff": 0.75,
-      "nfci": -0.543,
+      "nfci": -0.54,
       "move": 74.68,
       "kr10y": 4.37,
       "us_kr_10y_diff": 0.4
@@ -7476,7 +7459,7 @@
       "us_rate": 3.75,
       "kr_rate": 3.0,
       "policy_diff": 0.75,
-      "nfci": -0.538,
+      "nfci": -0.536,
       "move": 73.1,
       "kr10y": 4.36,
       "us_kr_10y_diff": 0.42
@@ -7493,7 +7476,7 @@
       "us_rate": 3.75,
       "kr_rate": 3.0,
       "policy_diff": 0.75,
-      "nfci": -0.538,
+      "nfci": -0.536,
       "move": 73.1,
       "kr10y": 4.38,
       "us_kr_10y_diff": 0.4
@@ -7510,7 +7493,7 @@
       "us_rate": 3.75,
       "kr_rate": 3.0,
       "policy_diff": 0.75,
-      "nfci": -0.538,
+      "nfci": -0.536,
       "move": 76.14,
       "kr10y": 4.4,
       "us_kr_10y_diff": 0.4
@@ -7527,7 +7510,7 @@
       "us_rate": 3.75,
       "kr_rate": 3.0,
       "policy_diff": 0.75,
-      "nfci": -0.538,
+      "nfci": -0.536,
       "move": 76.74,
       "kr10y": 4.4,
       "us_kr_10y_diff": 0.43
@@ -7544,7 +7527,7 @@
       "us_rate": 3.75,
       "kr_rate": 3.0,
       "policy_diff": 0.75,
-      "nfci": -0.538,
+      "nfci": -0.536,
       "move": 82.09,
       "kr10y": 4.45,
       "us_kr_10y_diff": 0.5
@@ -7561,7 +7544,7 @@
       "us_rate": 3.75,
       "kr_rate": 3.0,
       "policy_diff": 0.75,
-      "nfci": -0.531,
+      "nfci": -0.528,
       "move": 82.21,
       "kr10y": 4.54,
       "us_kr_10y_diff": 0.42
@@ -7578,7 +7561,7 @@
       "us_rate": 3.75,
       "kr_rate": 3.0,
       "policy_diff": 0.75,
-      "nfci": -0.531,
+      "nfci": -0.528,
       "move": 83.9,
       "kr10y": 4.54,
       "us_kr_10y_diff": 0.43
@@ -7595,7 +7578,7 @@
       "us_rate": 3.75,
       "kr_rate": 3.0,
       "policy_diff": 0.75,
-      "nfci": -0.531,
+      "nfci": -0.528,
       "move": 83.71,
       "kr10y": 4.6,
       "us_kr_10y_diff": 0.4
@@ -7612,7 +7595,7 @@
       "us_rate": 3.75,
       "kr_rate": 3.0,
       "policy_diff": 0.75,
-      "nfci": -0.531,
+      "nfci": -0.528,
       "move": 80.73,
       "kr10y": 4.55,
       "us_kr_10y_diff": 0.46
@@ -7629,7 +7612,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.531,
+      "nfci": -0.528,
       "move": 76.22,
       "kr10y": 4.51,
       "us_kr_10y_diff": 0.43
@@ -7646,7 +7629,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.52,
+      "nfci": -0.518,
       "move": 80.64,
       "kr10y": 4.47,
       "us_kr_10y_diff": 0.54
@@ -7663,7 +7646,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.52,
+      "nfci": -0.518,
       "move": 81.2,
       "kr10y": 4.46,
       "us_kr_10y_diff": 0.5
@@ -7680,7 +7663,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.52,
+      "nfci": -0.518,
       "move": 78.56,
       "kr10y": 4.46,
       "us_kr_10y_diff": 0.5
@@ -7697,7 +7680,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.52,
+      "nfci": -0.518,
       "move": 95.45,
       "kr10y": 4.39,
       "us_kr_10y_diff": 0.72
@@ -7714,7 +7697,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.52,
+      "nfci": -0.518,
       "move": 104.58,
       "kr10y": 4.39,
       "us_kr_10y_diff": 0.79
@@ -7731,7 +7714,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.508,
+      "nfci": -0.506,
       "move": 96.0,
       "kr10y": 4.39,
       "us_kr_10y_diff": 0.78
@@ -7748,7 +7731,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.508,
+      "nfci": -0.506,
       "move": 101.82,
       "kr10y": 4.54,
       "us_kr_10y_diff": 0.7
@@ -7765,7 +7748,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.508,
+      "nfci": -0.506,
       "move": 106.6,
       "kr10y": 4.48,
       "us_kr_10y_diff": 0.78
@@ -7782,7 +7765,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.508,
+      "nfci": -0.506,
       "move": 110.45,
       "kr10y": 4.41,
       "us_kr_10y_diff": 0.88
@@ -7799,7 +7782,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.508,
+      "nfci": -0.506,
       "move": 108.13,
       "kr10y": 4.44,
       "us_kr_10y_diff": 0.8
@@ -7816,7 +7799,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.495,
+      "nfci": -0.493,
       "move": 107.29,
       "kr10y": 4.37,
       "us_kr_10y_diff": 0.92
@@ -7833,7 +7816,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.495,
+      "nfci": -0.493,
       "move": 113.6,
       "kr10y": 4.37,
       "us_kr_10y_diff": 0.94
@@ -7850,7 +7833,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.495,
+      "nfci": -0.493,
       "move": 105.2,
       "kr10y": 4.37,
       "us_kr_10y_diff": 0.9
@@ -7867,7 +7850,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.495,
+      "nfci": -0.493,
       "move": 102.56,
       "kr10y": 4.38,
       "us_kr_10y_diff": 0.9
@@ -7884,7 +7867,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.495,
+      "nfci": -0.493,
       "move": 100.7,
       "kr10y": 4.39,
       "us_kr_10y_diff": 0.83
@@ -7901,7 +7884,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.483,
+      "nfci": -0.481,
       "move": 98.47,
       "kr10y": 4.39,
       "us_kr_10y_diff": 0.85
@@ -7918,7 +7901,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.483,
+      "nfci": -0.481,
       "move": 98.47,
       "kr10y": 4.31,
       "us_kr_10y_diff": 0.93
@@ -7935,7 +7918,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.483,
+      "nfci": -0.481,
       "move": 101.09,
       "kr10y": 4.23,
       "us_kr_10y_diff": 0.98
@@ -7952,7 +7935,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.483,
+      "nfci": -0.481,
       "move": 99.06,
       "kr10y": 4.26,
       "us_kr_10y_diff": 0.93
@@ -7969,7 +7952,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.483,
+      "nfci": -0.481,
       "move": 102.49,
       "kr10y": 4.19,
       "us_kr_10y_diff": 0.91
@@ -7986,7 +7969,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.471,
+      "nfci": -0.469,
       "move": 101.1,
       "kr10y": 4.18,
       "us_kr_10y_diff": 0.91
@@ -8003,7 +7986,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.471,
+      "nfci": -0.469,
       "move": 101.3,
       "kr10y": 4.21,
       "us_kr_10y_diff": 0.95
@@ -8020,7 +8003,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.471,
+      "nfci": -0.469,
       "move": 101.7,
       "kr10y": 4.18,
       "us_kr_10y_diff": 0.94
@@ -8037,7 +8020,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.471,
+      "nfci": -0.469,
       "move": 95.94,
       "kr10y": 4.16,
       "us_kr_10y_diff": 0.97
@@ -8054,7 +8037,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.471,
+      "nfci": -0.469,
       "move": 106.84,
       "kr10y": 4.15,
       "us_kr_10y_diff": 0.81
@@ -8071,7 +8054,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.459,
+      "nfci": -0.456,
       "move": 103.31,
       "kr10y": 4.1,
       "us_kr_10y_diff": 0.9
@@ -8088,7 +8071,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.459,
+      "nfci": -0.456,
       "move": 102.19,
       "kr10y": 4.07,
       "us_kr_10y_diff": 0.93
@@ -8105,7 +8088,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.459,
+      "nfci": -0.456,
       "move": 97.87,
       "kr10y": 4.03,
       "us_kr_10y_diff": 0.96
@@ -8122,7 +8105,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.459,
+      "nfci": -0.456,
       "move": 94.55,
       "kr10y": 4.11,
       "us_kr_10y_diff": 0.94
@@ -8139,7 +8122,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.459,
+      "nfci": -0.456,
       "move": 93.54,
       "kr10y": 4.08,
       "us_kr_10y_diff": 0.9
@@ -8156,7 +8139,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.449,
+      "nfci": -0.445,
       "move": 100.2,
       "kr10y": 4.01,
       "us_kr_10y_diff": 0.93
@@ -8173,7 +8156,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.449,
+      "nfci": -0.445,
       "move": 100.36,
       "kr10y": 4.03,
       "us_kr_10y_diff": 0.88
@@ -8190,7 +8173,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.449,
+      "nfci": -0.445,
       "move": 99.97,
       "kr10y": 4.0,
       "us_kr_10y_diff": 0.95
@@ -8207,7 +8190,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.449,
+      "nfci": -0.445,
       "move": 93.88,
       "kr10y": 3.97,
       "us_kr_10y_diff": 0.93
@@ -8224,7 +8207,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.449,
+      "nfci": -0.445,
       "move": 97.92,
       "kr10y": 3.89,
       "us_kr_10y_diff": 0.95
@@ -8241,7 +8224,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.439,
+      "nfci": -0.436,
       "move": 92.77,
       "kr10y": 3.85,
       "us_kr_10y_diff": 1.01
@@ -8258,7 +8241,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.439,
+      "nfci": -0.436,
       "move": 85.98,
       "kr10y": 3.86,
       "us_kr_10y_diff": 1.02
@@ -8275,7 +8258,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.439,
+      "nfci": -0.436,
       "move": 92.43,
       "kr10y": 3.85,
       "us_kr_10y_diff": 1.13
@@ -8292,7 +8275,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.439,
+      "nfci": -0.436,
       "move": 92.43,
       "kr10y": 3.95,
       "us_kr_10y_diff": 1.03
@@ -8309,7 +8292,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.439,
+      "nfci": -0.436,
       "move": 98.43,
       "kr10y": 3.94,
       "us_kr_10y_diff": 1.16
@@ -8326,7 +8309,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.433,
+      "nfci": -0.429,
       "move": 98.79,
       "kr10y": 4.0,
       "us_kr_10y_diff": 1.15
@@ -8343,7 +8326,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.433,
+      "nfci": -0.429,
       "move": 101.28,
       "kr10y": 3.98,
       "us_kr_10y_diff": 1.14
@@ -8360,7 +8343,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.433,
+      "nfci": -0.429,
       "move": 101.88,
       "kr10y": 3.97,
       "us_kr_10y_diff": 1.13
@@ -8377,7 +8360,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.433,
+      "nfci": -0.429,
       "move": 98.15,
       "kr10y": 3.98,
       "us_kr_10y_diff": 1.1
@@ -8394,7 +8377,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.433,
+      "nfci": -0.429,
       "move": 96.04,
       "kr10y": 3.94,
       "us_kr_10y_diff": 1.1
@@ -8411,7 +8394,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.427,
+      "nfci": -0.424,
       "move": 106.31,
       "kr10y": 3.86,
       "us_kr_10y_diff": 1.06
@@ -8428,7 +8411,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.427,
+      "nfci": -0.424,
       "move": 100.91,
       "kr10y": 3.83,
       "us_kr_10y_diff": 1.09
@@ -8445,7 +8428,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.427,
+      "nfci": -0.424,
       "move": 98.84,
       "kr10y": 3.82,
       "us_kr_10y_diff": 1.09
@@ -8462,7 +8445,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.0,
       "policy_diff": 1.0,
-      "nfci": -0.427,
+      "nfci": -0.424,
       "move": 97.54,
       "kr10y": 3.76,
       "us_kr_10y_diff": 1.09
@@ -8479,7 +8462,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.25,
       "policy_diff": 0.75,
-      "nfci": -0.427,
+      "nfci": -0.424,
       "move": 97.54,
       "kr10y": 3.79,
       "us_kr_10y_diff": 1.06
@@ -8496,7 +8479,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.25,
       "policy_diff": 0.75,
-      "nfci": -0.426,
+      "nfci": -0.424,
       "move": 95.3,
       "kr10y": 3.83,
       "us_kr_10y_diff": 1.11
@@ -8513,7 +8496,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.25,
       "policy_diff": 0.75,
-      "nfci": -0.426,
+      "nfci": -0.424,
       "move": 94.37,
       "kr10y": 3.84,
       "us_kr_10y_diff": 1.09
@@ -8530,7 +8513,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.25,
       "policy_diff": 0.75,
-      "nfci": -0.426,
+      "nfci": -0.424,
       "move": 90.55,
       "kr10y": 3.86,
       "us_kr_10y_diff": 1.2
@@ -8547,7 +8530,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.25,
       "policy_diff": 0.75,
-      "nfci": -0.426,
+      "nfci": -0.424,
       "move": 89.43,
       "kr10y": 3.93,
       "us_kr_10y_diff": 1.14
@@ -8564,7 +8547,7 @@
       "us_rate": 4.0,
       "kr_rate": 3.25,
       "policy_diff": 0.75,
-      "nfci": -0.426,
+      "nfci": -0.424,
       "move": 92.72,
       "kr10y": 3.96,
       "us_kr_10y_diff": 1.12
@@ -8666,7 +8649,7 @@
       "us_rate": 4.25,
       "kr_rate": 3.25,
       "policy_diff": 1.0,
-      "nfci": -0.433,
+      "nfci": -0.436,
       "move": 87.59,
       "kr10y": 3.64,
       "us_kr_10y_diff": 1.24
@@ -8683,7 +8666,7 @@
       "us_rate": 4.25,
       "kr_rate": 3.25,
       "policy_diff": 1.0,
-      "nfci": -0.433,
+      "nfci": -0.436,
       "move": 92.36,
       "kr10y": 3.62,
       "us_kr_10y_diff": 1.24
@@ -8700,7 +8683,7 @@
       "us_rate": 4.25,
       "kr_rate": 3.25,
       "policy_diff": 1.0,
-      "nfci": -0.433,
+      "nfci": -0.436,
       "move": 92.6,
       "kr10y": 3.59,
       "us_kr_10y_diff": 1.25
@@ -8717,7 +8700,7 @@
       "us_rate": 4.25,
       "kr_rate": 3.25,
       "policy_diff": 1.0,
-      "nfci": -0.433,
+      "nfci": -0.436,
       "move": 86.56,
       "kr10y": 3.57,
       "us_kr_10y_diff": 1.33
@@ -8734,7 +8717,7 @@
       "us_rate": 4.25,
       "kr_rate": 3.25,
       "policy_diff": 1.0,
-      "nfci": -0.433,
+      "nfci": -0.436,
       "move": 87.84,
       "kr10y": 3.65,
       "us_kr_10y_diff": 1.35
@@ -8751,7 +8734,7 @@
       "us_rate": 4.25,
       "kr_rate": 3.25,
       "policy_diff": 1.0,
-      "nfci": -0.438,
+      "nfci": -0.445,
       "move": 87.04,
       "kr10y": 3.68,
       "us_kr_10y_diff": 1.3
@@ -8768,7 +8751,7 @@
       "us_rate": 4.25,
       "kr_rate": 3.25,
       "policy_diff": 1.0,
-      "nfci": -0.438,
+      "nfci": -0.445,
       "move": 86.93,
       "kr10y": 3.67,
       "us_kr_10y_diff": 1.35
@@ -8785,7 +8768,7 @@
       "us_rate": 4.25,
       "kr_rate": 3.25,
       "policy_diff": 1.0,
-      "nfci": -0.438,
+      "nfci": -0.445,
       "move": 86.89,
       "kr10y": 3.65,
       "us_kr_10y_diff": 1.37
@@ -8802,7 +8785,7 @@
       "us_rate": 4.25,
       "kr_rate": 3.25,
       "policy_diff": 1.0,
-      "nfci": -0.438,
+      "nfci": -0.445,
       "move": 85.05,
       "kr10y": 3.66,
       "us_kr_10y_diff": 1.37
@@ -8819,7 +8802,7 @@
       "us_rate": 4.25,
       "kr_rate": 3.25,
       "policy_diff": 1.0,
-      "nfci": -0.438,
+      "nfci": -0.445,
       "move": 82.73,
       "kr10y": 3.64,
       "us_kr_10y_diff": 1.4
@@ -8836,7 +8819,7 @@
       "us_rate": 4.25,
       "kr_rate": 3.25,
       "policy_diff": 1.0,
-      "nfci": -0.438,
+      "nfci": -0.458,
       "move": 82.73,
       "kr10y": 3.64,
       "us_kr_10y_diff": 1.4
@@ -8853,7 +8836,7 @@
       "us_rate": 4.25,
       "kr_rate": 3.25,
       "policy_diff": 1.0,
-      "nfci": -0.438,
+      "nfci": -0.458,
       "move": 88.69,
       "kr10y": 3.63,
       "us_kr_10y_diff": 1.41
@@ -8866,11 +8849,11 @@
       "spread": 0.19,
       "tips10": 2.87,
       "bei10": 2.18,
-      "hy_spread": 3.52,
+      "hy_spread": 3.51,
       "us_rate": 4.25,
       "kr_rate": 3.25,
       "policy_diff": 1.0,
-      "nfci": -0.438,
+      "nfci": -0.458,
       "move": 89.14,
       "kr10y": 3.69,
       "us_kr_10y_diff": 1.35
@@ -8883,12 +8866,12 @@
       "spread": 0.19,
       "tips10": 2.87,
       "bei10": 2.18,
-      "hy_spread": 3.52,
+      "hy_spread": 3.51,
       "us_rate": 4.25,
       "kr_rate": 3.25,
       "policy_diff": 1.0,
-      "nfci": -0.438,
-      "move": 89.14,
+      "nfci": -0.458,
+      "move": 89.71,
       "kr10y": 3.68,
       "us_kr_10y_diff": 1.36
     }
@@ -8936,11 +8919,6 @@
     }
   ],
   "kr_index": [
-    {
-      "date": "2024-12-30",
-      "kospi": 2399.49,
-      "kosdaq": 678.19
-    },
     {
       "date": "2025-01-02",
       "kospi": 2398.94,
@@ -11365,11 +11343,6 @@
       "date": "2026-12-29",
       "kospi": 5238.44,
       "kosdaq": 761.8
-    },
-    {
-      "date": "2026-12-30",
-      "kospi": 5177.8,
-      "kosdaq": 779.11
     }
   ]
 }
