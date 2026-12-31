@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_kst": "2026-12-31 21:51 KST",
+    "updated_kst": "2027-01-01 06:26 KST",
     "fred_ok": 8,
     "fred_total": 8,
     "fred_mode": "API",
@@ -9,14 +9,14 @@
   },
   "upcoming": [
     {
-      "time_kst": "12.31 22:30",
-      "name": "신규 실업수당 청구 (주간)",
-      "forecast": "190K"
-    },
-    {
       "time_kst": "01.06 00:00",
       "name": "ISM 제조업 PMI",
       "forecast": "55.0"
+    },
+    {
+      "time_kst": "01.07 22:30",
+      "name": "신규 실업수당 청구 (주간)",
+      "forecast": null
     },
     {
       "time_kst": "01.08 00:00",
@@ -126,16 +126,16 @@
       "code": "ICSA",
       "category": "고용",
       "cat_group": "labor",
-      "period": "w/o Dec. 19, 2026 (12-23)",
-      "prev_str": "181K",
+      "period": "w/o Dec. 26, 2026 (12-31)",
+      "prev_str": "182K",
       "cons_str": "190K",
-      "latest_str": "181K",
+      "latest_str": "188K",
       "surp_dir": "down",
-      "surp_text": "▼ -9K",
+      "surp_text": "▼ -2K",
       "surp_sub": "vs 예상",
-      "next_release": "12.31 (예상 190K)",
-      "latest_val": 181.0,
-      "prev_val": 181.0,
+      "next_release": "01.07",
+      "latest_val": 188.0,
+      "prev_val": 182.0,
       "cons_val": 190.0
     },
     {
