@@ -1,677 +1,1005 @@
+#!/usr/bin/env python3
 """
-Macro Research Center Generator -> Single Notion DB (Daily / Monthly / Quarterly / Yearly)
-- macro-dashboard 최신 정량 데이터(1D/5D/20D/60D/250D 변화폭) + 무료 Google News RSS 결합
-- 직전 Daily 리포트 메모리로 어제 대비 실제 변화 중심 작성 (반복 재탕 방지)
-- 노션 DB 1개에 '주기' (Daily / Monthly / Quarterly / Yearly) + '기간키' 기준으로 자동 Upsert
-- docs/data/macro_reports_archive.json 영구 누적 병행
+Institutional 5-Period Macro Research Center Engine (v3.0)
+- Integrates 6+1 modular macro theory playbooks (9 books) with dynamic & event-override routing
+- Collects live quantitative snapshots from macro-dashboard JSON/HTML artifacts
+- Collects strictly whitelisted Tier-1 official central bank RSS & global/KR financial news
+- Generates deep, non-repetitive reports for Daily / Weekly / Monthly / Quarterly / Yearly
+- Upserts structured properties & rich blocks into a single Notion Database
+- Maintains local archive (docs/data/macro_reports_archive.json) for memory & auditability
 """
 
+from __future__ import annotations
+
 import calendar
+import html as html_lib
 import json
 import os
 import re
+import sys
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
-from html.parser import HTMLParser
+from datetime import datetime, timedelta
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import requests
 
-KST = timezone(timedelta(hours=9))
-ARCHIVE_PATH = Path("docs/data/macro_reports_archive.json")
+KST = ZoneInfo("Asia/Seoul")
+ROOT = Path(".")
+PLAYBOOKS_DIR = ROOT / "playbooks"
+ARCHIVE_PATH = ROOT / "docs/data/macro_reports_archive.json"
 
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL_OVERRIDE = os.getenv("GEMINI_MODEL", "").strip()
-FORCE_ALL_PERIODS = os.getenv("FORCE_ALL_PERIODS", "0").strip() == "1"
-
-NOTION_API = "https://api.notion.com/v1"
+NOTION_API_BASE = "https://api.notion.com/v1"
 NOTION_VERSION = "2022-06-28"
-NOTION_TOKEN = os.getenv("NOTION_TOKEN", "").strip()
-RAW_DB_ID = os.getenv("NOTION_MACRO_REPORT_DB_ID", "").strip()
+
+GEMINI_MODELS = [
+    os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash",
+    "gemini-2.5-pro",
+    "gemini-2.0-flash",
+]
+
+ALL_PERIODS = ["Daily", "Weekly", "Monthly", "Quarterly", "Yearly"]
+
+# Playbook registry
+PLAYBOOK_FILES = {
+    "00": ("00_desk_protocol_and_fallacies.md", "00 데스크 프로토콜"),
+    "01": ("01_macro_indicators_and_surprises.md", "01 지표·서프라이즈"),
+    "02": ("02_fed_plumbing_and_monetary.md", "02 연준배관·통화"),
+    "03": ("03_risk_premia_and_regimes.md", "03 4사분면·방패"),
+    "04": ("04_intermarket_and_sectors.md", "04 인터마켓·섹터"),
+    "05": ("05_credit_and_big_debt_cycles.md", "05 신용·부채사이클"),
+    "06": ("06_volatility_vrp_and_throttle.md", "06 변동성·스로틀"),
+}
+
+PERIOD_BASE_MODULES = {
+    "Daily": ["00", "01", "02", "06"],
+    "Weekly": ["00", "01", "04", "06"],
+    "Monthly": ["00", "03", "04", "05"],
+    "Quarterly": ["00", "02", "03", "05"],
+    "Yearly": ["00", "03", "05"],
+}
+
+# Tier-1 authoritative news whitelist
+TIER1_OFFICIAL_FEEDS = [
+    ("Federal Reserve (Press)", "https://www.federalreserve.gov/feeds/press_all.xml", 4),
+    ("Federal Reserve (Speeches)", "https://www.federalreserve.gov/feeds/speeches.xml", 3),
+    ("NY Fed", "https://www.newyorkfed.org/rss/newsevents.xml", 3),
+]
+
+TIER1_GNEWS_QUERIES = [
+    (
+        "Global Tier-1 (Fed/Rates/Macro)",
+        '("Federal Reserve" OR FOMC OR Treasury OR inflation OR payrolls OR CPI OR PCE) '
+        '(site:reuters.com OR site:bloomberg.com OR site:wsj.com OR site:ft.com OR site:cnbc.com OR site:economist.com)',
+        "en-US",
+        "US",
+        "US:en",
+        8,
+    ),
+    (
+        "Global Tier-1 (Markets/Credit/FX)",
+        '("Treasury yields" OR "credit spreads" OR VIX OR dollar OR crude OR copper OR "yield curve") '
+        '(site:reuters.com OR site:bloomberg.com OR site:wsj.com OR site:ft.com OR site:cnbc.com)',
+        "en-US",
+        "US",
+        "US:en",
+        6,
+    ),
+    (
+        "Official US Treasury / BOK",
+        '(site:home.treasury.gov OR site:bok.or.kr) (Treasury OR auction OR 기준금리 OR 금융안정 OR 물가 OR 환율)',
+        "ko",
+        "KR",
+        "KR:ko",
+        4,
+    ),
+    (
+        "Korea Tier-1 (Macro/FX/KOSPI)",
+        '(연준 OR FOMC OR 미국채 OR 환율 OR 코스피 OR 한국은행 OR 수출 OR 물가) '
+        '(site:yna.co.kr OR site:einfomax.co.kr OR site:hankyung.com OR site:mk.co.kr OR site:sedaily.com)',
+        "ko",
+        "KR",
+        "KR:ko",
+        8,
+    ),
+]
+
+ALLOWED_PUBLISHER_KEYWORDS = [
+    "federal reserve",
+    "ny fed",
+    "new york fed",
+    "treasury",
+    "reuters",
+    "bloomberg",
+    "wall street journal",
+    "wsj",
+    "financial times",
+    "ft.com",
+    "cnbc",
+    "economist",
+    "연합뉴스",
+    "연합인포맥스",
+    "한국경제",
+    "매일경제",
+    "서울경제",
+    "한국은행",
+    "bok",
+]
+
+SESSION = requests.Session()
+SESSION.headers.update(
+    {
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+        )
+    }
+)
 
 
-def normalize_notion_db_id(raw: str) -> str:
-    text = raw.strip().split("?")[0]
-    cleaned = text.replace("-", "")
-    matches = re.findall(r"[0-9a-fA-F]{32}", cleaned)
-    return matches[-1] if matches else raw.strip()
+# ---------------------------------------------------------------------------
+# 1. Utilities & Sanitizer
+# ---------------------------------------------------------------------------
+def extract_notion_uuid(raw: str) -> str:
+    raw = (raw or "").strip()
+    if not raw:
+        return ""
+    m = re.search(
+        r"([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})",
+        raw,
+    )
+    if m:
+        return m.group(1).lower()
+    # Extract 32-hex ID from URL path (before ?v=...)
+    path_part = raw.split("?")[0]
+    m32 = re.findall(r"([0-9a-fA-F]{32})", path_part)
+    if not m32:
+        m32 = re.findall(r"([0-9a-fA-F]{32})", raw)
+    if m32:
+        h = m32[-1].lower()
+        return f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:]}"
+    return raw
 
 
-DB_ID = normalize_notion_db_id(RAW_DB_ID)
+def compact_json_obj(obj: Any, max_list: int = 8, max_str: int = 400, depth: int = 0) -> Any:
+    """Compact large dashboard JSON payloads while preserving recent tail values & summaries."""
+    if depth > 6:
+        return "..."
+    if isinstance(obj, dict):
+        out = {}
+        for k, v in obj.items():
+            if k in ("html", "svg", "chart_config"):
+                continue
+            out[k] = compact_json_obj(v, max_list=max_list, max_str=max_str, depth=depth + 1)
+        return out
+    if isinstance(obj, list):
+        if len(obj) > max_list:
+            # Keep tail for time-series arrays (most recent observations + 20d/60d anchor if numeric)
+            if len(obj) >= 60 and all(isinstance(x, (int, float, type(None))) for x in obj[-10:]):
+                return {
+                    "_len": len(obj),
+                    "_t60": obj[-60],
+                    "_t20": obj[-20],
+                    "_t5": obj[-5],
+                    "_tail": obj[-5:],
+                }
+            if len(obj) >= 20 and all(isinstance(x, str) for x in obj[-5:]):
+                return {
+                    "_len": len(obj),
+                    "_first": obj[0],
+                    "_t20": obj[-20],
+                    "_tail": obj[-5:],
+                }
+            return [compact_json_obj(x, max_list=max_list, max_str=max_str, depth=depth + 1) for x in obj[-max_list:]]
+        return [compact_json_obj(x, max_list=max_list, max_str=max_str, depth=depth + 1) for x in obj]
+    if isinstance(obj, str):
+        return obj[:max_str] + ("..." if len(obj) > max_str else "")
+    return obj
 
 
-def notion_headers() -> dict[str, str]:
+def sanitize_text(text: str) -> str:
+    """Remove prompt artifacts, raw snake_case variable tags, and awkward Korean phrasing."""
+    if not text:
+        return ""
+    s = str(text)
+    # Remove prompt length hints like (2문장), (2~3문장), (약 3줄)
+    s = re.sub(r"\(\s*\d+\s*(?:[~–-]\s*\d+)?\s*(?:문장|줄|단어|자)\s*\)", "", s)
+    # Remove accidental citation tags [cite: ...]
+    s = re.sub(r"\s*\[cite:[^\]]+\]", "", s)
+    # Remove raw internal code keys in parentheses e.g. (cyc_def_spread), (kr_vrp_pct)
+    s = re.sub(r"\s*\([a-z]+_[a-z0-9_]+\)", "", s)
+    # Fix common translation artifacts
+    replacements = {
+        "국산 변동성": "국내 변동성",
+        "실효 변동성": "실현 변동성",
+        "실효변동성": "실현변동성",
+        "전통적(traditional)": "전통적",
+        "방어적(defensive)": "방어적",
+    }
+    for old, new in replacements.items():
+        s = s.replace(old, new)
+    s = re.sub(r"[ \t]{2,}", " ", s)
+    return s.strip()
+
+
+def to_float(val: Any) -> float | None:
+    if val is None or isinstance(val, bool):
+        return None
+    if isinstance(val, (int, float)):
+        return float(val)
+    m = re.search(r"[-+]?\d+(?:\.\d+)?", str(val).replace(",", ""))
+    return float(m.group(0)) if m else None
+
+
+# ---------------------------------------------------------------------------
+# 2. Dashboard Snapshot Collector & Stress Signal Extractor
+# ---------------------------------------------------------------------------
+def extract_html_summary(path: Path) -> dict[str, Any]:
+    raw = path.read_text(encoding="utf-8", errors="ignore")
+    result: dict[str, Any] = {}
+
+    # 1) Try to grab embedded JS JSON constants (const DATA = {...}; const RAW = {...};)
+    for var_name in ("DATA", "RAW", "PAYLOAD", "BRIEF_DATA", "SECTOR_DATA", "CALENDAR_DATA"):
+        m = re.search(rf"const\s+{var_name}\s*=\s*(\{{.*?\}}|\[.*?\]);", raw, flags=re.S)
+        if m:
+            try:
+                parsed = json.loads(m.group(1))
+                result[f"js_{var_name.lower()}"] = compact_json_obj(parsed, max_list=12)
+                break
+            except Exception:
+                pass
+
+    # 2) Strip scripts/styles and extract clean visible text lines
+    cleaned = re.sub(r"<script\b[^>]*>.*?</script>", " ", raw, flags=re.S | re.I)
+    cleaned = re.sub(r"<style\b[^>]*>.*?</style>", " ", cleaned, flags=re.S | re.I)
+    cleaned = re.sub(r"<[^>]+>", "\n", cleaned)
+    cleaned = html_lib.unescape(cleaned)
+    lines = [re.sub(r"\s+", " ", ln).strip() for ln in cleaned.splitlines()]
+    lines = [ln for ln in lines if ln and len(ln) > 1]
+    result["visible_text"] = "\n".join(lines[:90])[:2800]
+    return result
+
+
+def collect_dashboard_snapshot() -> tuple[dict[str, Any], dict[str, Any]]:
+    json_sources = {
+        "macro_data": ROOT / "macro_data.json",
+        "institutional_macro": ROOT / "docs/data/institutional_macro.json",
+        "fedwatch": ROOT / "fedwatch_latest.json",
+        "macro_tracker": ROOT / "macro_tracker_latest.json",
+        "fx_commodities": ROOT / "docs/data/fx_commodities.json",
+        "cot_positioning": ROOT / "docs/data/cot_positioning.json",
+    }
+    html_sources = {
+        "next_session_brief": ROOT / "docs/next_session_brief.html",
+        "volatility_regime": ROOT / "docs/volatility_regime.html",
+        "kr_volatility": ROOT / "docs/kr_volatility.html",
+        "sector_rs": ROOT / "docs/sector_rs.html",
+        "derivatives_calendar": ROOT / "docs/derivatives_calendar.html",
+    }
+
+    snapshot: dict[str, Any] = {"json": {}, "html": {}}
+    loaded_json = 0
+    loaded_html = 0
+
+    for key, path in json_sources.items():
+        if path.exists():
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                snapshot["json"][key] = compact_json_obj(data, max_list=10)
+                loaded_json += 1
+            except Exception as exc:
+                snapshot["json"][key] = {"_error": str(exc)[:120]}
+
+    for key, path in html_sources.items():
+        if path.exists():
+            try:
+                snapshot["html"][key] = extract_html_summary(path)
+                loaded_html += 1
+            except Exception as exc:
+                snapshot["html"][key] = {"_error": str(exc)[:120]}
+
+    signals = extract_stress_signals(snapshot)
+    print(f"[COLLECT] JSON {loaded_json}종 | HTML 위젯 {loaded_html}종 로드 완료 | signals={signals}")
+    return snapshot, signals
+
+
+def deep_find_number(obj: Any, key_patterns: list[str]) -> float | None:
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            kl = k.lower()
+            if any(p in kl for p in key_patterns):
+                if isinstance(v, (int, float)):
+                    return float(v)
+                if isinstance(v, dict):
+                    for subk in ("val", "value", "latest", "current"):
+                        if subk in v and isinstance(v[subk], (int, float)):
+                            return float(v[subk])
+            res = deep_find_number(v, key_patterns)
+            if res is not None:
+                return res
+    elif isinstance(obj, list):
+        for item in obj[-5:]:
+            res = deep_find_number(item, key_patterns)
+            if res is not None:
+                return res
+    return None
+
+
+def extract_stress_signals(snapshot: dict[str, Any]) -> dict[str, Any]:
+    """Extract quantitative triggers for Event-Override Playbook Routing."""
+    signals: dict[str, Any] = {
+        "hy_oas": None,
+        "sofr_iorb_bp": None,
+        "ivts": None,
+        "vix": None,
+        "vkospi": None,
+        "kr_vrp": None,
+        "spy_tlt_corr": None,
+        "murphy_top_alarm": False,
+    }
+
+    md = snapshot["json"].get("macro_data", {})
+    im = snapshot["json"].get("institutional_macro", {})
+    vol_html = snapshot["html"].get("volatility_regime", {})
+    kr_html = snapshot["html"].get("kr_volatility", {})
+    sec_html = snapshot["html"].get("sector_rs", {})
+
+    signals["hy_oas"] = deep_find_number(md, ["hy_oas", "bamlh0a0hym2", "high_yield", "hy_spread"])
+    signals["sofr_iorb_bp"] = deep_find_number(im, ["sofr_iorb", "sofr_minus_iorb"])
+    signals["spy_tlt_corr"] = deep_find_number(im, ["spy_tlt", "stock_bond_corr"])
+    signals["ivts"] = deep_find_number(vol_html, ["ivts", "vix_ratio", "vix_vix3m"])
+    signals["vix"] = deep_find_number(vol_html, ["vix_latest", "vix"])
+    signals["vkospi"] = deep_find_number(kr_html, ["vkospi"])
+    signals["kr_vrp"] = deep_find_number(kr_html, ["kr_vrp", "vrp"])
+
+    # Text regex fallbacks for HTML widgets
+    vol_txt = vol_html.get("visible_text", "")
+    if signals["ivts"] is None:
+        m = re.search(r"VIX\s*/\s*VIX3M[^0-9]*([0-9]+\.[0-9]+)", vol_txt, re.I)
+        if m:
+            signals["ivts"] = float(m.group(1))
+    kr_txt = kr_html.get("visible_text", "")
+    if signals["kr_vrp"] is None:
+        m = re.search(r"KR\s*VRP[^-+0-9]*([-+]?[0-9]+\.[0-9]+)", kr_txt, re.I)
+        if m:
+            signals["kr_vrp"] = float(m.group(1))
+
+    # Murphy Top Alarm: XLE (Energy) & XLP (Consumer Staples) both in TOP 3
+    sec_txt = json.dumps(sec_html, ensure_ascii=False)
+    m_top = re.search(r"(?:강세\s*TOP\s*3|TOP\s*3)(.{0,240})", sec_txt, re.I | re.S)
+    if m_top:
+        top_chunk = m_top.group(1).upper()
+        has_energy = ("XLE" in top_chunk) or ("에너지" in top_chunk)
+        has_staples = ("XLP" in top_chunk) or ("필수소비재" in top_chunk)
+        signals["murphy_top_alarm"] = bool(has_energy and has_staples)
+
+    return signals
+
+
+# ---------------------------------------------------------------------------
+# 3. 6+1 Modular Playbook Dynamic Router
+# ---------------------------------------------------------------------------
+def load_routed_playbooks(period: str, signals: dict[str, Any]) -> tuple[str, list[str], list[str]]:
+    selected = list(PERIOD_BASE_MODULES.get(period, ["00", "01", "02", "06"]))
+    overrides: list[str] = []
+
+    hy = signals.get("hy_oas")
+    sofr_bp = signals.get("sofr_iorb_bp")
+    ivts = signals.get("ivts")
+    vix = signals.get("vix")
+    kr_vrp = signals.get("kr_vrp")
+
+    # Event Override 1: Credit / Plumbing Stress
+    if (hy is not None and hy >= 4.0) or (sofr_bp is not None and sofr_bp >= 10.0):
+        for mod in ("03", "05"):
+            if mod not in selected:
+                selected.append(mod)
+        overrides.append(f"CREDIT/PLUMBING_STRESS(HY={hy}, SOFR-IORB={sofr_bp}bp)")
+
+    # Event Override 2: Murphy Top Alarm (XLE + XLP co-leading)
+    if signals.get("murphy_top_alarm"):
+        if "04" not in selected:
+            selected.append("04")
+        overrides.append("MURPHY_TOP_ALARM(XLE+XLP)")
+
+    # Event Override 3: Volatility / KR VRP Stress
+    if (
+        (ivts is not None and ivts >= 0.95)
+        or (vix is not None and vix >= 25.0)
+        or (kr_vrp is not None and kr_vrp < 0)
+    ):
+        if "06" not in selected:
+            selected.append("06")
+        overrides.append(f"VOL_STRESS(IVTS={ivts}, VIX={vix}, KR_VRP={kr_vrp})")
+
+    selected = sorted(set(selected))
+    chunks = []
+    module_labels = []
+
+    for key in selected:
+        fname, label = PLAYBOOK_FILES[key]
+        fpath = PLAYBOOKS_DIR / fname
+        if fpath.exists():
+            txt = fpath.read_text(encoding="utf-8").strip()
+            chunks.append(f"=== PLAYBOOK MODULE [{label}] ({fname}) ===\n{txt}")
+            if key != "00":
+                module_labels.append(label)
+        else:
+            print(f"[WARN] Playbook file missing: {fpath}")
+
+    # Backward fallback to legacy single file if playbooks/ wasn't found
+    if not chunks and (ROOT / "macro_theory_playbook.md").exists():
+        chunks.append((ROOT / "macro_theory_playbook.md").read_text(encoding="utf-8").strip())
+        module_labels.append("01 지표·서프라이즈")
+
+    combined = "\n\n".join(chunks)
+    print(f"[PLAYBOOK] period={period} | modules={selected} | overrides={overrides or 'none'} | chars={len(combined)}")
+    return combined, module_labels, overrides
+
+
+# ---------------------------------------------------------------------------
+# 4. Tier-1 Authoritative News Collector (Official RSS + Whitelist Filter)
+# ---------------------------------------------------------------------------
+def parse_rss_date(raw_date: str) -> str:
+    if not raw_date:
+        return ""
+    try:
+        dt = parsedate_to_datetime(raw_date)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=KST)
+        return dt.astimezone(KST).strftime("%Y-%m-%d")
+    except Exception:
+        m = re.search(r"(\d{4}-\d{2}-\d{2})", raw_date)
+        return m.group(1) if m else raw_date[:16]
+
+
+def fetch_rss_xml(url: str, timeout: int = 12) -> list[dict[str, str]]:
+    items: list[dict[str, str]] = []
+    try:
+        resp = SESSION.get(url, timeout=timeout)
+        if resp.status_code != 200:
+            return items
+        root = ET.fromstring(resp.content)
+        # RSS 2.0 <item> or Atom <entry>
+        entries = root.findall(".//item")
+        if not entries:
+            entries = root.findall(".//{http://www.w3.org/2005/Atom}entry")
+        for el in entries:
+            title = (
+                el.findtext("title")
+                or el.findtext("{http://www.w3.org/2005/Atom}title")
+                or ""
+            ).strip()
+            link = (
+                el.findtext("link")
+                or el.findtext("{http://www.w3.org/2005/Atom}id")
+                or ""
+            ).strip()
+            pub = (
+                el.findtext("pubDate")
+                or el.findtext("{http://www.w3.org/2005/Atom}updated")
+                or el.findtext("dc:date")
+                or ""
+            ).strip()
+            source_el = el.find("source")
+            source_name = source_el.text.strip() if (source_el is not None and source_el.text) else ""
+            if title:
+                items.append(
+                    {
+                        "title": html_lib.unescape(re.sub(r"\s+", " ", title)),
+                        "source": source_name,
+                        "date": parse_rss_date(pub),
+                        "link": link,
+                    }
+                )
+    except Exception:
+        pass
+    return items
+
+
+def fetch_tier1_news(lookback_days: int = 7) -> list[dict[str, str]]:
+    now_kst = datetime.now(KST)
+    cutoff_str = (now_kst - timedelta(days=lookback_days)).strftime("%Y-%m-%d")
+    collected: list[dict[str, str]] = []
+    seen_titles: set[str] = set()
+
+    def add_item(item: dict[str, str], default_source: str, tier: str, enforce_whitelist: bool = False) -> None:
+        title = item["title"]
+        src = item.get("source") or default_source
+        # Split Google News "Headline - Publisher" suffix if present
+        if " - " in title and not item.get("source"):
+            parts = title.rsplit(" - ", 1)
+            if len(parts[1]) <= 40:
+                title, src = parts[0].strip(), parts[1].strip()
+        elif " - " in title and src and title.endswith(f" - {src}"):
+            title = title[: -(len(src) + 3)].strip()
+
+        if enforce_whitelist:
+            check_str = f"{src} {item.get('link', '')}".lower()
+            if not any(kw in check_str for kw in ALLOWED_PUBLISHER_KEYWORDS):
+                return
+
+        dt = item.get("date", "")
+        if dt and re.match(r"^\d{4}-\d{2}-\d{2}$", dt) and dt < cutoff_str:
+            return
+
+        norm_key = re.sub(r"[^a-z0-9가-힣]", "", title.lower())[:50]
+        if not norm_key or norm_key in seen_titles:
+            return
+        seen_titles.add(norm_key)
+        collected.append(
+            {
+                "tier": tier,
+                "source": src,
+                "date": dt or now_kst.strftime("%Y-%m-%d"),
+                "title": title,
+                "link": item.get("link", ""),
+            }
+        )
+
+    # 1) Official Central Bank RSS
+    for label, url, limit in TIER1_OFFICIAL_FEEDS:
+        rows = fetch_rss_xml(url)
+        for row in rows[:limit]:
+            add_item(row, label, "Official", enforce_whitelist=False)
+
+    # 2) Strict Whitelisted Google News RSS
+    when_tag = f"when:{min(lookback_days, 30)}d"
+    for label, query, hl, gl, ceid, limit in TIER1_GNEWS_QUERIES:
+        q_encoded = urllib.parse.quote(f"{query} {when_tag}")
+        url = f"https://news.google.com/rss/search?q={q_encoded}&hl={hl}&gl={gl}&ceid={ceid}"
+        rows = fetch_rss_xml(url)
+        added = 0
+        for row in rows:
+            before = len(collected)
+            add_item(row, label, "Tier-1", enforce_whitelist=True)
+            if len(collected) > before:
+                added += 1
+            if added >= limit:
+                break
+
+    # Sort newest first, keeping Official feeds near top
+    collected.sort(key=lambda x: (x["date"], 1 if x["tier"] == "Official" else 0), reverse=True)
+    result = collected[:22]
+    print(f"[NEWS] Tier-1 공신력 뉴스 {len(result)}건 수집 완료 (lookback={lookback_days}d)")
+    return result
+
+
+# ---------------------------------------------------------------------------
+# 5. Archive & 5-Period Scheduling Logic
+# ---------------------------------------------------------------------------
+def load_archive() -> dict[str, Any]:
+    if ARCHIVE_PATH.exists():
+        try:
+            data = json.loads(ARCHIVE_PATH.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+        except Exception:
+            pass
+    return {"updated_kst": "", "reports": []}
+
+
+def save_archive(archive: dict[str, Any]) -> None:
+    ARCHIVE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    archive["updated_kst"] = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    # Keep up to 180 recent entries
+    archive["reports"] = archive.get("reports", [])[:180]
+    ARCHIVE_PATH.write_text(json.dumps(archive, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def get_period_key(period: str, now_kst: datetime) -> str:
+    if period == "Daily":
+        return now_kst.strftime("%Y-%m-%d")
+    if period == "Weekly":
+        iso_year, iso_week, _ = now_kst.isocalendar()
+        return f"{iso_year}-W{iso_week:02d}"
+    if period == "Monthly":
+        # If day 1..3 of month, summarize the just-finished prior month unless month-end
+        if now_kst.day <= 3:
+            prev = now_kst.replace(day=1) - timedelta(days=1)
+            return prev.strftime("%Y-%m")
+        return now_kst.strftime("%Y-%m")
+    if period == "Quarterly":
+        ref = now_kst
+        if now_kst.month in (1, 4, 7, 10) and now_kst.day <= 5:
+            ref = now_kst.replace(day=1) - timedelta(days=1)
+        q = (ref.month - 1) // 3 + 1
+        return f"{ref.year}-Q{q}"
+    if period == "Yearly":
+        if now_kst.month == 1 and now_kst.day <= 7:
+            return str(now_kst.year - 1)
+        return str(now_kst.year)
+    return now_kst.strftime("%Y-%m-%d")
+
+
+def archive_has_key(archive: dict[str, Any], period: str, period_key: str) -> bool:
+    for r in archive.get("reports", []):
+        if r.get("period") == period and r.get("period_key") == period_key:
+            return True
+    return False
+
+
+def get_previous_report_memory(archive: dict[str, Any], period: str, current_key: str) -> str:
+    for r in archive.get("reports", []):
+        if r.get("period") == period and r.get("period_key") != current_key:
+            title = r.get("title", "")
+            summary = r.get("summary", "")
+            quad = r.get("quadrant", "")
+            throttle = r.get("throttle", "")
+            return (
+                f"[직전 {period} 리포트 ({r.get('period_key', '')})]\n"
+                f"- 제목: {title}\n"
+                f"- 판정: 4사분면={quad} | 위성 스로틀={throttle}\n"
+                f"- 핵심 요약: {summary}\n"
+                "※ 위 직전 리포트에서 이미 설명한 배경·기조는 1줄('기존 기조 유지')로 압축하고, "
+                "직전 발행 이후 새로 변한 수치(Δ)와 신규 촉매만 집중 분석하라."
+            )
+    return "직전 동일 주기 리포트 없음(최초 발행)."
+
+
+def determine_target_periods(now_kst: datetime, archive: dict[str, Any]) -> list[str]:
+    force_all = os.getenv("FORCE_ALL_PERIODS", "").strip().lower() in ("1", "true", "yes", "all")
+    explicit = os.getenv("REPORT_PERIODS", "").strip()
+
+    if force_all or explicit.lower() == "all":
+        return list(ALL_PERIODS)
+
+    if explicit and explicit.lower() != "auto":
+        chosen = [p.strip() for p in explicit.split(",") if p.strip() in ALL_PERIODS]
+        if chosen:
+            return chosen
+
+    targets: list[str] = []
+    wd = now_kst.weekday()  # 0=Mon .. 6=Sun
+
+    # 1) Daily vs Weekly (Monday 07:30 KST -> Weekly to avoid repeating Saturday close)
+    if wd == 0:
+        targets.append("Weekly")
+    else:
+        targets.append("Daily")
+
+    # 2) Monthly: last 2 days of month OR days 1..3 if prior month not yet archived
+    last_day = calendar.monthrange(now_kst.year, now_kst.month)[1]
+    m_key = get_period_key("Monthly", now_kst)
+    if now_kst.day >= last_day - 1 or (now_kst.day <= 3 and not archive_has_key(archive, "Monthly", m_key)):
+        targets.append("Monthly")
+
+    # 3) Quarterly: last 2 days of Mar/Jun/Sep/Dec OR first 5 days of Jan/Apr/Jul/Oct if missing
+    q_key = get_period_key("Quarterly", now_kst)
+    if (now_kst.month in (3, 6, 9, 12) and now_kst.day >= last_day - 1) or (
+        now_kst.month in (1, 4, 7, 10) and now_kst.day <= 5 and not archive_has_key(archive, "Quarterly", q_key)
+    ):
+        targets.append("Quarterly")
+
+    # 4) Yearly: Dec 30-31 OR Jan 1-7 if missing
+    y_key = get_period_key("Yearly", now_kst)
+    if (now_kst.month == 12 and now_kst.day >= 30) or (
+        now_kst.month == 1 and now_kst.day <= 7 and not archive_has_key(archive, "Yearly", y_key)
+    ):
+        targets.append("Yearly")
+
+    return targets
+
+
+# ---------------------------------------------------------------------------
+# 6. Period-Specific Institutional Prompts & Gemini API Call
+# ---------------------------------------------------------------------------
+PERIOD_SECTION_BLUEPRINTS = {
+    "Daily": {
+        "lookback_days": 4,
+        "role": "기관 매크로 데스크 데일리 브리프 (지난 24시간 1D 변화 Δ · 신규 촉매 · 자금배관 · 위성 스로틀)",
+        "sections": [
+            "1. 어제 대비 달라진 점 (1D Δ 핵심 3대 변화 & 당일 Tier-1 촉매)",
+            "2. 거시·연준 배관·금리 (11대 지표 서프라이즈 · SOFR−IORB/순유동성 · 커브 20D 추세 vs 1D 변동)",
+            "3. 환율·원자재·섹터 전이 (DXY·USD/KRW 환노출 영향 · 구리/금·WTI 노이즈 필터 · 섹터 상대강도)",
+            "4. 변동성·파생 수급 & 위성 리스크 스로틀 (VIX/IVTS/VRP · VKOSPI 한국 고유 스트레스 · 코어 격리 vs 위성 100/50/0%)",
+            "5. 다음 거래일 체크포인트 & 반증 조건 (Falsification Triggers)",
+        ],
+    },
+    "Weekly": {
+        "lookback_days": 9,
+        "role": "기관 매크로 데스크 위클리 리뷰 & 차주 프리뷰 (5거래일 결산 · 교차자산/섹터 승패 · 차주 핵심 일정 양방향 시나리오)",
+        "sections": [
+            "1. 주간 핵심 스토리 & 5거래일 자산군 성적표 (채권·주식·달러·원자재·한국장)",
+            "2. 인터마켓 & 11개 섹터 로테이션 판독 (Murphy 5단계 · XLY/XLP · RSP/SPY 시장 폭 · 천장 경보 점검)",
+            "3. 주간 거시 서프라이즈 · 연준 금리 경로(FedWatch) & 변동성/파생(COT·IVTS·VRP)",
+            "4. 차주 핵심 거시·파생 일정 및 양방향 시나리오 (상회 Hot vs 하회 Cold 시 금리·주식·달러 반응)",
+            "5. 주간 포트폴리오 거버넌스 (코어 격리 유지 · 위성 스로틀 및 반증 조건)",
+        ],
+    },
+    "Monthly": {
+        "lookback_days": 30,
+        "role": "기관 매크로 데스크 먼슬리 전략 리포트 (20D 4사분면 궤적 · SPY-TLT 채권방패 · 신용 캘리브레이션 · 코어 월말 리밸런싱 해설)",
+        "sections": [
+            "1. 월간 거시 4사분면 궤적 & 레짐 판정 (Growth × Inflation 20D 이동 경로 · Ilmanen 프레임)",
+            "2. 채권 방패(SPY–TLT 60D 상관) · 수익률 곡선(ACM 텀 프리미엄) · 연준 배관 종합",
+            "3. 신용 사이클 & 시장 온도계 (Howard Marks 체크리스트 · HY OAS 분해 · NFCI · 공격성 vs 방어성 캘리브레이션)",
+            "4. 인터마켓 · 글로벌/한국 전이 & 3개월 섹터 리더십 전환 여부",
+            "5. 월말 코어 리밸런싱(TAA/Macro/CTA) 정합성 해설 · 위성 스로틀 & 월간 반증 조건",
+        ],
+    },
+    "Quarterly": {
+        "lookback_days": 30,
+        "role": "기관 매크로 데스크 분기 전략 리포트 (60D 레짐 전환 평가 · 기대수익률 빌딩블록 · 통화정책/R* · 차분기 Top 3 리스크)",
+        "sections": [
+            "1. 분기 거시 레짐 결산 & 구조적 상관관계 변화 (Old Normal vs New Normal · 60D 궤적)",
+            "2. 통화정책 시퀀싱 · 중립금리(R*) · 연준 대차대조표(QE/QT Stock View) 심층 평가",
+            "3. 자산군 기대수익률 3대 빌딩블록 (Carry + 현금흐름 성장 + 밸류에이션) & 신용 OAS 누수 점검",
+            "4. 장기 부채 사이클(Dalio) & 신용 창구(Marks) 분기 좌표 점검",
+            "5. 차분기 핵심 꼬리 위험(Tail Risks) Top 3 · 포트폴리오 방어력 점검 & 분기 반증 조건",
+        ],
+    },
+    "Yearly": {
+        "lookback_days": 30,
+        "role": "기관 매크로 데스크 연간 총결산 & 내년 전망 (장기 부채 대사이클 좌표 · 저기대수익률 환경 대응 · 내년 3대 시나리오)",
+        "sections": [
+            "1. 연간 거시 결산: 성장·물가·통화·자산군 대차대조표",
+            "2. 레이 달리오 장기 부채 대사이클 7단계 좌표 & MP1/MP2/MP3 정책 조합 평가 (명목성장 vs 명목금리)",
+            "3. 안티 일마넨 장기 기대수익률(3D 큐브) 및 60/40 vs 리스크패리티/CTA 구조적 우위 점검",
+            "4. 하워드 막스 마켓 사이클 대좌표 & 내년 3대 시나리오(Base / Bull / Bear 확률 및 자산 반응)",
+            "5. 내년 코어·위성 포트폴리오 구조 원칙 & 연간 핵심 반증 조건",
+        ],
+    },
+}
+
+
+def build_prompt(
+    period: str,
+    period_key: str,
+    now_kst: datetime,
+    playbook_text: str,
+    overrides: list[str],
+    snapshot: dict[str, Any],
+    news_items: list[dict[str, str]],
+    prev_memory: str,
+) -> str:
+    bp = PERIOD_SECTION_BLUEPRINTS[period]
+    news_lines = "\n".join(
+        f"- [{n['tier']} | {n['source']} | {n['date']}] {n['title']}" for n in news_items
+    ) or "- 수집된 신규 Tier-1 뉴스 없음 (대시보드 정량 수치 중심으로 분석)"
+
+    snapshot_str = json.dumps(snapshot, ensure_ascii=False)
+    if len(snapshot_str) > 26000:
+        snapshot_str = snapshot_str[:26000] + "\n... [truncated]"
+
+    sections_spec = "\n".join(f"  - {s}" for s in bp["sections"])
+
+    return f"""당신은 월가 탑티어 글로벌 매크로 헤지펀드의 시니어 전략가이자, 투자자의 개인 퀀트 포트폴리오(코어: TAA v2.2 + Macro v1.1 + DBMF/CTA / 위성: SEC Innovation · Bottleneck · KR SmallMid VQI)를 총괄하는 리서치 헤드다.
+
+[발행 정보]
+- 리포트 주기: {period}
+- 기간키: {period_key}
+- 생성 시각: {now_kst.strftime("%Y-%m-%d %H:%M KST")}
+- 역할 정의: {bp["role"]}
+- 자동 감지 이상신호 오버라이드: {", ".join(overrides) if overrides else "없음"}
+
+[직전 동일 주기 리포트 메모리 (중복 방지)]
+{prev_memory}
+
+[적용해야 할 초전문가 플레이북 모듈 (9권 원서 기반 — 반드시 준수하고 인과·저자/원리를 자연스럽게 인용)]
+{playbook_text}
+
+[공신력 Tier-1 공식 기관 & 언론 뉴스 (이 목록 외 미확인 뉴스 창작 금지)]
+{news_lines}
+
+[실시간 매크로 대시보드 정량 스냅샷 (JSON + HTML 위젯)]
+{snapshot_str}
+
+[작성 필수 규칙]
+1. 반드시 **순수 JSON 객체**만 출력하라(마크다운 코드블록 ``` 없이 또는 유효한 JSON으로).
+2. 대시보드에 없는 수치를 절대 날조하지 마라. 결측·폴백 수치는 `(직전 확정치)`로 명시하라.
+3. `00_desk_protocol_and_fallacies.md`의 모든 금지 규칙(상투어 금지, Level/Flow/Trend 분리, 환노출 계좌 손익 부호 고정, 코어 격리 vs 위성 스로틀 구분, 메타 문구·변수명 출력 금지)을 100% 준수하라.
+4. 각 본문 섹션은 피상적 1~2줄 요약이 아니라 **정량 수치 + 도서 이론 메커니즘 인용(예: Baumohl, Wang, Bernanke, Ilmanen, Murphy, Marks, Dalio, Sinclair) + 투자자 포트폴리오 함의**가 담긴 깊이 있는 기관 리포트 문체(한국어)로 작성하라.
+5. 아래 지정된 5개 섹션 제목을 `sections` 배열에 정확히 순서대로 채워라:
+{sections_spec}
+
+[출력 JSON 스키마]
+{{
+  "title": "{period_key} | 핵심 거시 스토리 한 줄 헤드라인 (35자 이내)",
+  "quadrant": "골디락스 | 리플레이션 | 스태그플레이션 | 침체/디스인플레 | 혼조 중 정확히 1개",
+  "guardrail": "정상 | 경계 | 위험 중 정확히 1개",
+  "throttle": "정상 100% | 경계 50% | 동결 0% 중 정확히 1개",
+  "summary": "노션 DB 표에 표시될 핵심 요약 2문장 (수치와 결론 포함, 180자 이내)",
+  "executive_bullets": [
+    "핵심 결론 1 (가장 중요한 변화/국면 + 수치)",
+    "핵심 결론 2 (도서 이론 프레임 기반 인과 진단)",
+    "핵심 결론 3 (코어 격리 유지 + 위성 스로틀 실행 가이드)"
+  ],
+  "sections": [
+    {{
+      "heading": "지정된 섹션 제목",
+      "body": "심층 분석 본문 (문단 및 불릿 '- ' 활용 가능, 볼드 강조는 꼭 필요한 핵심만)"
+    }}
+  ],
+  "falsification_triggers": [
+    "정량 반증 조건 1 (구체적 수치 기준과 달성 시 판정 변경 방향)",
+    "정량 반증 조건 2"
+  ],
+  "cited_news_indices": [0, 1, 2]
+}}
+"""
+
+
+def parse_json_response(raw_text: str) -> dict[str, Any]:
+    text = raw_text.strip()
+    # Strip markdown fences if present
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        m = re.search(r"\{.*\}", text, flags=re.S)
+        if m:
+            return json.loads(m.group(0))
+        raise
+
+
+def call_gemini(prompt: str, api_key: str) -> tuple[dict[str, Any], str]:
+    last_err = None
+    for model in GEMINI_MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "temperature": 0.25,
+                "maxOutputTokens": 8192,
+                "responseMimeType": "application/json",
+            },
+        }
+        for attempt in range(3):
+            try:
+                resp = SESSION.post(url, json=payload, timeout=120)
+                if resp.status_code == 200:
+                    data = resp.json()
+                    cands = data.get("candidates") or []
+                    if not cands:
+                        raise RuntimeError(f"Empty candidates: {data}")
+                    parts = cands[0].get("content", {}).get("parts", [])
+                    raw_text = "".join(p.get("text", "") for p in parts)
+                    parsed = parse_json_response(raw_text)
+                    return parsed, model
+                if resp.status_code in (429, 500, 502, 503, 504):
+                    wait_sec = 4 * (attempt + 1)
+                    print(f"[GEMINI] {model} HTTP {resp.status_code}, retry in {wait_sec}s...")
+                    time.sleep(wait_sec)
+                    last_err = f"HTTP {resp.status_code}: {resp.text[:200]}"
+                    continue
+                last_err = f"{model} HTTP {resp.status_code}: {resp.text[:250]}"
+                break
+            except Exception as exc:
+                last_err = f"{model} error: {exc}"
+                time.sleep(3)
+    raise RuntimeError(f"All Gemini calls failed: {last_err}")
+
+
+def clean_report_dict(raw: dict[str, Any], period: str, period_key: str) -> dict[str, Any]:
+    valid_quads = {"골디락스", "리플레이션", "스태그플레이션", "침체/디스인플레", "혼조"}
+    valid_guards = {"정상", "경계", "위험"}
+    valid_throttles = {"정상 100%", "경계 50%", "동결 0%"}
+
+    quad = sanitize_text(raw.get("quadrant", "혼조"))
+    if quad not in valid_quads:
+        quad = "침체/디스인플레" if "침체" in quad else ("스태그플레이션" if "스태그" in quad else "혼조")
+
+    guard = sanitize_text(raw.get("guardrail", "경계"))
+    if guard not in valid_guards:
+        guard = "위험" if "위험" in guard else ("정상" if "정상" in guard else "경계")
+
+    throttle = sanitize_text(raw.get("throttle", "경계 50%"))
+    if throttle not in valid_throttles:
+        throttle = "동결 0%" if ("0%" in throttle or "동결" in throttle) else (
+            "정상 100%" if ("100%" in throttle or "정상" in throttle) else "경계 50%"
+        )
+
+    title = sanitize_text(raw.get("title", f"{period_key} | {period} 매크로 리포트"))
+    if not title.startswith(period_key):
+        title = f"{period_key} | {title}"
+
+    sections = []
+    for sec in raw.get("sections", []):
+        if isinstance(sec, dict):
+            sections.append(
+                {
+                    "heading": sanitize_text(sec.get("heading", "")),
+                    "body": sanitize_text(sec.get("body", "")),
+                }
+            )
+
     return {
-        "Authorization": f"Bearer {NOTION_TOKEN}",
+        "period": period,
+        "period_key": period_key,
+        "title": title[:110],
+        "quadrant": quad,
+        "guardrail": guard,
+        "throttle": throttle,
+        "summary": sanitize_text(raw.get("summary", ""))[:350],
+        "executive_bullets": [sanitize_text(x) for x in raw.get("executive_bullets", []) if str(x).strip()],
+        "sections": sections,
+        "falsification_triggers": [
+            sanitize_text(x) for x in raw.get("falsification_triggers", []) if str(x).strip()
+        ],
+        "cited_news_indices": raw.get("cited_news_indices", []),
+    }
+
+
+# ---------------------------------------------------------------------------
+# 7. Notion Database Auto-Schema & Rich Block Upsert
+# ---------------------------------------------------------------------------
+def notion_headers(token: str) -> dict[str, str]:
+    return {
+        "Authorization": f"Bearer {token}",
         "Notion-Version": NOTION_VERSION,
         "Content-Type": "application/json",
     }
 
 
-# ---------------------------------------------------------------------------
-# 1. 대시보드 정량 데이터 수집 + embedded JS(const RAW) 추출 + 변화폭(Delta) 계산
-# ---------------------------------------------------------------------------
-class VisibleTextExtractor(HTMLParser):
-    def __init__(self) -> None:
-        super().__init__()
-        self._skip_depth = 0
-        self.parts: list[str] = []
+def make_rich_text(text: str, bold: bool = False) -> list[dict[str, Any]]:
+    """Split text safely into Notion <=1900-char chunks, supporting simple **bold** inline spans."""
+    text = text or ""
+    if not text:
+        return [{"type": "text", "text": {"content": " "}}]
 
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag.lower() in ("script", "style", "svg", "noscript"):
-            self._skip_depth += 1
-
-    def handle_endtag(self, tag: str) -> None:
-        if tag.lower() in ("script", "style", "svg", "noscript") and self._skip_depth > 0:
-            self._skip_depth -= 1
-
-    def handle_data(self, data: str) -> None:
-        if self._skip_depth == 0:
-            txt = " ".join(data.split())
-            if txt:
-                self.parts.append(txt)
-
-
-def _is_num(v: Any) -> bool:
-    return isinstance(v, (int, float)) and not isinstance(v, bool)
-
-
-def summarize_numeric_array(arr: list[Any]) -> dict[str, Any]:
-    valid = [(i, float(v)) for i, v in enumerate(arr) if _is_num(v)]
-    if not valid:
-        return {"latest": None}
-
-    last_idx, last_val = valid[-1]
-    out: dict[str, Any] = {"latest": round(last_val, 4)}
-
-    def find_ago(steps: int) -> float | None:
-        target = last_idx - steps
-        for i, val in reversed(valid[:-1]):
-            if i <= target:
-                return val
-        return None
-
-    for label, steps in (("1d", 1), ("5d", 5), ("20d", 20), ("60d", 60), ("250d", 250)):
-        prev_val = valid[-2][1] if (steps == 1 and len(valid) >= 2) else find_ago(steps)
-        if prev_val is not None:
-            out[f"chg_{label}"] = round(last_val - prev_val, 4)
-            if abs(prev_val) > 1e-9:
-                out[f"chg_{label}_pct"] = round((last_val / prev_val - 1.0) * 100.0, 2)
-
-    recent_20 = [v for _, v in valid[-20:]]
-    if len(recent_20) >= 5:
-        out["min_20d"] = round(min(recent_20), 4)
-        out["max_20d"] = round(max(recent_20), 4)
-    return out
-
-
-def summarize_dict_timeseries(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    n = len(rows)
-    latest = rows[-1]
-    deltas: dict[str, Any] = {}
-    for k, v in latest.items():
-        if _is_num(v):
-            deltas[k] = summarize_numeric_array([r.get(k) for r in rows])
-    return {
-        "_rows": n,
-        "_latest_date": latest.get("date") or latest.get("Date"),
-        "_latest_row": latest,
-        "_deltas": deltas,
-    }
-
-
-def compact_with_deltas(obj: Any, depth: int = 0) -> Any:
-    if depth > 7:
-        return "..."
-
-    if isinstance(obj, list):
-        n = len(obj)
-        if n == 0:
-            return []
-        sample = [x for x in obj[-30:] if x is not None]
-        if n >= 8 and sample and all(_is_num(x) for x in sample):
-            return summarize_numeric_array(obj)
-        if n >= 8 and all(isinstance(x, str) for x in obj[:5]) and re.match(r"^\d{4}-\d{2}", str(obj[-1])):
-            return {
-                "start": obj[0],
-                "prev_1d": obj[-2] if n >= 2 else None,
-                "latest": obj[-1],
-                "count": n,
-            }
-        if n > 20 and isinstance(obj[-1], dict):
-            return summarize_dict_timeseries(obj)
-        return [compact_with_deltas(x, depth + 1) for x in obj[:20]]
-
-    if isinstance(obj, dict):
-        out: dict[str, Any] = {}
-        for k, v in obj.items():
-            if k.lower() in ("svg", "html", "colors", "palette"):
-                continue
-            out[k] = compact_with_deltas(v, depth + 1)
-        return out
-
-    return obj
-
-
-def extract_embedded_js_json(html_text: str) -> dict[str, Any] | None:
-    decoder = json.JSONDecoder()
-    for pat in (
-        r"\bconst\s+RAW\s*=\s*",
-        r"\bconst\s+DATA\s*=\s*",
-        r"\bconst\s+DATASET\s*=\s*",
-        r"\bvar\s+RAW\s*=\s*",
-    ):
-        m = re.search(pat, html_text)
-        if not m:
+    parts: list[dict[str, Any]] = []
+    tokens = re.split(r"(\*\*[^*]+\*\*)", text)
+    for tok in tokens:
+        if not tok:
             continue
-        try:
-            obj, _ = decoder.raw_decode(html_text[m.end():])
-            if isinstance(obj, dict):
-                return obj
-        except Exception:
-            continue
-    return None
+        is_bold = bold
+        content = tok
+        if tok.startswith("**") and tok.endswith("**") and len(tok) > 4:
+            is_bold = True
+            content = tok[2:-2]
+        for i in range(0, len(content), 1850):
+            chunk = content[i : i + 1850]
+            item: dict[str, Any] = {"type": "text", "text": {"content": chunk}}
+            if is_bold:
+                item["annotations"] = {"bold": True}
+            parts.append(item)
+    return parts[:95]
 
 
-def summarize_sector_raw(raw_obj: dict[str, Any]) -> dict[str, Any]:
-    periods = raw_obj.get("periods")
-    if isinstance(periods, dict):
-        out_periods: dict[str, Any] = {}
-        for code in ("3M", "6M", "1Y"):
-            p = periods.get(code)
-            if not isinstance(p, dict):
-                continue
-            ranking = p.get("ranking") or []
-            fmt = lambda r: {
-                "ticker": r.get("ticker"),
-                "name": r.get("name"),
-                "group": r.get("group"),
-                "rs": r.get("rs"),
-                "excess_pt": r.get("excess"),
-                "abs_ret_pct": r.get("abs_ret"),
-            }
-            out_periods[code] = {
-                "label": p.get("label"),
-                "spy_ret_pct": p.get("spy_ret"),
-                "cyc_def_spread_pt": p.get("cyc_def_spread"),
-                "top3": [fmt(r) for r in ranking[:3]],
-                "bottom3": [fmt(r) for r in ranking[-3:]],
-            }
-        return {
-            "as_of": raw_obj.get("as_of"),
-            "updated_kst": raw_obj.get("updated_kst"),
-            "periods": out_periods,
-        }
-    return compact_with_deltas(raw_obj)
+def ensure_notion_schema(token: str, db_id: str) -> str:
+    """Detect existing Title property name and auto-create all required columns."""
+    url = f"{NOTION_API_BASE}/databases/{db_id}"
+    resp = SESSION.get(url, headers=notion_headers(token), timeout=30)
+    if resp.status_code != 200:
+        raise RuntimeError(f"Notion DB 조회 실패 (HTTP {resp.status_code}): {resp.text[:300]}")
+    db = resp.json()
+    props = db.get("properties", {})
 
-
-def load_json_snapshot(path_str: str) -> Any | None:
-    p = Path(path_str)
-    if not p.exists():
-        return None
-    try:
-        raw = json.loads(p.read_text(encoding="utf-8"))
-        return compact_with_deltas(raw)
-    except Exception as e:
-        print(f"[WARN] JSON 로드 실패 ({path_str}): {e}")
-        return None
-
-
-def extract_html_widget(path_str: str, is_sector: bool = False, max_chars: int = 2200) -> dict[str, Any] | None:
-    p = Path(path_str)
-    if not p.exists():
-        return None
-    try:
-        html_text = p.read_text(encoding="utf-8", errors="ignore")
-        result: dict[str, Any] = {}
-        embedded = extract_embedded_js_json(html_text)
-        if embedded is not None:
-            result["embedded_data"] = (
-                summarize_sector_raw(embedded) if is_sector else compact_with_deltas(embedded)
-            )
-        else:
-            parser = VisibleTextExtractor()
-            parser.feed(html_text)
-            visible = re.sub(r"\s+", " ", " | ".join(parser.parts)).strip()
-            if visible:
-                result["visible_text"] = visible[:max_chars] + (" ..." if len(visible) > max_chars else "")
-        return result if result else None
-    except Exception as e:
-        print(f"[WARN] HTML 위젯 파싱 실패 ({path_str}): {e}")
-        return None
-
-
-def fetch_google_news_rss(query: str, hl: str, gl: str, ceid: str, limit: int = 5) -> list[dict[str, str]]:
-    url = (
-        "https://news.google.com/rss/search?"
-        + urllib.parse.urlencode({"q": query, "hl": hl, "gl": gl, "ceid": ceid})
-    )
-    items: list[dict[str, str]] = []
-    try:
-        res = requests.get(
-            url,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; MacroDashboardBot/1.0)"},
-            timeout=10,
-        )
-        if res.status_code != 200:
-            return []
-        root = ET.fromstring(res.text)
-        for item in root.findall("./channel/item"):
-            title = (item.findtext("title") or "").strip()
-            pub = (item.findtext("pubDate") or "").strip()
-            source_el = item.find("source")
-            src = (source_el.text or "").strip() if source_el is not None else ""
-            if title:
-                items.append({"title": title, "source": src, "pub_date": pub[:22]})
-            if len(items) >= limit:
-                break
-    except Exception as e:
-        print(f"[WARN] 뉴스 RSS 수집 실패 ({gl}): {e}")
-    return items
-
-
-def collect_recent_macro_news() -> list[dict[str, str]]:
-    feeds = [
-        ('(Fed OR "Treasury yield" OR inflation OR payrolls OR "S&P 500") when:3d', "en-US", "US", "US:en", 5),
-        ('(dollar DXY OR "WTI crude" OR "gold price" OR copper) when:3d', "en-US", "US", "US:en", 4),
-        ('(코스피 OR "원달러 환율" OR 한국은행 OR "미국 국채금리" OR VKOSPI) when:3d', "ko", "KR", "KR:ko", 6),
-    ]
-    seen_titles = set()
-    news: list[dict[str, str]] = []
-    for q, hl, gl, ceid, lim in feeds:
-        for row in fetch_google_news_rss(q, hl, gl, ceid, limit=lim):
-            key = row["title"][:45].lower()
-            if key not in seen_titles:
-                seen_titles.add(key)
-                news.append(row)
-    print(f"[NEWS] 최근 매크로 뉴스 {len(news)}건 수집 완료")
-    return news
-
-
-def collect_base_context(now_kst: datetime) -> dict[str, Any]:
-    json_sources = {
-        "macro_core": "macro_data.json",
-        "institutional_macro": "docs/data/institutional_macro.json",
-        "fedwatch": "fedwatch_latest.json",
-        "macro_tracker": "macro_tracker_latest.json",
-        "fx_commodities": "docs/data/fx_commodities.json",
-        "cot_positioning": "docs/data/cot_positioning.json",
-        "kr_volatility_json": "docs/data/kr_volatility.json",
-    }
-    html_sources = {
-        "next_session_brief": ("docs/next_session_brief.html", False),
-        "volatility_regime": ("docs/volatility_regime.html", False),
-        "kr_volatility": ("docs/kr_volatility.html", False),
-        "sector_rs": ("docs/sector_rs.html", True),
-        "derivatives_calendar": ("docs/derivatives_calendar.html", False),
-    }
-    ctx: dict[str, Any] = {
-        "report_date_kst": now_kst.strftime("%Y-%m-%d"),
-        "weekday_kst": ["월", "화", "수", "목", "금", "토", "일"][now_kst.weekday()],
-        "generated_at_kst": now_kst.strftime("%Y-%m-%d %H:%M KST"),
-        "json_data": {},
-        "html_widgets": {},
-        "recent_news": collect_recent_macro_news(),
-    }
-    for key, path_str in json_sources.items():
-        data = load_json_snapshot(path_str)
-        if data is not None:
-            ctx["json_data"][key] = data
-    for key, (path_str, is_sector) in html_sources.items():
-        w = extract_html_widget(path_str, is_sector=is_sector)
-        if w:
-            ctx["html_widgets"][key] = w
-    return ctx
-
-
-# ---------------------------------------------------------------------------
-# 2. 아카이브 & 주기 결정 (Daily / Monthly / Quarterly / Yearly)
-# ---------------------------------------------------------------------------
-PERIOD_META = {
-    "daily": ("Daily", "0. 어제 대비 달라진 점 & 핵심 원인 해부"),
-    "monthly": ("Monthly", "0. 이달의 핵심 거시 흐름 & 월간 변곡점 (Monthly Review)"),
-    "quarterly": ("Quarterly", "0. 분기 거시 국면 전환 & 핵심 리스크 Top 3 (Quarterly Review)"),
-    "yearly": ("Yearly", "0. 연간 거시 결산 & 내년 핵심 변수 (Yearly Outlook)"),
-}
-
-
-def load_archive() -> dict[str, Any]:
-    if ARCHIVE_PATH.exists():
-        try:
-            data = json.loads(ARCHIVE_PATH.read_text(encoding="utf-8"))
-            for k in ("daily", "monthly", "quarterly", "yearly"):
-                data.setdefault(k, [])
-            return data
-        except Exception:
-            pass
-    return {"updated_kst": "", "daily": [], "monthly": [], "quarterly": [], "yearly": []}
-
-
-def has_period_key(archive: dict[str, Any], period_type: str, period_key: str) -> bool:
-    return any(item.get("period_key") == period_key for item in archive.get(period_type, []))
-
-
-def upsert_archive(archive: dict[str, Any], period_type: str, item: dict[str, Any]) -> None:
-    limits = {"daily": 60, "monthly": 24, "quarterly": 16, "yearly": 10}
-    arr = [x for x in archive.get(period_type, []) if x.get("period_key") != item["period_key"]]
-    arr.append(item)
-    arr.sort(key=lambda x: x.get("period_key", ""), reverse=True)
-    archive[period_type] = arr[: limits[period_type]]
-
-
-def determine_due_tasks(now_kst: datetime, archive: dict[str, Any]) -> list[tuple[str, str, str]]:
-    y, m, d = now_kst.year, now_kst.month, now_kst.day
-    last_day = calendar.monthrange(y, m)[1]
-    q = (m - 1) // 3 + 1
-
-    today_key = now_kst.strftime("%Y-%m-%d")
-    is_monday = now_kst.weekday() == 0
-    daily_label = f"{today_key} (주간 프리뷰)" if is_monday else f"{today_key} ({['월','화','수','목','금','토','일'][now_kst.weekday()]})"
-    tasks: list[tuple[str, str, str]] = [("daily", today_key, daily_label)]
-
-    if d == last_day or FORCE_ALL_PERIODS or not archive.get("monthly"):
-        m_key = f"{y}-{m:02d}"
-        if FORCE_ALL_PERIODS or not has_period_key(archive, "monthly", m_key):
-            tasks.append(("monthly", m_key, f"{y}년 {m}월 월간 리포트"))
-    elif d <= 3:
-        py, pm = (y - 1, 12) if m == 1 else (y, m - 1)
-        m_key = f"{py}-{pm:02d}"
-        if not has_period_key(archive, "monthly", m_key):
-            tasks.append(("monthly", m_key, f"{py}년 {pm}월 월간 리포트"))
-
-    if (m in (3, 6, 9, 12) and d == last_day) or FORCE_ALL_PERIODS or not archive.get("quarterly"):
-        q_key = f"{y}-Q{q}"
-        if FORCE_ALL_PERIODS or not has_period_key(archive, "quarterly", q_key):
-            tasks.append(("quarterly", q_key, f"{y}년 {q}분기 리포트"))
-    elif m in (1, 4, 7, 10) and d <= 3:
-        py, pq = (y - 1, 4) if q == 1 else (y, q - 1)
-        q_key = f"{py}-Q{pq}"
-        if not has_period_key(archive, "quarterly", q_key):
-            tasks.append(("quarterly", q_key, f"{py}년 {pq}분기 리포트"))
-
-    if (m == 12 and d == 31) or FORCE_ALL_PERIODS or not archive.get("yearly"):
-        y_key = f"{y}"
-        if FORCE_ALL_PERIODS or not has_period_key(archive, "yearly", y_key):
-            tasks.append(("yearly", y_key, f"{y}년 연간 매크로 백서"))
-    elif m == 1 and d <= 5:
-        y_key = f"{y - 1}"
-        if not has_period_key(archive, "yearly", y_key):
-            tasks.append(("yearly", y_key, f"{y - 1}년 연간 매크로 백서"))
-
-    print(f"[TASKS] 발행 대상: {[f'{t}:{k}' for t, k, _ in tasks]}")
-    return tasks
-
-
-# ---------------------------------------------------------------------------
-# 3. Gemini 모델 자동 탐색 & 리포트 생성
-# ---------------------------------------------------------------------------
-def discover_gemini_models() -> list[str]:
-    preferred: list[str] = []
-    if GEMINI_MODEL_OVERRIDE:
-        preferred.append(GEMINI_MODEL_OVERRIDE)
-
-    flash_bucket: list[tuple[tuple[float, int], str]] = []
-    lite_bucket: list[tuple[tuple[float, int], str]] = []
-
-    try:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}&pageSize=100"
-        res = requests.get(url, timeout=12)
-        res.raise_for_status()
-        skip_words = (
-            "embedding", "imagen", "veo", "tts", "audio", "image",
-            "robotics", "computer-use", "deep-research", "aqa", "vision", "live",
-        )
-        for m in res.json().get("models", []):
-            if "generateContent" not in (m.get("supportedGenerationMethods") or []):
-                continue
-            name = (m.get("name") or "").replace("models/", "").strip()
-            low = name.lower()
-            if not low.startswith("gemini-") or any(w in low for w in skip_words):
-                continue
-            ver_m = re.search(r"gemini-(\d+(?:\.\d+)?)", low)
-            ver = float(ver_m.group(1)) if ver_m else 0.0
-            stable = 0 if any(t in low for t in ("exp", "preview", "latest")) else 1
-            if "lite" in low:
-                lite_bucket.append(((ver, stable), name))
-            elif "flash" in low:
-                flash_bucket.append(((ver, stable), name))
-
-        flash_bucket.sort(key=lambda x: x[0], reverse=True)
-        lite_bucket.sort(key=lambda x: x[0], reverse=True)
-        for _, name in flash_bucket[:3] + lite_bucket[:2]:
-            if name not in preferred:
-                preferred.append(name)
-    except Exception:
-        pass
-
-    for fb in ("gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"):
-        if fb not in preferred:
-            preferred.append(fb)
-    return preferred[:5]
-
-
-SYSTEM_INSTRUCTION = """당신은 글로벌 자산운용사 매크로 리서치 데스크의 수석 애널리스트입니다.
-사용자의 macro-dashboard 정량 데이터(1D/5D/20D/60D/250D 변화폭 포함)와 최근 뉴스를 바탕으로,
-요청된 주기(Daily / Monthly / Quarterly / Yearly)의 역할에 맞는 1장 심층 매크로 리포트를 순수 한국어로 작성합니다.
-
-[절대 준수 규칙]
-1. 금융 논리 엄수:
-   - 수익률 곡선의 20일 추세 라벨(예: 베어 플래트닝)과 1일 스프레드 변화가 반대일 때 기간을 분리해 서술하세요.
-   - 연준 순유동성(WALCL - TGA - RRP)에서 TGA·RRP의 현재 잔고 수준을 증감폭으로 혼동하지 마세요.
-   - 코어 계좌는 달러 환노출 구조입니다. 원/달러 하락(원화 강세)은 단기 환차손(역풍), 상승은 환차익(자연 완충)으로 정확히 서술하세요.
-   - 구리/금·원유 등이 1일 ±5% 이상 급변동 시 롤오버·저유동성 노이즈 가능성을 함께 언급하세요.
-2. 자연스러운 한국어 & 금지 표기:
-   - "국산 변동성"(→"국내 변동성"), "실효 변동성"(→"실현 변동성") 금지, 영단어·코드 변수명 노출 금지, "(2문장)" 같은 분량 꼬리표 금지.
-3. 순수 JSON 객체 1개만 출력하세요.
-"""
-
-TERM_FIXES = [
-    (r"국산\s*변동성", "국내 변동성"),
-    (r"실효\s*변동성", "실현 변동성"),
-    (r"\btraditional\b", "전통적"),
-    (r"\bdefensive\b", "방어주"),
-    (r"\bcyclical\b", "경기민감"),
-]
-
-
-def clean_text(text: Any) -> str:
-    s = str(text or "").strip().replace("**", "")
-    s = re.sub(r"\s*\(\s*\d+(?:\s*[~\-–]\s*\d+)?\s*문장\s*\)", "", s)
-    s = re.sub(
-        r"\s*\(\s*(?:cyc_def_spread|satellite_stance|quadrant|guardrail|embedded_data|recent_news|previous_daily)\s*\)",
-        "",
-        s,
-        flags=re.IGNORECASE,
-    )
-    for pat, repl in TERM_FIXES:
-        s = re.sub(pat, repl, s, flags=re.IGNORECASE)
-    return re.sub(r"[ \t]{2,}", " ", s).strip()
-
-
-def extract_json_object(raw_text: str) -> dict[str, Any]:
-    text = re.sub(r"^```(?:json)?\s*", "", raw_text.strip())
-    text = re.sub(r"\s*```$", "", text)
-    start = text.find("{")
-    if start == -1:
-        raise ValueError("JSON 시작('{')을 찾지 못했습니다.")
-    obj, _ = json.JSONDecoder().raw_decode(text[start:])
-    if not isinstance(obj, dict):
-        raise ValueError("JSON 최상위가 dict가 아닙니다.")
-    return obj
-
-
-def extract_response_text(data: dict[str, Any]) -> str:
-    cand = (data.get("candidates") or [{}])[0]
-    parts = (cand.get("content") or {}).get("parts") or []
-    texts = [p.get("text", "") for p in parts if isinstance(p, dict) and p.get("text") and not p.get("thought")]
-    if not texts:
-        texts = [p.get("text", "") for p in parts if isinstance(p, dict) and p.get("text")]
-    return "\n".join(texts).strip()
-
-
-def normalize_select(val: Any, allowed: list[str], default: str) -> str:
-    s = str(val or "").strip()
-    for opt in allowed:
-        if s == opt or opt in s:
-            return opt
-    return default
-
-
-def safe_number(val: Any) -> float | None:
-    if val is None or isinstance(val, bool):
-        return None
-    try:
-        return round(float(val), 1)
-    except (ValueError, TypeError):
-        return None
-
-
-def generate_period_report(
-    models: list[str],
-    ctx: dict[str, Any],
-    period_type: str,
-    period_key: str,
-    period_label: str,
-    prev_daily: dict[str, Any] | None,
-) -> dict[str, Any]:
-    prompt_ctx = dict(ctx)
-    if period_type == "daily" and prev_daily:
-        prompt_ctx["previous_daily"] = {
-            "period_key": prev_daily.get("period_key"),
-            "headline": prev_daily.get("headline"),
-            "story_3lines": prev_daily.get("story_3lines"),
-        }
-    payload_str = json.dumps(prompt_ctx, ensure_ascii=False)
-    if len(payload_str) > 40000:
-        payload_str = payload_str[:40000] + " ...(truncated)"
-
-    focus_map = {
-        "daily": "어제 대비 1일 변화·신규 뉴스 최우선 (월요일은 주간 프리뷰).",
-        "monthly": "지난 1개월(20D) 4사분면 궤적·금리/유동성·섹터 및 코어 월말 리밸런싱 배경.",
-        "quarterly": "지난 1분기(60D) 국면 전환·SPY-TLT 채권 방패·다음 분기 리스크 Top 3.",
-        "yearly": "최근 1년(250D) 거시 결산·승자/패자 복기·내년 연간 시나리오.",
-    }
-
-    prompt = f"""대상: [{period_type.upper()}] {period_label} (기준일 {ctx['report_date_kst']})
-초점: {focus_map[period_type]}
-
-JSON 스키마:
-{{
-  "headline": "32자 이내 제목 (날짜 제외)",
-  "quadrant": "골디락스 | 리플레이션 | 스태그플레이션 | 침체 | 혼조/전환",
-  "guardrail": "정상 | 경계 | 위기",
-  "us_score": 0~100 또는 null,
-  "kr_score": 0~100 또는 null,
-  "satellite_stance": "정상 (100%) | 분할 (50%) | 신규 보류 (0%)",
-  "keywords": "키워드1 · 키워드2 · 키워드3",
-  "story_3lines": ["[원인] ...", "[반응] ...", "[위험도] ..."],
-  "sec0_key_drivers": ["[포인트 1] ...", "[포인트 2] ...", "[포인트 3] ..."],
-  "sec1_macro": ["[4사분면&커브] ...", "[트래커&FedWatch] ...", "[금리&유동성] ...", "[신용&스트레스] ..."],
-  "sec2_fx_comm": ["[달러&원화] ...", "[구리/금&WTI] ..."],
-  "sec3_vol_flow": ["[미국 변동성] ...", "[국내 변동성&파생] ...", "[섹터 로테이션] ..."],
-  "sec4_portfolio": ["[코어 퀀트] ...", "[위성 개별주] ...", "[양방향 시나리오] ..."],
-  "upcoming_events": ["날짜 · 이벤트 · 포인트"]
-}}
-
-데이터:
-{payload_str}
-"""
-
-    last_err: Exception | None = None
-    for model in models:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={GEMINI_API_KEY}"
-        body = {
-            "systemInstruction": {"parts": [{"text": SYSTEM_INSTRUCTION}]},
-            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 6144},
-        }
-        try:
-            res = requests.post(url, json=body, timeout=45)
-            if res.status_code >= 400:
-                raise requests.HTTPError(f"HTTP {res.status_code}")
-            parsed = extract_json_object(extract_response_text(res.json()))
-            period_name, sec0_title = PERIOD_META[period_type]
-            return {
-                "period_type": period_type,
-                "period_name": period_name,
-                "period_key": period_key,
-                "period_label": period_label,
-                "as_of": ctx["report_date_kst"],
-                "generated_at_kst": ctx["generated_at_kst"],
-                "model_used": model,
-                "headline": clean_text(parsed.get("headline", period_label)),
-                "quadrant": normalize_select(parsed.get("quadrant"), ["골디락스", "리플레이션", "스태그플레이션", "침체", "혼조/전환"], "혼조/전환"),
-                "guardrail": normalize_select(parsed.get("guardrail"), ["정상", "경계", "위기"], "경계"),
-                "us_score": safe_number(parsed.get("us_score")),
-                "kr_score": safe_number(parsed.get("kr_score")),
-                "satellite_stance": normalize_select(parsed.get("satellite_stance"), ["정상 (100%)", "분할 (50%)", "신규 보류 (0%)"], "분할 (50%)"),
-                "keywords": clean_text(parsed.get("keywords", "")),
-                "sec0_title": sec0_title,
-                "story_3lines": [clean_text(x) for x in (parsed.get("story_3lines") or []) if clean_text(x)],
-                "sec0_key_drivers": [clean_text(x) for x in (parsed.get("sec0_key_drivers") or []) if clean_text(x)],
-                "sec1_macro": [clean_text(x) for x in (parsed.get("sec1_macro") or []) if clean_text(x)],
-                "sec2_fx_comm": [clean_text(x) for x in (parsed.get("sec2_fx_comm") or []) if clean_text(x)],
-                "sec3_vol_flow": [clean_text(x) for x in (parsed.get("sec3_vol_flow") or []) if clean_text(x)],
-                "sec4_portfolio": [clean_text(x) for x in (parsed.get("sec4_portfolio") or []) if clean_text(x)],
-                "upcoming_events": [clean_text(x) for x in (parsed.get("upcoming_events") or []) if clean_text(x)][:5],
-                "news_refs": [f"[{n.get('source') or 'News'}] {n.get('title')}" for n in (ctx.get("recent_news") or [])[:8]],
-            }
-        except Exception as e:
-            last_err = e
-            print(f"[WARN] {period_type}({period_key}) 실패 ({model}): {e}")
-            time.sleep(0.8)
-    raise RuntimeError(f"{period_type}({period_key}) 생성 실패: {last_err}")
-
-
-# ---------------------------------------------------------------------------
-# 4. 노션 DB 1개 멀티-주기 Upsert (Daily / Monthly / Quarterly / Yearly)
-# ---------------------------------------------------------------------------
-def rt(text: str, bold: bool = False) -> list[dict[str, Any]]:
-    s = str(text or "").strip() or "-"
-    chunks = [s[i : i + 1800] for i in range(0, len(s), 1800)]
-    out = []
-    for c in chunks:
-        obj: dict[str, Any] = {"type": "text", "text": {"content": c}}
-        if bold:
-            obj["annotations"] = {"bold": True}
-        out.append(obj)
-    return out
-
-
-def ensure_notion_db_schema() -> tuple[str, str]:
-    """DB 스키마에 '주기', '기간키' 등 필수 열을 자동 세팅하고 (title_col, period_key_col) 반환."""
-    res = requests.get(f"{NOTION_API}/databases/{DB_ID}", headers=notion_headers(), timeout=20)
-    res.raise_for_status()
-    props = res.json().get("properties", {})
-
-    title_col = next((k for k, v in props.items() if v.get("type") == "title"), None)
-    if not title_col:
-        raise RuntimeError("노션 DB에서 Title 속성을 찾지 못했습니다.")
+    title_prop = "이름"
+    for pname, pdef in props.items():
+        if pdef.get("type") == "title":
+            title_prop = pname
+            break
 
     desired: dict[str, Any] = {
         "주기": {
             "select": {
                 "options": [
                     {"name": "Daily", "color": "blue"},
+                    {"name": "Weekly", "color": "purple"},
                     {"name": "Monthly", "color": "green"},
-                    {"name": "Quarterly", "color": "purple"},
-                    {"name": "Yearly", "color": "orange"},
+                    {"name": "Quarterly", "color": "orange"},
+                    {"name": "Yearly", "color": "red"},
                 ]
             }
         },
         "기간키": {"rich_text": {}},
         "날짜": {"date": {}},
-        "거시 사분면": {
+        "4사분면": {
             "select": {
                 "options": [
                     {"name": "골디락스", "color": "green"},
-                    {"name": "리플레이션", "color": "blue"},
-                    {"name": "스태그플레이션", "color": "orange"},
-                    {"name": "침체", "color": "red"},
-                    {"name": "혼조/전환", "color": "gray"},
+                    {"name": "리플레이션", "color": "yellow"},
+                    {"name": "스태그플레이션", "color": "red"},
+                    {"name": "침체/디스인플레", "color": "blue"},
+                    {"name": "혼조", "color": "gray"},
                 ]
             }
         },
@@ -680,190 +1008,417 @@ def ensure_notion_db_schema() -> tuple[str, str]:
                 "options": [
                     {"name": "정상", "color": "green"},
                     {"name": "경계", "color": "yellow"},
-                    {"name": "위기", "color": "red"},
+                    {"name": "위험", "color": "red"},
                 ]
             }
         },
-        "US 점수": {"number": {"format": "number"}},
-        "KR 점수": {"number": {"format": "number"}},
-        "위성 진입 강도": {
+        "위성 스로틀": {
             "select": {
                 "options": [
-                    {"name": "정상 (100%)", "color": "green"},
-                    {"name": "분할 (50%)", "color": "yellow"},
-                    {"name": "신규 보류 (0%)", "color": "red"},
+                    {"name": "정상 100%", "color": "green"},
+                    {"name": "경계 50%", "color": "yellow"},
+                    {"name": "동결 0%", "color": "red"},
                 ]
             }
         },
-        "핵심 키워드": {"rich_text": {}},
-        "업데이트": {"rich_text": {}},
+        "핵심 요약": {"rich_text": {}},
+        "적용 모듈": {
+            "multi_select": {
+                "options": [
+                    {"name": label, "color": "default"}
+                    for k, (_, label) in PLAYBOOK_FILES.items()
+                    if k != "00"
+                ]
+            }
+        },
     }
 
-    patch_props: dict[str, Any] = {}
-    final_title = title_col
-    if title_col in ("이름", "Name"):
-        patch_props[title_col] = {"name": "제목"}
-        final_title = "제목"
-
-    for col, spec in desired.items():
-        if col not in props:
-            patch_props[col] = spec
+    patch_props = {}
+    for k, v in desired.items():
+        if k not in props:
+            patch_props[k] = v
+        elif k == "주기" and props[k].get("type") == "select":
+            # Ensure Weekly & all 5 options exist
+            existing_names = {o.get("name") for o in props[k].get("select", {}).get("options", [])}
+            if not set(ALL_PERIODS).issubset(existing_names):
+                patch_props[k] = v
 
     if patch_props:
-        p_res = requests.patch(f"{NOTION_API}/databases/{DB_ID}", headers=notion_headers(), json={"properties": patch_props}, timeout=20)
-        p_res.raise_for_status()
-        print(f"[NOTION] DB 스키마 자동 보강 ({len(patch_props)}개)")
+        p_resp = SESSION.patch(
+            url,
+            headers=notion_headers(token),
+            json={"properties": patch_props},
+            timeout=30,
+        )
+        if p_resp.status_code != 200:
+            print(f"[WARN] Notion 스키마 자동 보강 실패: {p_resp.status_code} {p_resp.text[:250]}")
+        else:
+            print(f"[NOTION] DB 속성 자동 생성/갱신 완료: {list(patch_props.keys())}")
 
-    return final_title, "기간키"
+    return title_prop
 
 
-def build_blocks(item: dict[str, Any]) -> list[dict[str, Any]]:
-    guard = item["guardrail"]
-    callout_color = "green_background" if guard == "정상" else ("red_background" if guard == "위기" else "yellow_background")
-    story = "\n".join(f"• {x}" for x in item["story_3lines"]) or "-"
-    summary_line = (
-        f"[{item['period_name']} · {item['period_key']}] 사분면: {item['quadrant']} | "
-        f"가드레일: {guard} | US {item['us_score'] if item['us_score'] is not None else '-'}점 · "
-        f"KR {item['kr_score'] if item['kr_score'] is not None else '-'}점 | 위성: {item['satellite_stance']}"
+def build_notion_blocks(
+    report: dict[str, Any],
+    module_labels: list[str],
+    overrides: list[str],
+    news_items: list[dict[str, str]],
+    model_used: str,
+    now_kst: datetime,
+) -> list[dict[str, Any]]:
+    blocks: list[dict[str, Any]] = []
+
+    # 1) Top Meta & Executive Callout
+    meta_line = (
+        f"주기: {report['period']} ({report['period_key']})  |  "
+        f"4사분면: {report['quadrant']}  |  가드레일: {report['guardrail']}  |  "
+        f"위성 스로틀: {report['throttle']}\n"
+        f"적용 이론 모듈: {', '.join(module_labels)}"
+        + (f"  |  이상신호 오버라이드: {', '.join(overrides)}" if overrides else "")
+    )
+    blocks.append(
+        {
+            "object": "block",
+            "type": "callout",
+            "callout": {
+                "icon": {"type": "emoji", "emoji": "🏛️"},
+                "color": "gray_background",
+                "rich_text": make_rich_text(meta_line),
+            },
+        }
     )
 
-    def bullets(arr: list[str]) -> list[dict[str, Any]]:
-        out = []
-        for x in (arr or ["-"]):
-            m = re.match(r"^(\[[^\]]+\]|[^:：]{2,34}[:：])\s*(.+)$", x)
-            rich = (rt(m.group(1) + " ", bold=True) + rt(m.group(2))) if m else rt(x)
-            out.append({"object": "block", "type": "bulleted_list_item", "bulleted_list_item": {"rich_text": rich}})
-        return out
+    if report.get("executive_bullets"):
+        blocks.append(
+            {
+                "object": "block",
+                "type": "heading_2",
+                "heading_2": {"rich_text": make_rich_text("핵심 요약 (Executive Brief)")},
+            }
+        )
+        for b in report["executive_bullets"]:
+            blocks.append(
+                {
+                    "object": "block",
+                    "type": "bulleted_list_item",
+                    "bulleted_list_item": {"rich_text": make_rich_text(b)},
+                }
+            )
 
-    blocks: list[dict[str, Any]] = [
-        {"object": "block", "type": "callout", "callout": {"rich_text": rt(f"{summary_line}\n\n{story}"), "icon": {"type": "emoji", "emoji": "🧭"}, "color": callout_color}},
-        {"object": "block", "type": "divider", "divider": {}},
-        {"object": "block", "type": "heading_2", "heading_2": {"rich_text": rt(item["sec0_title"])}},
-        *bullets(item["sec0_key_drivers"]),
-        {"object": "block", "type": "heading_2", "heading_2": {"rich_text": rt("1. 거시 경제 위치 · 금리 분해 · 유동성 · 신용")}},
-        *bullets(item["sec1_macro"]),
-        {"object": "block", "type": "heading_2", "heading_2": {"rich_text": rt("2. 환율 · 원자재 · 글로벌 자금 흐름")}},
-        *bullets(item["sec2_fx_comm"]),
-        {"object": "block", "type": "heading_2", "heading_2": {"rich_text": rt("3. 변동성 · 파생 수급 · 섹터 로테이션")}},
-        *bullets(item["sec3_vol_flow"]),
-        {"object": "block", "type": "heading_2", "heading_2": {"rich_text": rt("4. 포트폴리오 체크포인트 & 양방향 시나리오")}},
-        *bullets(item["sec4_portfolio"]),
-    ]
+    blocks.append({"object": "block", "type": "divider", "divider": {}})
 
-    if item["upcoming_events"]:
-        blocks.append({"object": "block", "type": "heading_3", "heading_3": {"rich_text": rt("📅 향후 주요 일정")}})
-        blocks.extend(bullets(item["upcoming_events"]))
+    # 2) Main Sections
+    for sec in report.get("sections", []):
+        if sec.get("heading"):
+            blocks.append(
+                {
+                    "object": "block",
+                    "type": "heading_2",
+                    "heading_2": {"rich_text": make_rich_text(sec["heading"])},
+                }
+            )
+        body = sec.get("body", "")
+        for para in body.splitlines():
+            line = para.strip()
+            if not line:
+                continue
+            if line.startswith(("- ", "• ", "* ")):
+                blocks.append(
+                    {
+                        "object": "block",
+                        "type": "bulleted_list_item",
+                        "bulleted_list_item": {"rich_text": make_rich_text(line[2:].strip())},
+                    }
+                )
+            elif re.match(r"^\d+\.\s+", line):
+                clean_item = re.sub(r"^\d+\.\s+", "", line)
+                blocks.append(
+                    {
+                        "object": "block",
+                        "type": "numbered_list_item",
+                        "numbered_list_item": {"rich_text": make_rich_text(clean_item)},
+                    }
+                )
+            else:
+                blocks.append(
+                    {
+                        "object": "block",
+                        "type": "paragraph",
+                        "paragraph": {"rich_text": make_rich_text(line)},
+                    }
+                )
 
-    if item["news_refs"]:
-        blocks.append({
+    # 3) Falsification Triggers
+    if report.get("falsification_triggers"):
+        blocks.append({"object": "block", "type": "divider", "divider": {}})
+        blocks.append(
+            {
+                "object": "block",
+                "type": "heading_3",
+                "heading_3": {"rich_text": make_rich_text("반증 조건 (Falsification Triggers)")},
+            }
+        )
+        for trig in report["falsification_triggers"]:
+            blocks.append(
+                {
+                    "object": "block",
+                    "type": "quote",
+                    "quote": {"rich_text": make_rich_text(trig)},
+                }
+            )
+
+    # 4) Tier-1 News Sources Toggle
+    news_children = []
+    for n in news_items[:15]:
+        txt = f"[{n['tier']} | {n['source']} | {n['date']}] {n['title']}"
+        rt: list[dict[str, Any]] = [{"type": "text", "text": {"content": txt[:1800]}}]
+        if n.get("link", "").startswith("http"):
+            rt[0]["text"]["link"] = {"url": n["link"]}
+        news_children.append(
+            {
+                "object": "block",
+                "type": "bulleted_list_item",
+                "bulleted_list_item": {"rich_text": rt},
+            }
+        )
+    if not news_children:
+        news_children.append(
+            {
+                "object": "block",
+                "type": "paragraph",
+                "paragraph": {"rich_text": make_rich_text("수집된 신규 Tier-1 뉴스 없음.")},
+            }
+        )
+
+    blocks.append(
+        {
             "object": "block",
             "type": "toggle",
-            "toggle": {"rich_text": rt(f"🗞️ 참고 뉴스 ({len(item['news_refs'])}건)", bold=True), "children": bullets(item["news_refs"])},
-        })
+            "toggle": {
+                "rich_text": make_rich_text(f"📰 참조한 공신력 Tier-1 출처 ({len(news_items[:15])}건)"),
+                "children": news_children,
+            },
+        }
+    )
 
-    blocks.append({"object": "block", "type": "paragraph", "paragraph": {"rich_text": rt(f"생성: {item['generated_at_kst']} | 모델: {item['model_used']}")}})
+    blocks.append(
+        {
+            "object": "block",
+            "type": "paragraph",
+            "paragraph": {
+                "rich_text": make_rich_text(
+                    f"생성 시각: {now_kst.strftime('%Y-%m-%d %H:%M KST')} | 모델: {model_used} | "
+                    "※ 본 리포트는 정량 대시보드와 거시 이론 플레이북을 결합한 리서치 참고 자료이며, 최종 투자 결정은 투자자 본인에게 있습니다."
+                )
+            },
+        }
+    )
     return blocks
 
 
-def find_existing_page(period_name: str, period_key: str) -> str | None:
+def find_existing_notion_page(token: str, db_id: str, period: str, period_key: str) -> str | None:
+    url = f"{NOTION_API_BASE}/databases/{db_id}/query"
     payload = {
         "filter": {
             "and": [
-                {"property": "주기", "select": {"equals": period_name}},
+                {"property": "주기", "select": {"equals": period}},
                 {"property": "기간키", "rich_text": {"equals": period_key}},
             ]
         },
-        "page_size": 1,
+        "page_size": 5,
     }
-    res = requests.post(f"{NOTION_API}/databases/{DB_ID}/query", headers=notion_headers(), json=payload, timeout=20)
-    res.raise_for_status()
-    rows = res.json().get("results", [])
-    return rows[0]["id"] if rows else None
+    resp = SESSION.post(url, headers=notion_headers(token), json=payload, timeout=30)
+    if resp.status_code != 200:
+        return None
+    results = resp.json().get("results", [])
+    return results[0]["id"] if results else None
 
 
-def clear_page_blocks(page_id: str) -> None:
-    res = requests.get(f"{NOTION_API}/blocks/{page_id}/children?page_size=100", headers=notion_headers(), timeout=20)
-    res.raise_for_status()
-    for blk in res.json().get("results", []):
-        requests.delete(f"{NOTION_API}/blocks/{blk['id']}", headers=notion_headers(), timeout=15)
+def clear_page_children(token: str, page_id: str) -> None:
+    url = f"{NOTION_API_BASE}/blocks/{page_id}/children?page_size=100"
+    resp = SESSION.get(url, headers=notion_headers(token), timeout=30)
+    if resp.status_code != 200:
+        return
+    for blk in resp.json().get("results", []):
+        bid = blk.get("id")
+        if bid:
+            SESSION.delete(f"{NOTION_API_BASE}/blocks/{bid}", headers=notion_headers(token), timeout=20)
 
 
-def upsert_report_to_notion(item: dict[str, Any], title_col: str) -> None:
-    period_name = item["period_name"]
-    period_key = item["period_key"]
-    emoji_map = {"Daily": "📰", "Monthly": "🗓️", "Quarterly": "📊", "Yearly": "🏛️"}
-    page_title = f"[{period_name}] {period_key} | {item['headline']}"[:200]
+def append_blocks_batched(token: str, page_id: str, blocks: list[dict[str, Any]]) -> None:
+    url = f"{NOTION_API_BASE}/blocks/{page_id}/children"
+    for i in range(0, len(blocks), 90):
+        batch = blocks[i : i + 90]
+        resp = SESSION.patch(url, headers=notion_headers(token), json={"children": batch}, timeout=45)
+        if resp.status_code != 200:
+            raise RuntimeError(f"Notion 블록 추가 실패: HTTP {resp.status_code} {resp.text[:300]}")
 
-    props: dict[str, Any] = {
-        title_col: {"title": [{"text": {"content": page_title}}]},
-        "주기": {"select": {"name": period_name}},
-        "기간키": {"rich_text": rt(period_key)},
-        "날짜": {"date": {"start": item["as_of"]}},
-        "거시 사분면": {"select": {"name": item["quadrant"]}},
-        "가드레일": {"select": {"name": item["guardrail"]}},
-        "위성 진입 강도": {"select": {"name": item["satellite_stance"]}},
-        "핵심 키워드": {"rich_text": rt(item["keywords"][:300])},
-        "업데이트": {"rich_text": rt(item["generated_at_kst"])},
+
+def upsert_notion_report(
+    token: str,
+    db_id: str,
+    title_prop: str,
+    report: dict[str, Any],
+    module_labels: list[str],
+    overrides: list[str],
+    news_items: list[dict[str, str]],
+    model_used: str,
+    now_kst: datetime,
+) -> None:
+    icon_map = {
+        "Daily": "📰",
+        "Weekly": "📅",
+        "Monthly": "🗓️",
+        "Quarterly": "📊",
+        "Yearly": "🏛️",
     }
-    if item["us_score"] is not None:
-        props["US 점수"] = {"number": item["us_score"]}
-    if item["kr_score"] is not None:
-        props["KR 점수"] = {"number": item["kr_score"]}
 
-    blocks = build_blocks(item)
-    existing_id = find_existing_page(period_name, period_key)
+    properties: dict[str, Any] = {
+        title_prop: {"title": make_rich_text(report["title"])},
+        "주기": {"select": {"name": report["period"]}},
+        "기간키": {"rich_text": make_rich_text(report["period_key"])},
+        "날짜": {"date": {"start": now_kst.strftime("%Y-%m-%d")}},
+        "4사분면": {"select": {"name": report["quadrant"]}},
+        "가드레일": {"select": {"name": report["guardrail"]}},
+        "위성 스로틀": {"select": {"name": report["throttle"]}},
+        "핵심 요약": {"rich_text": make_rich_text(report["summary"])},
+        "적용 모듈": {"multi_select": [{"name": m} for m in module_labels]},
+    }
+
+    blocks = build_notion_blocks(report, module_labels, overrides, news_items, model_used, now_kst)
+    existing_id = find_existing_notion_page(token, db_id, report["period"], report["period_key"])
 
     if existing_id:
-        requests.patch(f"{NOTION_API}/pages/{existing_id}", headers=notion_headers(), json={"properties": props}, timeout=20).raise_for_status()
-        clear_page_blocks(existing_id)
-        requests.patch(f"{NOTION_API}/blocks/{existing_id}/children", headers=notion_headers(), json={"children": blocks[:100]}, timeout=20).raise_for_status()
-        print(f"[NOTION] Upsert(갱신): {page_title}")
+        resp = SESSION.patch(
+            f"{NOTION_API_BASE}/pages/{existing_id}",
+            headers=notion_headers(token),
+            json={"properties": properties, "icon": {"type": "emoji", "emoji": icon_map.get(report["period"], "📄")}},
+            timeout=30,
+        )
+        if resp.status_code != 200:
+            raise RuntimeError(f"Notion 페이지 속성 갱신 실패: HTTP {resp.status_code} {resp.text[:300]}")
+        clear_page_children(token, existing_id)
+        append_blocks_batched(token, existing_id, blocks)
+        print(f"[NOTION] 기존 {report['period']} 리포트 덮어쓰기(Upsert) 완료: {report['title']}")
     else:
-        requests.post(
-            f"{NOTION_API}/pages",
-            headers=notion_headers(),
-            json={"parent": {"database_id": DB_ID}, "icon": {"type": "emoji", "emoji": emoji_map.get(period_name, "📰")}, "properties": props, "children": blocks[:100]},
-            timeout=20,
-        ).raise_for_status()
-        print(f"[NOTION] Upsert(신규): {page_title}")
+        payload = {
+            "parent": {"database_id": db_id},
+            "icon": {"type": "emoji", "emoji": icon_map.get(report["period"], "📄")},
+            "properties": properties,
+            "children": blocks[:90],
+        }
+        resp = SESSION.post(f"{NOTION_API_BASE}/pages", headers=notion_headers(token), json=payload, timeout=45)
+        if resp.status_code != 200:
+            raise RuntimeError(f"Notion 신규 페이지 생성 실패: HTTP {resp.status_code} {resp.text[:300]}")
+        page_id = resp.json()["id"]
+        if len(blocks) > 90:
+            append_blocks_batched(token, page_id, blocks[90:])
+        print(f"[NOTION] 신규 {report['period']} 리포트 생성 완료: {report['title']}")
 
 
+# ---------------------------------------------------------------------------
+# 8. Main Pipeline
+# ---------------------------------------------------------------------------
 def main() -> None:
-    if not GEMINI_API_KEY:
-        print("[SKIP] GEMINI_API_KEY 미설정")
-        return
-
     now_kst = datetime.now(KST)
+    gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+    notion_token = os.getenv("NOTION_TOKEN", "").strip()
+    notion_db_id = extract_notion_uuid(os.getenv("NOTION_MACRO_REPORT_DB_ID", ""))
+
+    if not gemini_key:
+        raise RuntimeError("GEMINI_API_KEY 환경변수가 설정되지 않았습니다.")
+
     archive = load_archive()
-    tasks = determine_due_tasks(now_kst, archive)
-    ctx = collect_base_context(now_kst)
-    models = discover_gemini_models()
+    targets = determine_target_periods(now_kst, archive)
+    print(f"[START] {now_kst.strftime('%Y-%m-%d %H:%M KST')} | 발행 대상 주기: {targets}")
 
-    today_key = now_kst.strftime("%Y-%m-%d")
-    prev_daily = next((x for x in archive.get("daily", []) if x.get("period_key") != today_key), None)
+    snapshot, signals = collect_dashboard_snapshot()
 
-    use_notion = bool(NOTION_TOKEN and DB_ID)
-    title_col = "제목"
-    if use_notion:
+    title_prop = None
+    if notion_token and notion_db_id:
         try:
-            title_col, _ = ensure_notion_db_schema()
-        except Exception as e:
-            print(f"[WARN] 노션 DB 스키마 확인 실패({e}) — JSON 아카이브만 저장")
-            use_notion = False
+            title_prop = ensure_notion_schema(notion_token, notion_db_id)
+        except Exception as exc:
+            print(f"[WARN] Notion DB 연결 실패(아카이브 JSON은 계속 저장): {exc}")
+            notion_db_id = ""
+    else:
+        print("[INFO] NOTION_TOKEN 또는 NOTION_MACRO_REPORT_DB_ID 미설정 -> 아카이브 JSON만 갱신")
 
-    for period_type, period_key, period_label in tasks:
-        item = generate_period_report(models, ctx, period_type, period_key, period_label, prev_daily)
-        upsert_archive(archive, period_type, item)
-        if use_notion:
-            try:
-                upsert_report_to_notion(item, title_col)
-            except Exception as e:
-                print(f"[WARN] 노션 Upsert 실패({period_type}:{period_key}): {e}")
+    news_cache: dict[int, list[dict[str, str]]] = {}
+    failures: list[str] = []
 
-    archive["updated_kst"] = ctx["generated_at_kst"]
-    ARCHIVE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    ARCHIVE_PATH.write_text(json.dumps(archive, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[ARCHIVE] Saved {ARCHIVE_PATH}")
+    for period in targets:
+        try:
+            period_key = get_period_key(period, now_kst)
+            lookback = PERIOD_SECTION_BLUEPRINTS[period]["lookback_days"]
+            if lookback not in news_cache:
+                news_cache[lookback] = fetch_tier1_news(lookback_days=lookback)
+            news_items = news_cache[lookback]
+
+            playbook_text, module_labels, overrides = load_routed_playbooks(period, signals)
+            prev_memory = get_previous_report_memory(archive, period, period_key)
+
+            prompt = build_prompt(
+                period=period,
+                period_key=period_key,
+                now_kst=now_kst,
+                playbook_text=playbook_text,
+                overrides=overrides,
+                snapshot=snapshot,
+                news_items=news_items,
+                prev_memory=prev_memory,
+            )
+
+            raw_report, model_used = call_gemini(prompt, gemini_key)
+            report = clean_report_dict(raw_report, period, period_key)
+            print(
+                f"[GEMINI] {period} ({period_key}) 생성 완료 | model={model_used} | "
+                f"quad={report['quadrant']} | throttle={report['throttle']}"
+            )
+
+            # Upsert into Notion DB
+            if notion_token and notion_db_id and title_prop:
+                upsert_notion_report(
+                    token=notion_token,
+                    db_id=notion_db_id,
+                    title_prop=title_prop,
+                    report=report,
+                    module_labels=module_labels,
+                    overrides=overrides,
+                    news_items=news_items,
+                    model_used=model_used,
+                    now_kst=now_kst,
+                )
+
+            # Upsert into local archive JSON
+            entry = {
+                **report,
+                "date": now_kst.strftime("%Y-%m-%d"),
+                "updated_kst": now_kst.strftime("%Y-%m-%d %H:%M KST"),
+                "model": model_used,
+                "modules": module_labels,
+                "overrides": overrides,
+                "news_sources": [
+                    {"tier": n["tier"], "source": n["source"], "date": n["date"], "title": n["title"]}
+                    for n in news_items[:12]
+                ],
+            }
+            existing_reports = [
+                r
+                for r in archive.get("reports", [])
+                if not (r.get("period") == period and r.get("period_key") == period_key)
+            ]
+            archive["reports"] = [entry] + existing_reports
+            save_archive(archive)
+
+        except Exception as exc:
+            msg = f"{period} 실패: {exc}"
+            print(f"[ERROR] {msg}")
+            failures.append(msg)
+
+    if failures:
+        raise RuntimeError(" | ".join(failures))
+    print("[DONE] 모든 대상 주기 리포트 발행 완료.")
 
 
 if __name__ == "__main__":
