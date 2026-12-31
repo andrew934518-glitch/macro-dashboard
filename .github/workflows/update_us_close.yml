@@ -7,6 +7,20 @@ on:
     # 월~토 07:30 KST (UTC 22:30, 일~금 미국장 마감 반영)
     - cron: "30 22 * * 0-5"
   workflow_dispatch:
+    inputs:
+      report_periods:
+        description: "리포트 발행 주기 (auto | all | Daily | Weekly | Monthly | Quarterly | Yearly)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - all
+          - Daily
+          - Weekly
+          - Monthly
+          - Quarterly
+          - Yearly
 
 permissions:
   contents: write
@@ -104,7 +118,7 @@ jobs:
         continue-on-error: true
         run: python next_session_brief.py
 
-      - name: 10. Generate Macro Research Center (Daily · Monthly · Quarterly · Yearly)
+      - name: 10. Publish 5-Period Institutional Macro Research Center (Notion + Archive)
         id: daily_report
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 22 * * 0-5'
         continue-on-error: true
@@ -112,6 +126,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_MACRO_REPORT_DB_ID: ${{ secrets.NOTION_MACRO_REPORT_DB_ID }}
+          REPORT_PERIODS: ${{ inputs.report_periods || 'auto' }}
         run: python -u daily_macro_report.py
 
       - name: Commit and push updated artifacts
@@ -134,7 +149,6 @@ jobs:
             "docs/derivatives_calendar.html"
             "docs/next_session_brief.html"
             "docs/data/macro_reports_archive.json"
-            "docs/macro_research_center.html"
           )
           for f in "${FILES[@]}"; do
             if [ -f "$f" ]; then
@@ -147,7 +161,7 @@ jobs:
             exit 0
           fi
 
-          git commit -m "chore: US close & macro research center batch update"
+          git commit -m "chore: US close & 5-period macro research center update"
           git pull --rebase -X theirs origin main
           git push origin main
 
