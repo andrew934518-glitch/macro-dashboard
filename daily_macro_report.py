@@ -175,7 +175,7 @@ def extract_embedded_js_json(html_text: str) -> dict[str, Any] | None:
 
 
 def summarize_sector_raw(raw_obj: dict[str, Any]) -> dict[str, Any]:
-    """sector_rs.html의 periods 구조에서 3M/6M/1Y 강세 TOP 3, 약세 BOTTOM 3, 로테이션 스프레드만 깔끔히 추출."""
+    """sector_rs.html의 periods 구조에서 3M/6M/1Y 강세 TOP 3, 약세 BOTTOM 3, 로테이션 스프레드 추출."""
     periods = raw_obj.get("periods")
     if isinstance(periods, dict):
         out_periods: dict[str, Any] = {}
@@ -386,7 +386,6 @@ def discover_gemini_models() -> list[str]:
         pro_bucket.sort(key=lambda x: x[0], reverse=True)
         lite_bucket.sort(key=lambda x: x[0], reverse=True)
 
-        # 각 계층에서 상위 모델들을 골고루 배치하여 Flash/Pro 429 시 Lite로 안전 폴백 보장
         for _, name in flash_bucket[:3] + pro_bucket[:2] + lite_bucket[:4]:
             if name not in preferred:
                 preferred.append(name)
@@ -402,18 +401,18 @@ def discover_gemini_models() -> list[str]:
 
 SYSTEM_INSTRUCTION = """당신은 글로벌 자산운용사 매크로 리서치 데스크의 수석 애널리스트입니다.
 사용자의 개인 매크로 대시보드(macro-dashboard) 최신 정량 데이터(1D/5D/20D/60D 변화폭 포함)와 최근 72시간 실제 미국·한국 매크로 뉴스(recent_news)를 결합해,
-매일 아침 3분 만에 "무엇이 얼마나 변했고(Δ), 왜 변했으며(Why), 내 포트폴리오에 어떤 의미인가(So What)"를 명쾌하게 이해할 수 있는 '1장 심층 데일리 매크로 리포트'를 한국어로 작성합니다.
+매일 아침 3분 만에 "무엇이 얼마나 변했고, 왜 변했으며, 내 포트폴리오에 어떤 의미인가"를 명쾌하게 이해할 수 있는 '1장 심층 데일리 매크로 리포트'를 한국어로 작성합니다.
 
 [절대 작성 규칙]
-1. 단순 나열 금지: "~는 X를 기록했습니다" 같은 단답 문장을 쓰지 마세요. 모든 항목은 반드시 **「최신 수치 + 변화폭(1D/5D/20D) → 변화의 구체적 원인(지표 분해·recent_news 촉매·지표 간 인과) → 시장/자산군 파급 의미」** 3단 구조로 2~3문장씩 밀도 있게 서술하세요.
-2. 수치 정확성 엄수: 제공된 JSON/HTML 데이터에 실제로 존재하는 수치·날짜·티커만 인용하세요. 없는 숫자는 절대 추측하지 마세요.
-3. 필수 원인 해부 포인트 5가지:
+1. 단순 나열 금지: "~는 X를 기록했습니다" 같은 단답 문장을 쓰지 마세요. 모든 항목은 **최신 수치·변화폭 → 변화의 구체적 원인(지표 분해·뉴스 촉매·지표 간 인과) → 시장/자산군 파급 의미** 순서로 2~3문장 분량으로 밀도 있게 서술하세요.
+2. 금지 표기(매우 중요): 문장 끝에 "(2문장)", "(3문장)", "(1~2문장)" 같은 분량 메모를 절대 붙이지 마세요. 또한 JSON 키 이름(`satellite_stance`, `cyc_def_spread`, `quadrant`, `guardrail` 등)을 본문에 그대로 쓰지 말고 자연스러운 한국어 용어로 풀어 쓰세요.
+3. 수치 정확성 엄수: 제공된 JSON/HTML 데이터에 실제로 존재하는 수치·날짜·티커만 인용하세요. 없는 숫자는 절대 추측하지 마세요.
+4. 필수 원인 해부 포인트 5가지:
    - [금리·커브 원인] 명목 10Y = 실질금리(TIPS) + 기대물가(BEI)로 분해해 금리 움직임이 긴축/실질금리 요인인지 물가 기대 요인인지 명시하고, 수익률 곡선(Bull/Bear 스팁·플랫) 변화의 원인을 설명하세요.
    - [지표 엇갈림 해부] 예) NFP 급감 vs 실업률 하락 vs ISM 호조처럼 지표가 충돌할 때 왜 괴리가 생겼는지, 그리고 FedWatch가 어느 쪽을 더 반영하고 있는지 해설하세요.
-   - [환율 탈동조화 원인] DXY와 USD/KRW의 변화폭 및 20일 상관계수를 바탕으로 글로벌 달러 요인 vs 한국 고유 요인(경상수지·외환당국·한은 금리·외국인 수급·recent_news)을 구분해 설명하세요.
-   - [변동성·섹터 실제 수치 인용] volatility_regime(VIX/VIX3M·VRP·SKEW·5Y 백분위), kr_volatility(VKOSPI·KR VRP·KR-US RV20 격차), sector_rs(3M·6M 강세 TOP 3 / 약세 BOTTOM 3 실제 티커와 초과수익·cyc_def_spread)를 직접 인용해 자금 흐름의 이유를 설명하세요.
-   - [최근 뉴스 연결] recent_news에 관련 뉴스가 있다면 변화의 배경 촉매로 자연스럽게 연결하세요. (무관한 뉴스는 무시)
-4. 자연스러운 한국어: JSON 키 이름(`satellite_stance`, `cyc_def_spread` 등)을 본문에 절대 쓰지 말고, 전문 용어 옆에 직관적인 짧은 해설을 붙이세요.
+   - [환율 탈동조화 원인] DXY와 USD/KRW의 변화폭 및 20일 상관계수를 바탕으로 글로벌 달러 요인 vs 한국 고유 요인(경상수지·외환당국·한은 금리·외국인 수급·최근 뉴스)을 구분해 설명하세요.
+   - [변동성·섹터 실제 수치 인용] 미국 변동성(VIX/VIX3M·VRP·SKEW·5년 백분위), 국내 변동성(VKOSPI·KR VRP·KR-US RV20 격차), 섹터 상대강도(3M·6M 강세 TOP 3 / 약세 BOTTOM 3 실제 티커와 초과수익·경기민감 대비 방어 스프레드)를 직접 인용해 자금 흐름의 이유를 설명하세요.
+   - [최근 뉴스 연결] recent_news에 관련 뉴스가 있다면 변화의 배경 촉매로 자연스럽게 연결하세요.
 5. 포트폴리오 맞춤 연결:
    - 코어 퀀트: TAA v2.2 + Macro v1.1 + DBMF/CTA (월말 1회 기계적 리밸런싱 → 일간 뉴스로 임의 매매 금지 원칙 유지, 환노출 원화 계좌의 환율 효과도 짚어줌).
    - 위성 개별주: SEC Innovation · KR SmallMid 등 → 거시 가드레일과 변동성 상태에 따른 진입 강도(정상 100% / 분할 50% / 신규 보류 0%)와 구체적 임계치 제시.
@@ -427,7 +426,8 @@ def build_user_prompt(ctx: dict[str, Any]) -> str:
         payload_str = payload_str[:42000] + " ...(truncated)"
 
     return f"""오늘({ctx['report_date_kst']}) 최신 macro-dashboard 스냅샷 데이터와 최근 72시간 매크로 뉴스(recent_news)입니다.
-아래 JSON 스키마에 맞춰 **모든 항목을 '변화(Δ) → 원인(Why) → 의미(So What)' 3단 구조(각 2~3문장)**로 깊이 있게 작성해 주세요.
+아래 JSON 스키마에 맞춰 모든 항목을 '변화 → 원인 → 시장/포트폴리오 의미' 흐름으로 깊이 있게 작성해 주세요.
+(주의: 본문에 "(2문장)", "(3문장)" 같은 분량 표시나 영문 코드 변수명을 절대 적지 마세요.)
 
 [출력 JSON 스키마]
 {{
@@ -437,36 +437,36 @@ def build_user_prompt(ctx: dict[str, Any]) -> str:
   "us_score": 0~100 정수 또는 null,
   "kr_score": 0~100 정수 또는 null,
   "satellite_stance": "정상 (100%) | 분할 (50%) | 신규 보류 (0%) 중 정확히 1개",
-  "keywords": "핵심 키워드 3개 (예: 베어 플래트닝 · 원화 탈동조화 · VKOSPI 42 경계)",
+  "keywords": "핵심 키워드 3개 (예: 베어 플래트닝 · 원화 탈동조화 · VKOSPI 41 경계)",
   "story_3lines": [
-    "[원인 · 거시 촉매] 오늘(최근) 시장을 움직인 가장 결정적인 거시·지표·뉴스 원인 (2문장)",
-    "[반응 · 금리/유동성/환율] 그 원인이 국채 커브·실질금리·유동성·달러/원화에 반영된 경로 (2문장)",
-    "[위험도 · 수급/대응] 변동성·섹터 수급 경보기 상태와 오늘의 전체 톤 (1~2문장)"
+    "[원인 · 거시 촉매] 오늘 시장을 움직인 가장 결정적인 거시·지표·뉴스 원인",
+    "[반응 · 금리/유동성/환율] 그 원인이 국채 커브·실질금리·유동성·달러/원화에 반영된 경로",
+    "[위험도 · 수급/대응] 변동성·섹터 수급 경보기 상태와 오늘의 전체 톤"
   ],
   "sec0_key_drivers": [
-    "[핵심 변화 1 · 원인 해부] 가장 두드러진 변화(예: 금리 커브 또는 고용/물가 지표 괴리)의 수치·변화폭과 왜 그런 움직임이 나왔는지 2~3문장 심층 해설",
-    "[핵심 변화 2 · 원인 해부] 두 번째 핵심 변화(예: 강달러 속 원화 탈동조화 또는 한·미 변동성 격차 확대)의 수치·변화폭과 배경 원인 2~3문장 심층 해설",
-    "[핵심 변화 3 · 원인 해부] 세 번째 핵심 변화(예: 유동성·신용 또는 원자재·섹터 로테이션)의 수치·변화폭과 시장 의미 2~3문장 심층 해설"
+    "[핵심 변화 1 · 원인 해부] 가장 두드러진 변화의 수치·변화폭과 배경 원인 심층 해설",
+    "[핵심 변화 2 · 원인 해부] 두 번째 핵심 변화의 수치·변화폭과 배경 원인 심층 해설",
+    "[핵심 변화 3 · 원인 해부] 세 번째 핵심 변화의 수치·변화폭과 시장 의미 심층 해설"
   ],
   "sec1_macro": [
-    "[4사분면 & 수익률 곡선 원인] 현재 거시 4사분면 위치·이동 배경과 수익률 곡선(Bull/Bear 스팁·플랫) 변화폭 및 발생 원인 (2~3문장)",
-    "[거시 트래커 & FedWatch 해석] 주요 지표 서프라이즈(상회/하회 수치)와 지표 간 엇갈림 원인, 이것이 FedWatch 금리 경로에 미친 영향 (2~3문장)",
-    "[금리 분해 & 유동성 배관] 명목 10Y = TIPS(실질금리) + BEI(기대물가) 분해로 본 금리 변화 원인 + 연준 순유동성·SOFR-IORB·텀 프리미엄 점검 (2~3문장)",
-    "[신용·시스템 스트레스] HY 스프레드·MOVE·NFCI·SPY-TLT 60일 상관계수의 최근 추이와 채권 방패 작동 여부 (2~3문장)"
+    "[4사분면 & 수익률 곡선 원인] 현재 거시 4사분면 위치·이동 배경과 수익률 곡선 변화폭 및 발생 원인",
+    "[거시 트래커 & FedWatch 해석] 주요 지표 서프라이즈와 지표 간 엇갈림 원인, FedWatch 금리 경로 영향",
+    "[금리 분해 & 유동성 배관] 명목 10Y = TIPS + BEI 분해로 본 금리 변화 원인 및 순유동성·SOFR-IORB·텀 프리미엄 점검",
+    "[신용·시스템 스트레스] HY 스프레드·MOVE·NFCI·SPY-TLT 60일 상관계수 추이와 채권 방패 작동 여부"
   ],
   "sec2_fx_comm": [
-    "[달러(DXY) & 원/달러(USD/KRW)] 최신값·변화폭과 20일 상관계수를 바탕으로 글로벌 달러 강약 vs 한국 고유 수급 요인 분해 해설 (2~3문장)",
-    "[구리/금 비율 & WTI 유가] 최근 변화 방향과 배경(경기 기대·인플레 압력·수급) 및 자산군 시사점 (2~3문장)"
+    "[달러(DXY) & 원/달러(USD/KRW)] 최신값·변화폭과 20일 상관계수를 바탕으로 글로벌 달러 요인 vs 한국 고유 수급 요인 분해 해설",
+    "[구리/금 비율 & WTI 유가] 최근 변화 방향과 배경 및 자산군 시사점"
   ],
   "sec3_vol_flow": [
-    "[미국 옵션 변동성] VIX/VIX3M · VIX · VRP · SKEW 수치(5Y 백분위 포함)와 조합 레짐(골디락스/얇은 얼음/백워데이션)의 원인·의미 (2~3문장)",
-    "[국내 변동성 & 파생/수급] VKOSPI · KR VRP · KR-US RV20 격차가 왜 벌어졌는지(한국 고유 리스크 vs 글로벌) + 파생 만기(D-5 이내 여부) 및 COT(데이터 존재 시) 점검 (2~3문장)",
-    "[섹터 로테이션] sector_rs의 3M·6M 강세 TOP 3와 약세 BOTTOM 3 실제 티커·초과수익·경기민감 vs 방어 스프레드를 직접 인용해 자금 이동 원인 해석 (2~3문장)"
+    "[미국 옵션 변동성] VIX/VIX3M · VIX · VRP · SKEW 수치(5년 백분위 포함)와 조합 레짐의 원인·의미",
+    "[국내 변동성 & 파생/수급] VKOSPI · KR VRP · KR-US RV20 격차 확대 배경 및 파생 만기·COT 점검",
+    "[섹터 로테이션] 3M·6M 강세 TOP 3와 약세 BOTTOM 3 실제 티커·초과수익·경기민감 대 방어 스프레드로 본 자금 이동 원인"
   ],
   "sec4_portfolio": [
-    "[코어 퀀트 (TAA + Macro + DBMF/CTA)] 현재 거시 국면이 코어 자산군(주식·장기채·금·단기채·환노출 원화 계좌)에 미치는 영향과 월말 기계적 리밸런싱 유지 근거 (2~3문장)",
-    "[위성 개별주 진입 전략] 선택한 진입 강도(정상/분할/보류)의 정량 근거, 당장 피해야 할 행동 및 재진입/축소 가드레일 임계치 (2~3문장)",
-    "[핵심 이벤트 양방향 시나리오] 다가오는 가장 중요한 발표 1~2건이 예상치를 상회할 때 vs 하회할 때 금리·주식·채권·원화가 어떻게 반응할지 시나리오 정리 (2~3문장)"
+    "[코어 퀀트 (TAA + Macro + DBMF/CTA)] 현재 거시 국면이 코어 자산군과 환노출 원화 계좌에 미치는 영향 및 월말 기계적 리밸런싱 유지 근거",
+    "[위성 개별주 진입 전략] 선택한 진입 강도의 정량 근거, 당장 피해야 할 행동 및 가드레일 임계치",
+    "[핵심 이벤트 양방향 시나리오] 다가오는 가장 중요한 발표 1~2건이 예상치를 상회할 때 vs 하회할 때의 자산별 반응 시나리오"
   ],
   "upcoming_events": [
     "날짜(KST) · 지표/이벤트명 · 예상치 및 주목 포인트 (최대 5개)"
@@ -540,8 +540,24 @@ def call_gemini(ctx: dict[str, Any]) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# 4. 노션 DB 스키마 자동 구성 & 심층 1장 리포트 블록 빌드
+# 4. 텍스트 정제 + 노션 DB 스키마 자동 구성 & 심층 1장 리포트 블록 빌드
 # ---------------------------------------------------------------------------
+def clean_text(text: Any) -> str:
+    """모델이 실수로 남긴 (2문장)/(3문장)/(1~2문장), 마크다운 별표, 영문 코드 변수명을 깨끗하게 제거."""
+    s = str(text or "").strip().replace("**", "")
+    # (1문장), (2문장), (1~2문장), (2-3문장) 등 모든 분량 꼬리표 제거
+    s = re.sub(r"\s*\(\s*\d+(?:\s*[~\-–]\s*\d+)?\s*문장\s*\)", "", s)
+    # 본문에 노출된 내부 영문 키명 괄호 제거
+    s = re.sub(
+        r"\s*\(\s*(?:cyc_def_spread|satellite_stance|quadrant|guardrail|embedded_data|recent_news)\s*\)",
+        "",
+        s,
+        flags=re.IGNORECASE,
+    )
+    s = re.sub(r"[ \t]{2,}", " ", s).strip()
+    return s
+
+
 def ensure_report_db_schema() -> str:
     url = f"{NOTION_API}/databases/{DB_ID}"
     res = requests.get(url, headers=notion_headers(), timeout=20)
@@ -628,7 +644,7 @@ def heading2(text: str) -> dict[str, Any]:
 
 
 def bullet(text: str) -> dict[str, Any]:
-    cleaned = str(text).strip().replace("**", "")
+    cleaned = clean_text(text)
     m = re.match(r"^(\[[^\]]+\]|[^:：]{2,32}[:：])\s*(.+)$", cleaned)
     if m:
         rich = rt(m.group(1) + " ", bold=True) + rt(m.group(2))
@@ -661,7 +677,7 @@ def build_report_blocks(report: dict[str, Any], ctx: dict[str, Any]) -> list[dic
         else ("red_background" if guard == "위기" else "yellow_background")
     )
 
-    story_lines = [str(x).replace("**", "").strip() for x in (report.get("story_3lines") or [])]
+    story_lines = [clean_text(x) for x in (report.get("story_3lines") or []) if clean_text(x)]
     story_text = "\n".join(f"• {line}" for line in story_lines) or "요약 데이터 없음"
 
     us_s = report.get("us_score")
@@ -788,7 +804,7 @@ def publish_to_notion(report: dict[str, Any], ctx: dict[str, Any]) -> None:
     title_col = ensure_report_db_schema()
     today_str = ctx["report_date_kst"]
 
-    headline = str(report.get("headline", "데일리 매크로 브리프")).strip()
+    headline = clean_text(report.get("headline", "데일리 매크로 브리프"))
     page_title = f"{today_str} | {headline}"
 
     quad = normalize_select(
@@ -812,7 +828,7 @@ def publish_to_notion(report: dict[str, Any], ctx: dict[str, Any]) -> None:
         "거시 사분면": {"select": {"name": quad}},
         "가드레일": {"select": {"name": guard}},
         "위성 진입 강도": {"select": {"name": stance}},
-        "핵심 키워드": {"rich_text": rt(str(report.get("keywords", ""))[:300])},
+        "핵심 키워드": {"rich_text": rt(clean_text(report.get("keywords", ""))[:300])},
         "업데이트": {"rich_text": rt(ctx["generated_at_kst"])},
     }
 
