@@ -2,8 +2,10 @@ name: Master - KR Close Update
 
 on:
   schedule:
-    # 월~금 16:30 KST (UTC 07:30, 한국장 마감 후)
+    # 월~금 16:30 KST (UTC 07:30, 한국장 마감 직후 1차 갱신)
     - cron: "30 7 * * 1-5"
+    # 화~토 07:15 KST (UTC 22:15, KRX 확정 VKOSPI 반영 — 07:30 US배치·데일리 리포트 직전)
+    - cron: "15 22 * * 1-5"
   workflow_dispatch:
 
 permissions:
@@ -75,8 +77,8 @@ jobs:
 
           FILES=(
             "macro_data.json"
-            "docs/kr_volatility.html"
             "vkospi_cache.json"
+            "docs/kr_volatility.html"
             "docs/data/fx_commodities.json"
             "docs/fx_commodities.html"
             "docs/derivatives_calendar.html"
