@@ -1,6 +1,7 @@
 import json
 import os
 import time
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -24,7 +25,83 @@ def fetch_close(symbol: str, period: str = "6y") -> pd.Series:
         s.index = s.index.tz_localize(None)
     s.index = s.index.normalize()
     s = s[~s.index.duplicated(keep="last")]
+    return s.sort_index()
+
+
+def fetch_naver_index_close(symbol: str, count: int = 1600) -> pd.Series:
+    """네이버 금융 공식 KRX 일봉(KOSPI/KOSDAQ) 수집 — 야후 파이낸스 당일/폐장일 누락 보강용."""
+    url = (
+        f"https://fchart.stock.naver.com/sise.nhn"
+        f"?symbol={symbol}&timeframe=day&count={count}&requestType=0"
+    )
+    res = requests.get(
+        url,
+        headers={"User-Agent": "Mozilla/5.0 (compatible; MacroDashboardBot/1.0)"},
+        timeout=15,
+    )
+    res.raise_for_status()
+    root = ET.fromstring(res.content)
+
+    rows: list[tuple[pd.Timestamp, float]] = []
+    for item in root.findall(".//item"):
+        raw = item.attrib.get("data", "")
+        parts = raw.split("|")
+        if len(parts) < 5:
+            continue
+        dt_str, close_str = parts[0].strip(), parts[4].strip()
+        if not dt_str or not close_str:
+            continue
+        try:
+            dt_val = pd.to_datetime(dt_str, format="%Y%m%d")
+            c_val = float(close_str)
+            if c_val > 0:
+                rows.append((dt_val, c_val))
+        except Exception:
+            continue
+
+    if not rows:
+        raise RuntimeError(f"네이버 금융 데이터 비어 있음: {symbol}")
+
+    s = pd.Series(
+        [v for _, v in rows],
+        index=pd.DatetimeIndex([d for d, _ in rows]),
+        dtype=float,
+    )
+    s = s[~s.index.duplicated(keep="last")].sort_index()
     return s
+
+
+def fetch_kr_index_close(yf_symbol: str, naver_symbol: str) -> pd.Series:
+    """네이버 공식 일봉(최신 확정치 우선) + 야후 파이낸스(장기 6년치 보완) 병합."""
+    nv_s: pd.Series | None = None
+    yf_s: pd.Series | None = None
+
+    try:
+        nv_s = fetch_naver_index_close(naver_symbol, count=1600)
+    except Exception as e:
+        print(f"[WARN] Naver {naver_symbol} 조회 실패({e}) -> yfinance 폴백")
+
+    try:
+        yf_s = fetch_close(yf_symbol, period="6y")
+    except Exception as e:
+        print(f"[WARN] yfinance {yf_symbol} 조회 실패({e})")
+
+    if nv_s is not None and yf_s is not None:
+        merged = nv_s.combine_first(yf_s).sort_index()
+        print(
+            f"[KR_INDEX] {naver_symbol}: naver_last={nv_s.index[-1].strftime('%Y-%m-%d')} | "
+            f"yf_last={yf_s.index[-1].strftime('%Y-%m-%d')} | "
+            f"merged_last={merged.index[-1].strftime('%Y-%m-%d')}"
+        )
+        return merged
+    if nv_s is not None:
+        print(f"[KR_INDEX] {naver_symbol}: naver_only last={nv_s.index[-1].strftime('%Y-%m-%d')}")
+        return nv_s
+    if yf_s is not None:
+        print(f"[KR_INDEX] {naver_symbol}: yf_only last={yf_s.index[-1].strftime('%Y-%m-%d')}")
+        return yf_s
+
+    raise RuntimeError(f"국내 지수 수집 모두 실패: {naver_symbol} / {yf_symbol}")
 
 
 def calc_rv20(series: pd.Series) -> pd.Series:
@@ -65,7 +142,6 @@ def update_vkospi_series(target_dates: pd.DatetimeIndex) -> pd.Series:
             cache = {}
 
     if KRX_API_KEY:
-        # 최초 실행 시 최근 1년(약 250거래일)만 백필, 이후에는 누락된 최근 거래일만 증분 조회
         one_year_ago = target_dates.max() - pd.DateOffset(years=1)
         recent_dates = [d for d in target_dates if d >= one_year_ago]
         missing = [d for d in recent_dates if d.strftime("%Y-%m-%d") not in cache]
@@ -95,8 +171,8 @@ def update_vkospi_series(target_dates: pd.DatetimeIndex) -> pd.Series:
 
 
 def build_dataset() -> dict:
-    ks11 = fetch_close("^KS11")
-    kq11 = fetch_close("^KQ11")
+    ks11 = fetch_kr_index_close("^KS11", "KOSPI")
+    kq11 = fetch_kr_index_close("^KQ11", "KOSDAQ")
     spx = fetch_close("^GSPC")
     usdkrw = fetch_close("KRW=X")
 
