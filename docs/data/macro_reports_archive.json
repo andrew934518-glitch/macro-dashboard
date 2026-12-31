@@ -1,5 +1,5 @@
 {
-  "updated_kst": "2026-12-31 18:15 KST",
+  "updated_kst": "2026-12-31 20:53 KST",
   "daily": [
     {
       "period_type": "daily",
@@ -256,6 +256,549 @@
         "[www.stonex.com] US Dollar Forecast: DXY Seven-Week Rally Faces Make-or-Break Resistance - www.stonex.com",
         "[FXEmpire] US Dollar Price Forecast: DXY Tests 107.09 as EUR/USD, GBP/USD Slide After Fed Minutes - FXEmpire",
         "[Bloomberg.com] Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap - Bloomberg.com"
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "period": "Yearly",
+      "period_key": "2026",
+      "title": "2026 결산: 고금리 고착과 장기 부채 사이클의 분기점",
+      "quadrant": "침체/디스인플레",
+      "guardrail": "경계",
+      "throttle": "경계 50%",
+      "summary": "2026년 말 미국 10년물 5.07%·연준 금리 4.25% 고착 속 애틀랜타 연은 GDPNow 0.8% 둔화와 국내 VKOSPI 41.49 스트레스가 중첩되어 위성 스로틀을 50%로 축소 운용합니다.",
+      "executive_bullets": [
+        "미국 10년물 국채금리 5.07%(실질금리 2.89% + BEI 2.16%)와 2s10s 스프레드 +22bp로 베어 플래트닝 기조 지속, 경기 침체·디스인플레(Q4, G=-0.66, I=-1.56) 궤적 진입",
+        "달리오 장기 부채 사이클상 미국은 통화정책(MP1/MP2) 한계에 직면한 '실 밀기' 후기 국면이며, 일마넨 프레임워크상 주식·국채 상관계수 -0.32 복원으로 전통 분산 효과 일부 회복",
+        "국내 VKOSPI 41.49(KR-US 스프레드 +18.13%p) 급등으로 자동 감지 이상신호(VOL_STRESS)가 발동됨에 따라 위성 신규 진입을 50% 분할로 통제하고 코어는 격리 유지"
+      ],
+      "sections": [
+        {
+          "heading": "1. 연간 거시 결산: 성장·물가·통화·자산군 대차대조표",
+          "body": "2026년 글로벌 거시 환경은 탈인플레이션 경로의 정체와 높은 실질금리 레벨 유지로 요약된다.\n- 거시 지표 3층 분해 (수준·추세·유량):\n * 미국 10년물 국채금리 수준(Level)은 5.07%로 마감했으며, 실질금리(TIPS 10Y) 2.89%와 10년물 기대인플레이션(BEI 10Y) 2.16%로 분해된다. 20일 기준 10년물 금리는 +0.2bp로 횡보했으나 연간 단위로는 고금리 레벨이 견고하게 고착화됐다.\n * 수익률 곡선(2s10s)은 +22bp로 전월비 확대됐으나, 연준 의사록에서 확인된 매파적 추가 인상 기조와 2년물 금리 반등(4.85%)이 맞물려 20일 추세상 '베어 플래트닝' 레짐이 유지되고 있다.\n * 성장 및 고용 유량(Flow): 11월 비농업고용(NFP)은 -6K로 컨센서스(+90K)를 -96K 대폭 하회했고, 애틀랜타 연은 GDPNow 4분기 추정치는 직전 +1.5%에서 +0.8%로 둔화되며 성장 모멘텀 약화를 실증했다. 반면 Core PCE(YoY)는 3.40%, Core CPI(YoY)는 2.90%로 컨센서스에 부합했으나 한은 물가상황점검회의 및 미국 FOMC 의사록에 명시된 바와 같이 2% 복귀 경로는 지연되고 있다.\n- 유동성 배관(Plumbing): 연준 순유동성은 5.885조 달러(4주 순변화 +770억 달러)로 집계됐다. 세부적으로 연준 총자산(WALCL) 6.758조 달러(+260억 달러), TGA 잔고 0.873조 달러(-510억 달러 유동성 방출 효과), ON RRP 10억 달러(고갈 지속)로 유동성 버퍼가 재정 방출에 의존하는 구조다. SOFR-IORB 스프레드는 +6.0bp(역사적 97백분위)로 단기 자금시장의 미세 경색 압력이 잔존한다.\n- 자산군 연간 성과: S&P 500은 연간 +7.4% 상승에 그친 반면, 원자재·에너지의 차별화가 뚜렷했다. 미국 11개 섹터의 1년 성과는 에너지(XLE, +43.1%, RS 133.27), 헬스케어(XLV, +18.0%), 필수소비재(XLP, +16.1%), IT(XLK, +14.2%) 순으로 상위를 기록했고, 임의소비재(XLY, -1.4%)와 커뮤니케이션(XLC, -2.0%)은 하위를 맴돌며 경기순환주와 방어주 간 스프레드가 -6.67%p로 벌어졌다."
+        },
+        {
+          "heading": "2. 레이 달리오 장기 부채 대사이클 7단계 좌표 & MP1/MP2/MP3 정책 조합 평가 (명목성장 vs 명목금리)",
+          "body": "레이 달리오의 부채 위기 원칙에 입각했을 때, 2026년 말 글로벌 경제는 장기 부채 대사이클(Big Debt Cycle)의 제6단계인 '실 밀기(Pushing on a String)' 후기 및 제7단계(재정 지배와 리플레이션 압력)의 경계선에 위치한다.\n- 명목 GDP 성장률 vs 명목 10년물 국채금리 격차:\n * 미국의 4분기 실질성장률 추정치(GDPNow +0.8%)와 Core PCE(3.40%)를 합산한 명목 GDP 성장률은 약 4.2% 수준에 머문다. 반면 미국 10년물 국채금리는 5.07%로 명목 성장률을 상회하고 있다.\n * 달리오의 '아름다운 디레버리징(Beautiful Deleveraging)'이 성립하기 위한 대전제인 `명목 소득 성장률 > 명목 차입 이자율` 부등식이 역전됨에 따라, 정부와 민간의 부채 상환 부담이 신규 차입 여력을 압박하는 구조적 긴장 구간에 진입했다.\n- 정책 조합 진화 (MP1 · MP2 · MP3) 진단:\n * MP1(전통적 금리 정책): 기준금리 상단 4.25% 및 페드워치상 2027년 상반기 추가 금리 인상 확률(1월 동결 88.0%, 3월 4.50~4.75% 확률 72.6%)이 반영되며 실물 경기 부양 도구로서의 유효성이 차단됐다.\n * MP2(양적완화/대차대조표): 연준 총자산이 6.758조 달러로 횡보하며 대규모 자산 매입의 한계효용이 고갈됐다.\n * MP3(재정-통화 결합 주도): 트럼프 행정부의 15% 구리 관세 부과와 대규모 재정적자 기조는 인플레이션 기대를 자극(구리/금 비율 1.685로 20일간 +10.9% 급등)하고 있다. 중앙은행이 금리를 낮추지 못하는 상태에서 재정이 성장을 견인하려는 MP3 정책 쏠림은 텀 프리미엄(10년 ACM 0.90%, 96백분위)을 고착화시키는 주원인으로 작용한다.\n- 한국 부채 사이클 좌표: 한국 10년물 금리는 3.68%로 미국과의 금리 역전폭이 1.39%p에 달한다. 12월 국내 소비자물가 상승률이 2.9%로 반등한 가운데 한미 금리차와 외환시장 불안이 한국은행의 독자적 완화 여력을 제약하여 내수 부채 조정을 지연시키고 있다."
+        },
+        {
+          "heading": "3. 안티 일마넨 장기 기대수익률(3D 큐브) 및 60/40 vs 리스크패리티/CTA 구조적 우위 점검",
+          "body": "안티 일마넨의 기대수익률 3D 큐브(자산군 × 팩터 스타일 × 거시 레짐) 모델을 통해 진단한 중장기 자산 배분 환경은 '저기대수익률 고착화' 국면이다.\n- 3대 빌딩블록 정밀 분해:\n * 국채(Gov Bonds): 초기 명목 수익률(10Y 5.07%, TIPS 실질 2.89%)이 과거 10년 대비 크게 높아져 사전적 이자수익(Carry) 버퍼는 확보됐다. 다만 텀 프리미엄 0.90%가 하방 경직성을 형성하고 있어 밸류에이션 평균회귀에 의한 자본이득 기대치는 제한적이다.\n * 주식(Equities): S&P 500의 높은 밸류에이션과 4분기 GDPNow 0.8% 둔화 환경에서 실질 EPS 성장이 둔화되는 반면, 장기 할인율(10년물 5.07%)이 밸류에이션 상단을 강하게 제약하고 있다.\n * 크레딧(Credits): 하이일드 OAS는 3.51%로 역사적 좁은 구간에 머물러 있어 손실 흡수 버퍼(Credit Risk Premium)가 극도로 얇다. 일마넨의 분해 원리에 따르면 경기 둔화 시 강등 및 부도 손실을 차감한 실현 초과수익은 마이너스로 반전될 위험이 크다.\n- 주식-채권 상관계수와 '채권 방패' 복원 평가:\n * SPY-TLT 60일 상관계수는 -0.32(20일 전 -0.09)로 음수 영역에 확고히 안착했다. 이는 2022~2024년의 공급 충격 레짐(상관 양수)에서 벗어나, 성장 둔화가 금리 하락을 견인하는 '디스인플레/수요 둔화 레짐'의 특성이 작동하기 시작했음을 의미한다.\n- 60/40 vs 리스크패리티/CTA 구조적 비교:\n * 주식-국채 음의 상관관계가 복원됨에 따라 전통 60/40의 분산 효과는 저점을 통과했다. 그러나 원자재 관세 충격(구리 관세)과 에너지 변동성(WTI 81.06달러, 일간 +6.16%)이 상존하는 환경에서는 주식·채권만으로 포트폴리오를 방어할 수 없다.\n * 상관계수 매트릭스상 DBMF(추세추종 CTA)는 TLT와 -0.45, GLD와 -0.17, SPY와 0.28을 기록하며 독자적인 분산 가치를 입증하고 있다. 4사분면 전 영역에서 안정적 팩터 수익을 창출하는 리스크패리티와 CTA(DBMF)를 코어에 결합하는 전략의 구조적 우위가 재확인된다."
+        },
+        {
+          "heading": "4. 하워드 막스 마켓 사이클 대좌표 & 내년 3대 시나리오(Base / Bull / Bear 확률 및 자산 반응)",
+          "body": "하워드 막스의 마켓 진자(Market Pendulum) 관점에서 볼 때, 현재 글로벌 신용 창구는 모순적 균형 상태에 놓여 있다.\n- 신용 및 심리 진자 측정: NFCI 지수는 -0.458로 표면적 금융여건은 여전히 완화적이며, 하이일드 스프레드(3.51%) 역시 과열 국면의 특성을 보인다. 그러나 미국 채권 변동성(MOVE 88.64)과 옵션 스큐 지수(149.1, 76백분위)는 기관 투자자들의 꼬리위험 풋 수요가 잠재해 있음을 가리킨다. 특히 국내 시장은 VKOSPI가 41.49로 극단적 스트레스 영역에 진입해 있어 글로벌과 로컬의 심리 진자가 심각하게 괴리되어 있다.\n- 내년(2027년) 3대 시나리오 매트릭스:\n 1. [Base Scenario: 고금리 고착 속 성장 둔화 (확률 55%)]\n - 전개: 연준이 기준금리를 4.25~4.75% 범위에서 동결 또는 미세 조정하고, Core PCE는 2% 후반에서 하방 경직성을 보임. 실질 GDP 성장은 1% 내외로 둔화.\n - 자산 반응: 10년물 금리는 4.80~5.20% 박스권 등락. 주식 시장은 멀티플 축소 압력을 받으며 퀄리티·배당 가치주 중심의 선별 장세. SPY-TLT 상관 음수 유지로 채권 방패 정상 작동.\n 2. [Bull Scenario: 생산성 혁신과 골디락스 복귀 (확률 25%)]\n - 전개: AI 인프라 투자 회수 본격화로 생산성 향상, 임금 상승률 둔화(AHE 3.0% 유지) 속 인플레이션 2.3% 이하 하향 안정, 연준의 질서 있는 중립금리 유도.\n - 자산 반응: 10년물 금리 4.20% 수준으로 하향 안정화, 커브 불 스티프닝. 빅테크(XLK) 주도권 복원 및 KOSPI를 비롯한 글로벌 위험자산 밸류에이션 리레이팅.\n 3. [Bear Scenario: 관세발 스태그플레이션 및 부채 압박 (확률 20%)]\n - 전개: 트럼프 행정부의 관세 조치 확산(구리 15% 등)과 중동 지정학적 충격으로 유가 재급등, 10년물 BEI 2.5% 돌파. 연준의 비자발적 금리 인상(5%대 진입).\n - 자산 반응: 10년물 금리 5.5% 돌파, 베어 스티프닝 심화. 주식·채권 동반 급락(상관관계 양수 전환). 원자재·금(GLD) 및 DBMF/CTA만 독점적 수익 창출."
+        },
+        {
+          "heading": "5. 내년 코어·위성 포트폴리오 구조 원칙 & 연간 핵심 반증 조건",
+          "body": "거시 불확실성과 변동성 스트레스 환경에서 포트폴리오 거버넌스 원칙을 엄격히 집행한다.\n- 포트폴리오 거버넌스 및 계층별 실행 방침:\n * 코어 퀀트 (TAA v2.2 + Macro v1.1 + DBMF/CTA): 완전 격리(Firewall)를 유지한다. 단기 매크로 지표나 일간 변동성 스파이크를 이유로 기계적 자산 배분을 임의 조정하지 않는다. SPY-TLT 상관계수 -0.32로 채권의 침체 방어력이 복원되었고 DBMF의 낮은 상관성(SPY 대비 0.28)이 확인되므로 정기 월말 리밸런싱만을 엄격히 집행한다.\n * 위성 개별주 (SEC Innovation · Bottleneck · KR SmallMid VQI): 리스크 스로틀 '경계 50%'를 발동한다. 비록 미국 VIX는 16.82로 안정권이나, 국내 VKOSPI가 41.49로 40을 초과하고 KR-US 실현변동성 스프레드가 +18.13%p로 벌어지는 등 로컬 변동성 스트레스(VOL_STRESS)가 명확하다. 신규 진입 비중을 50%로 축소하고 분할 매수를 적용하며, 위성 자산의 30~50%를 현금으로 유보한다.\n * FX 환노출 관리: USD/KRW는 1,329.8원 수준으로 20일간 +0.2% 횡보 중이다. 비헤지 해외 계좌의 특성상 환율 하락 시 환차손이 발생하므로 단기 원화 강세 전환 리스크를 감안해 무리한 해외 주식 레버리지를 지양한다.\n- 연간 포트폴리오 운용 결론: 자본 보존을 최우선으로 하여 코어의 멀티에셋 다변화 효과를 신뢰하고, 위성 포트폴리오는 현금 버퍼를 확충한 채 고변동성 국면의 진정을 확인 후 점진적으로 공격성을 회복한다."
+        }
+      ],
+      "falsification_triggers": [
+        "미국 10년물 BEI가 2.40%를 상회하고 SPY-TLT 60일 상관계수가 +0.20 이상으로 반전될 경우, '침체·디스인플레(Q4)' 진단을 철회하고 '스태그플레이션(Q3)' 레짐으로 공식 전환한다.",
+        "VKOSPI가 25.0 이하로 하향 안착하고 미국 IVTS가 0.90 미만의 가파른 콘탱고로 진입할 경우, 위성 개별주 리스크 스로틀을 '경계(50%)'에서 '정상(100%)'으로 전면 상향 복구한다."
+      ],
+      "cited_news_indices": [
+        0,
+        1,
+        3,
+        4,
+        9,
+        10,
+        16
+      ],
+      "date": "2026-12-31",
+      "updated_kst": "2026-12-31 20:45 KST",
+      "model": "gemini-3.7-flash",
+      "modules": [
+        "03 4사분면·방패",
+        "05 신용·부채사이클",
+        "06 변동성·스로틀"
+      ],
+      "overrides": [
+        "VOL_STRESS(IVTS=None, VIX=16.82, VKOSPI=41.49, KR_VRP=3.0)"
+      ],
+      "news_sources": [
+        {
+          "tier": "Official",
+          "source": "Federal Reserve (Press)",
+          "date": "2026-12-31",
+          "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "CNBC",
+          "date": "2026-12-31",
+          "title": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "WSJ",
+          "date": "2026-12-31",
+          "title": "Treasury, Gilt Yields Jump in Shortened Trading Day"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Bloomberg.com",
+          "date": "2026-12-31",
+          "title": "Fed Minutes Show All Officials Supported December Rate Hike"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "CNBC",
+          "date": "2026-12-31",
+          "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "WSJ",
+          "date": "2026-12-31",
+          "title": "Fed Officials Worried This Month That Inflation Progress Has Stalled"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Australian shares set for smallest annual gain since 2014 as inflation, rate hikes bite"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "WSJ",
+          "date": "2026-12-31",
+          "title": "Copper Jumps After U.S. Imposes New Tariff"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "What do Trump's new copper tariffs cover and who supplies the US?"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Trump hits refined copper imports with 15% import tariff"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Bloomberg.com",
+          "date": "2026-12-31",
+          "title": "Copper Spikes After US Announces Tariffs on Imports of the Metal"
+        }
+      ]
+    },
+    {
+      "period": "Quarterly",
+      "period_key": "2026-Q4",
+      "title": "2026-Q4 | 금리 재상승 압력 속 국채 방패 복원과 분기 레짐 평가",
+      "quadrant": "침체/디스인플레",
+      "guardrail": "경계",
+      "throttle": "경계 50%",
+      "summary": "2026-Q4 거시 레짐은 경기·물가 지수 하락으로 4사분면(침체/디스인플레)에 진입함. SPY-TLT 60D 상관계수(-0.32)로 국채 방패가 복원되었으나, 연준의 매파적 긴축 재개 기조와 국내 VKOSPI(41.49)의 극단적 발작으로 위성 스로틀은 '경계 50%'를 집행함.",
+      "executive_bullets": [
+        "레짐 전환 & 국채 방패: 4사분면(침체/디스인플레: Growth -0.66, Inflation -1.56) 진입과 함께 SPY-TLT 60D 상관계수가 -0.32로 음전하여 전통 채권의 듀레이션 방어력이 복원됨.",
+        "통화정책 & 대차대조표 배관: 연준 12월 의사록의 매파적 기조(2027년 초 금리 인상 파이프라인 88% 반영) 속에서 10년물 금리는 5.07%로 상승했으나, 연준 순유동성은 $5.885T로 TGA 집행에 힘입어 방어되는 중.",
+        "포트폴리오 거버넌스: 코어 퀀트(TAA/Macro/CTA)는 4사분면 하 방어 스탠스를 월말 리밸런싱으로 기계적 유지하며, 위성 개별주는 국내 VKOSPI(41.49) 스트레스를 반영해 '경계 50%' 스로틀을 엄격 적용함."
+      ],
+      "sections": [
+        {
+          "heading": "1. 분기 거시 레짐 결산 & 구조적 상관관계 변화 (Old Normal vs New Normal · 60D 궤적)",
+          "body": "2026년 4분기 글로벌 매크로 환경은 펀더멘털 지표의 성장 둔화와 물가 하향 안정화가 동시 진행되며 거시 4사분면 상 '침체·디스인플레(Q4: Growth -0.66, Inflation -1.56)' 국면에 안착했습니다. 3분기 중 나타났던 인플레이션 경계감(Q2/Q3 리플레이션 궤적)이 반전됨에 따라 자산 간 구조적 상관관계에도 중대한 기점이 관측되었습니다.\n\n- 주식-채권 상관관계의 부호 전환(Regime-Conditional Sign-Flip): Antti Ilmanen과 John Murphy의 팩터 레짐 프레임워크에 따르면, 공급 충격 국면에서 양(+)으로 치솟았던 SPY-TLT 60D 상관계수가 이번 분기 말 `-0.32`로 뚜렷하게 음(-)]전했습니다. 이는 시장의 주된 공포가 '인플레이션에 따른 연준의 자의적 긴축'에서 '실질 경기 둔화 및 기업 이익 훼손'으로 이동했음을 의미하며, 주가 급락 시 국채 금리가 하락(가격 상승)해 포트폴리오 쿠션 역할을 하는 '채권 방패(Safe Haven)' 메커니즘이 정상 복원되었음을 실증합니다.\n- 수익률 곡선 20D 추세 진단: 10년물 미국채 금리가 5.07%(20D Δ +13bp), 2년물 금리가 4.85%(20D Δ +16bp)를 기록하며 2s10s 스프레드는 +0.22%p(22bp) 수준에서 완만한 베어 플래트닝(Bear Flattening) 추세를 유지했습니다. 단기금리가 연준의 긴축 기조 재개를 선반영하며 가파르게 상승해 커브 축소를 주도하고 있으며, 10년 텀 프리미엄(ACM tp10)은 0.90%(역사적 96%ile)까지 확대되어 재정적자 공급 압력을 반영하고 있습니다.\n- 섹터 상대강도(RS) 궤적: 최근 3개월 상대강도에서 필수소비재(XLP +15.03%p vs SPY), 유틸리티(XLU +14.52%p), 부동산(XLRE +13.89%p) 등 전형적인 방어 섹터가 압도적 초과수익을 거둔 반면, 정보기술(XLK -11.91%p, 절대수익률 -15.5%)은 고밸류에이션 할인율 압박으로 하락세를 주도했습니다. 이는 4사분면 둔화 국면의 섹터 로테이션 전술과 완벽히 부합합니다."
+        },
+        {
+          "heading": "2. 통화정책 시퀀싱 · 중립금리(R*) · 연준 대차대조표(QE/QT Stock View) 심층 평가",
+          "body": "Ben Bernanke와 Joseph Wang의 연준 배관 및 통화정책 이론을 바탕으로 2026-Q4 중앙은행의 스탠스와 자금시장 유동성을 분해 평가합니다.\n\n- 연준 정책 시퀀싱 및 R* 재평가: 12월 FOMC 의사록 공개 결과, 위원 전원이 인플레이션 둔화 정체에 대한 우려를 표명하며 향후 추가 금리 인상 가능성을 열어두었습니다. FedWatch 파생시장 프라이싱에 의하면 2027년 1월 27일 회의에서의 25bp 인하/상승 확률 중 4.25~4.50% 상향 가능성이 88.0%를 기록하고 있으며, 3월 회의에서도 4.50~4.75% 도달 확률이 72.6%에 달해 '긴축 재개(Hike Repricing)'가 정교하게 반영되고 있습니다. 미국 실질 중립금리(r*) 상향 조정을 감안할 때 현재 명목 정책금리(4.25%)는 중립 수준(R* ~3.75~4.0%) 대비 강한 제약적 영역에 진입하지 못했음을 시장 채권 딜러들이 선반영하는 과정입니다.\n- 대차대조표 배관 항등식(Stock View): 연준 총자산(WALCL $6.758T), 재무부 일반계정(TGA $0.873T), 역레포 잔고(ON RRP $0.001T) 분해 결과, 연준 순유동성(WALCL - TGA - RRP)은 $5.885T로 최근 4주간 +$77.0B 증가했습니다. 이는 ON RRP가 $1B 수준으로 사실상 고갈된 상태에서 재무부의 TGA 지출(-$51.0B 4W Δ)이 시중 지급준비금 완충 역할을 수행했기 때문입니다.\n- 단기 자금시장 스트레스(SOFR - IORB): SOFR-IORB 스프레드는 `+6.0bp`(역사적 97%ile)를 기록하며 지준이 '풍부(Abundant)'에서 '적정/미세 긴장(Ample to Tight)' 경계선으로 이동하고 있음을 경고합니다. 딜러 대차대조표 수용 한도 근접에 따라 자금시장 미세 병목이 관측되고 있으므로, 차분기 TGA 재충전 시 지준 직접 타격 여부를 면밀히 추적해야 합니다."
+        },
+        {
+          "heading": "3. 자산군 기대수익률 3대 빌딩블록 (Carry + 현금흐름 성장 + 밸류에이션) & 신용 OAS 누수 점검",
+          "body": "Antti Ilmanen의 'Expected Returns' 프레임워크를 기반으로 주요 자산군의 3대 빌딩블록 수익 구조 및 크레딧 채권의 구조적 누수를 점검합니다.\n\n- 국채 및 주식 빌딩블록: 10년물 미 국채의 진입 만기수익률(YTM 5.07%)과 롤다운 효과, 그리고 높은 텀 프리미엄(BRP 0.90%)은 장기 실질 기대수익률의 강력한 하단을 형성합니다. 주식 시장은 이익수익률 대비 높은 채권 금리로 인해 밸류에이션 평균회귀 프리미엄이 낮아진 상태이며, 4사분면 환경 속 실질 EPS 성장 둔화 압력을 받고 있습니다.\n- 크레딧 스프레드(OAS) 분해 및 강제매도 누수: 현재 미국 하이일드(HY) OAS는 3.51%(351bp) 수준으로 역사적 평균 대비 좁혀져 있습니다. 투자등급(IG) 회사채 OAS(~100bp) 중 실제 부도 손실 상쇄분(15~30bp)을 제외하더라도, IG에서 HY로 등급이 강등될 때 지수 추종 기관 매니저들의 월말 기계적 강제 투매로 인한 '지수 누수(Index Leakage)'가 연간 약 32bp 발생합니다. 따라서 하이일드 진입 시 CCC등급 복권형 위험을 회피하고, 낙폭 과대 BB등급(Fallen Angels) 위주로 전술적 접근을 제한해야 합니다.\n- 코어 포트폴리오(TAA/Macro/CTA) 거버넌스: 4사분면 환경에서 주식 베타 훼손을 추세추종 전략(DBMF/CTA, SPY-DBMF 상관계수 0.28)과 국채 듀레이션(TLT)이 유기적으로 방어하고 있습니다. 매크로 데스크 프로토콜에 따라 코어 퀀트 포트폴리오의 일시적 노이즈에 따른 조기 매매를 엄격히 금지(Firewall)하고 기계적 월말 리밸런싱 원칙을 유지합니다."
+        },
+        {
+          "heading": "4. 장기 부채 사이클(Dalio) & 신용 창구(Marks) 분기 좌표 점검",
+          "body": "Howard Marks의 신용 사이클 진자(Pendulum)와 Ray Dalio의 장기 부채 사이클 7단계 프레임워크를 통해 현재 글로벌 매크로 위치를 진단합니다.\n\n- 하워드 막스의 신용 창구 및 심리 진자: HY OAS 3.51% 및 시카고 연은 금융여건지수(NFCI -0.458)는 여전히 금융 자본의 접근성이 차단되지 않았음을 보여주지만, 연준의 매파적 금리 재평가(10년물 5.07%)로 인해 리파이낸싱 창구가 점진적으로 조여지는 '고점 이후 캘리브레이션' 구간입니다. 투자자 심리는 완전한 공포 단계로 진입하지 않았으나 현금 매력도가 높아짐에 따라 방어성(고품질·현금 완충) 확보의 확률적 우위가 높아지고 있습니다.\n- 레이 달리오의 장기 부채 대사이클 좌표: 미국 경제는 명목 GDP 성장률 둔화 속에서 10년물 국채 금리(5.07%)가 성장률을 상회하거나 근접하는 '실 밀기(Pushing on a String)' 후기 단계에 위치합니다. 정부의 대규모 재정적자 주도 지출(MP3 요소)이 민간 통화정책(MP1/MP2)의 한계를 보완하고 있으나, 이는 장기 텀 프리미엄을 자극하여 금리 하단을 구조적으로 높이는 부작용을 낳고 있습니다.\n- 한국 수급 및 외환 좌표: 한국 10년물 금리는 3.68%로 한·미 10년물 금리차가 1.39%p(139bp)까지 벌어졌습니다. 원/달러 환율 1,329.80원 국면에서 환노출 자산은 자연스러운 환차익 완충 작용(FX Natural Buffer)을 제공하고 있으나, 국내 증시 내 내재변동성(VKOSPI 41.49)의 발작은 신용 창구의 국내 전이 가능성을 경고합니다."
+        },
+        {
+          "heading": "5. 차분기 핵심 꼬리 위험(Tail Risks) Top 3 · 포트폴리오 방어력 점검 & 분기 반증 조건",
+          "body": "Euan Sinclair의 변동성 체계에 기반하여 2027-Q1에 직면할 핵심 꼬리 위험과 위성 리스크 스로틀 집행 가이드를 제시합니다.\n\n- Top 3 꼬리 위험(Tail Risks):\n 1. 연준의 매파적 오버티그닝 & 베어 플래트닝 발작: 12월 의사록 반영 이후 2027년 초 연속 금리 인상이 현실화될 경우, 단기금리 급등에 따른 딜러 레포 자금 조달 경색(SOFR-IORB > +15bp) 및 베이시스 트레이드 강제 언와인딩 위험.\n 2. 지정학 충격 및 원자재 공급 병목: 미국 정부의 정련 구도 수입 관세 15% 부과(구리/금 비율 1.685로 1D +9.6% 급등) 및 이란 리포트에 따른 WTI 원유 $81.06(+6.16%) 급등이 결합한 인플레이션 2차 스파이크 위험.\n 3. 국내 증시 고변동성 스트레스 전이: 미국 VIX는 16.82(IVTS 0.88, 콘탱고)로 안정되어 있으나, 국내 VKOSPI가 41.49(KR-US 실현변동성 스프레드 +18.13%p)로 극단적 공포 영역에 머물러 있어 외환 및 코스닥 밸류에이션 붕괴 위험.\n\n- 위성 개별주 리스크 스로틀 집행: 미국 매크로 가드레일은 정상이나 국내 VKOSPI >= 30 조건이 발동함에 따라, 플레이북 06번 모듈 규칙에 의거하여 국내 위성 전략(KR SmallMid VQI) 및 전체 위성 신규 진입 강도를 '경계 (50% 분할·축소)'로 즉시 오버라이드집행합니다. 신규 자금의 50%는 현금 완충으로 유보합니다."
+        }
+      ],
+      "falsification_triggers": [
+        "미국 Core PCE 3개월 연율 2.3% 하회 및 FedWatch 2027년 인상 확률 소멸 시 '골디락스(위성 100% 정상)'로 스탠스 전환",
+        "HY OAS가 450bp를 돌파하거나 SOFR-IORB 스프레드가 +15bp 이상 3거래일 지속 상승 시 위성 전략을 '동결 (0% 방어)'로 강등"
+      ],
+      "cited_news_indices": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        8,
+        10,
+        15
+      ],
+      "date": "2026-12-31",
+      "updated_kst": "2026-12-31 20:45 KST",
+      "model": "gemini-3.6-flash",
+      "modules": [
+        "02 연준배관·통화",
+        "03 4사분면·방패",
+        "05 신용·부채사이클",
+        "06 변동성·스로틀"
+      ],
+      "overrides": [
+        "VOL_STRESS(IVTS=None, VIX=16.82, VKOSPI=41.49, KR_VRP=3.0)"
+      ],
+      "news_sources": [
+        {
+          "tier": "Official",
+          "source": "Federal Reserve (Press)",
+          "date": "2026-12-31",
+          "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "CNBC",
+          "date": "2026-12-31",
+          "title": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "WSJ",
+          "date": "2026-12-31",
+          "title": "Treasury, Gilt Yields Jump in Shortened Trading Day"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Bloomberg.com",
+          "date": "2026-12-31",
+          "title": "Fed Minutes Show All Officials Supported December Rate Hike"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "CNBC",
+          "date": "2026-12-31",
+          "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "WSJ",
+          "date": "2026-12-31",
+          "title": "Fed Officials Worried This Month That Inflation Progress Has Stalled"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Australian shares set for smallest annual gain since 2014 as inflation, rate hikes bite"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "WSJ",
+          "date": "2026-12-31",
+          "title": "Copper Jumps After U.S. Imposes New Tariff"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "What do Trump's new copper tariffs cover and who supplies the US?"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Trump hits refined copper imports with 15% import tariff"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Bloomberg.com",
+          "date": "2026-12-31",
+          "title": "Copper Spikes After US Announces Tariffs on Imports of the Metal"
+        }
+      ]
+    },
+    {
+      "period": "Monthly",
+      "period_key": "2026-12",
+      "title": "2026-12 | Q4 침체 진입과 채권방패 복원, 위성 50% 캘리브레이션",
+      "quadrant": "침체/디스인플레",
+      "guardrail": "경계",
+      "throttle": "경계 50%",
+      "summary": "2026년 12월 거시 궤적은 Q4 침체·디스인플레 국면에 안착했습니다. SPY-TLT 상관계수 -0.32로 채권 방패가 완벽 복원된 가운데, 국내 VKOSPI 41.49 발작에 따라 위성 전략 스로틀은 '경계(50%)'를 집행합니다.",
+      "executive_bullets": [
+        "월간 거시 궤적 Q4 침체·디스인플레 안착(G=-0.66, I=-1.56): NFP -6K 쇼크 및 GDPNow 0.8% 하향 반영.",
+        "채권 방패 완벽 복원(SPY-TLT 60D -0.32) 및 ACM 텀 프리미엄 0.90%(96%ile): 10년물 금리 5.07% 속 강력한 이자 캐리 및 침체 방어력 확보.",
+        "위성 포트폴리오 리스크 스로틀 '경계(50%)' 집행: 국내 VKOSPI 41.49 극단적 스트레스 및 Q4 국면 진입에 따른 기계적 신규 진입 감축."
+      ],
+      "sections": [
+        {
+          "heading": "1. 월간 거시 4사분면 궤적 & 레짐 판정 (Growth × Inflation 20D 이동 경로 · Ilmanen 프레임)",
+          "body": "- **20D/60D 거시 궤적 추세 (Growth × Inflation):** 2026년 하반기 금융시장의 궤적은 7월 골디락스(G=1.05, I=-0.63)에서 출발하여 9월 리플레이션/스태그플레이션 경계(G=0.17, I=1.07)를 거쳐, 12월 말 현재 Q4 '침체·디스인플레(G=-0.66, I=-1.56)' 사분면 깊숙이 안착했습니다. 단기 1일 변동의 착시를 제거한 20일 이동 궤적은 성장 둔화와 물가 둔화가 동시에 가속화되는 전형적인 경기 후기 수축 국면을 지리적으로 확정하고 있습니다.\n\n- **성장 팩터(Growth Z-score) 세부 분해:** 11월 비농업고용(NFP)이 -6K로 컨센서스(+90K)를 무려 96K 하회하는 급격한 고용 냉각을 기록했고, 애틀랜타 연은의 GDPNow 4분기 추정치는 기존 1.5%에서 0.8%로 급락했습니다. 자산 시장 내 경기 심리를 대변하는 XLY/XLP 상대강도 Z-score(-0.20)와 HYG/IEF 신용선호 Z-score(-1.36) 모두 하향 축을 형성하고 있으며, 구리/금 비율 Z-score(-0.18) 역시 실물 경기 둔화 궤적에 동행하고 있습니다.\n\n- **물가 팩터(Inflation Z-score) 세부 분해:** 10년물 기대인플레(BEI)는 2.16%(Z-score -1.62)로 하향 안착 중이며, TIP/IEF 물가채 상대성과 Z-score(-2.22) 및 광범위 원자재 DBC Z-score(-1.99)가 일관되게 디스인플레 압력을 증명하고 있습니다. Core PCE MoM은 +0.25%로 안정화되었으나, 12월 FOMC 의사록에서 연준 위원들이 인플레 둔화 정체 및 추가 인상 가능성을 언급함에 따라 통화 긴축 경계감이 기저 금리를 떠받치는 복합 국면입니다.\n\n- **Antti Ilmanen 기대수익률 프레임워크 함의:** 경기 둔화와 디스인플레가 지배하는 Q4 국면에서는 주식의 기대 밸류에이션 리턴($E(\\Delta P/E)$)이 압박받는 반면, 국채의 초기 금리(Starting Yield) 기반 듀레이션 방어력이 최강의 Sharpe Ratio를 제공합니다. 이에 따라 자산 배분 축을 주식 위험 프리미엄에서 채권 듀레이션 및 캐리 자산으로 안전하게 이동시키는 전략이 정당화됩니다."
+        },
+        {
+          "heading": "2. 채권 방패(SPY–TLT 60D 상관) · 수익률 곡선(ACM 텀 프리미엄) · 연준 배관 종합",
+          "body": "- **주식-채권 상관관계 & '채권 방패' 복원:** SPY-TLT 60일 상관계수는 **-0.32**를 기록하며 음수(-) 영역에 견고하게 안착했습니다. 이는 공급 충격형 인플레 경계 레짐(+0.20 이상)이 완전히 해소되고, 수요 충격 및 침체 우려가 지배하는 디스인플레 레짐으로 복귀했음을 의미합니다. 주가 하락 시 국채 가격이 급등하는 전통적 60/40 방어 메커니즘이 100% 작동하고 있습니다.\n\n- **수익률 곡선 & NY Fed ACM 텀 프리미엄 분해:** 미 국채 10년물 금리는 5.07%, 2년물 금리는 4.85%로 2s10s 스프레드가 +22bp를 형성하고 있습니다. 최근 20일 추세는 단기금리 상승(2Y +16bp)이 끌어올린 **베어 플래트닝(Bear Flattening)** 기조입니다. 특히 NY Fed ACM 10년 텀 프리미엄(TP10)은 **0.90%**(역사적 백분위 **96%ile**)라는 극단적 고점에 위치해 있습니다. Ilmanen의 BRP 분해 이론에 따르면, 가파른 텀 프리미엄과 높은 초기 YTM(5.07%)은 향후 듀레이션 투자자에게 압도적인 체계적 초과수익(Rolldown + Yield Capture) 기회를 제공합니다.\n\n- **연준 단기 자금시장 배관(Plumbing) 점검:** 연준 순유동성(Net Liquidity)은 **$5.885T**로 최근 4주간 +$77.0B 증가했습니다. 연준 총자산(WALCL $6.758T)이 정체된 가운데 재무부 일반계정(TGA $0.873T)이 4주간 -$51.0B 감소하며 시중에 유동성을 방출한 결과입니다. 역레포(ON RRP $0.001T)는 고갈 상태이나, SOFR-IORB 스프레드가 **+6.0bp**(역사적 97%ile)로 축쇄되며 연말 은행 대차대조표 대출 제약 및 대금 차입 스트레스가 미세하게 관측되었습니다. 단, 순유동성 완충력이 존재하여 시스템 유동성 위기 파급 가능성은 낮습니다."
+        },
+        {
+          "heading": "3. 신용 사이클 & 시장 온도계 (Howard Marks 체크리스트 · HY OAS 분해 · NFCI · 공격성 vs 방어성 캘리브레이션)",
+          "body": "- **하워드 막스 심리 진자 & 신용 창구 위치:** 미국 하이일드 스프레드(HY OAS)는 **3.51%(351bp)**로 역사적 하단 영역(<4.0%)을 유지하고 있으며, 시카고 연은 금융여건지수(NFCI) 역시 **-0.458**로 극도의 완화적 상태를 나타내고 있습니다. 이는 매크로 펀더멘털(Q4 침체 국면)과 달리 신용시장의 자본 공급자(대출 기관)들이 여전히 관대하며 신용 창구를 활짝 열어두고 있음을 보여줍니다.\n\n- **Raw Credit Spread 정량 분해 (Ilmanen Framework):** 현재 HY OAS 351bp는 ① 예상 부도 및 강등 손실 상쇄분(~200-250bp), ② 지수 추종 매매 누수 현상, ③ 순수 크레딧 리스크 프리미엄으로 구성됩니다. 현재 실현 초과수익 포획률은 양호하나, 스프레드가 극단적으로 축소되어 있어 하방 리스크 대비 보상 비율(Risk-Reward ratio)이 악화된 상태입니다. 특히 복권형 함정인 CCC 등급 부실채권으로의 수익률 추격 매수는 엄격히 금지됩니다.\n\n- **포지션 캘리브레이션 (Calibration Continuum):** 하워드 막스의 진자 원칙에 따르면, 타인(신용시장)이 비관론을 잊고 가격을 비싸게 지불할 때는 '선별적 방어' 스탠스를 취해야 합니다. 거시 4사분면의 Q4 진입과 신용시장의 고평가가 디커플링된 현재 구조에서는 자산군 전체의 리스크 예산(Risk Budget)을 확장하기보다, 고품질 투자등급(IG) 및 국채 듀레이션 위주로 위험 대비 수익을 캘리브레이션해야 합니다."
+        },
+        {
+          "heading": "4. 인터마켓 · 글로벌/한국 전이 & 3개월 섹터 리더십 전환 여부",
+          "body": "- **인터마켓 레짐 & 핵심 비율 (John Murphy):** 달러 지수(DXY)는 106.99로 강세를 유지하고 있으나, 구리/금 비율은 미국 정부의 정제 구리 15% 수입 관세 부과 소식에 힘입어 1.685로 단기 급등(+9.6%)했습니다. WTI 원유는 81.06달러(+6.16%)로 반등했으나 20일 추세(-6.8%)는 하향 안정화 경로에 있어 인플레이션 2차 파급 위험은 통제되고 있습니다.\n\n- **John Murphy 5단계 섹터 로테이션 판독:** S&P 500 대비 3개월 상대강도(RS) 랭킹 분석 결과, **필수소비재(XLP +15.03%)**, **유틸리티(XLU +14.52%)**, **부동산(XLRE +13.89%)**, **헬스케어(XLV +12.23%)**가 상위 TOP 4를 완전히 독점했습니다. 반면 정보기술(XLK -11.91%)은 최하위로 추락했습니다. 머피의 로테이션 모델상 이는 '경기 후기 과열(Stage 4) → 초기 침체(Stage 5)'로 넘어가는 전형적인 **방어적 주도권 강화 신호**입니다.\n\n- **한국 증시(KOSPI) & 원/달러 전이 메커니즘:** 국내 증시는 극단적인 고변동성 스트레스에 직면해 있습니다. 미국 VIX(16.82)가 양호한 것과 대조적으로 국내 **VKOSPI는 41.49**로 폭등하여 한·미 변동성 스프레드가 **+18.13%p**까지 벌어졌습니다. 원/달러 환율은 1329.80원(-0.05%)으로 DXY와의 20일 상관계수가 0.06에 불과해 글로벌 달러 동학과 이탈된 '한국 고유 변동성 리스크'가 가중된 상태입니다.\n\n- **환노출 계좌 손익 방향 준수:** 달러 환노출(Unhedged) 계좌 보유 투자자의 경우, 원/달러 환율이 1,329원선에서 하향 안정화될 때 단기 원화 환산 평가액에 환차손(역풍)으로 작용하므로 현금성 달러 완충 비중 관리가 필수적입니다."
+        },
+        {
+          "heading": "5. 월말 코어 리밸런싱(TAA/Macro/CTA) 정합성 해설 · 위성 스로틀 & 월간 반증 조건",
+          "body": "- **코어 퀀트 포트폴리오(TAA v2.2 + Macro v1.1 + DBMF/CTA) 월말 리밸런싱 해설:**\n - **격리(Firewall) 원칙 준수:** 일간·주간의 단기 변동성 잡음이나 국내 VKOSPI 발작을 이유로 코어 ETF를 조기 투매하거나 임의 매매하는 행위는 엄격히 격리 금지됩니다.\n - **월말 기계적 비중 조율:** 4사분면 Q4(침체·디스인플레) 판정에 따라 코어 TAA/Macro 엔진은 주식 비중을 중립 하단으로 유지하고 미 국채 듀레이션(TLT/IEF) 및 금(GLD) 비중을 확충합니다. 추세추종 DBMF/CTA 전략은 채권 강세 및 원자재 변동 추세를 포착하여 멀티에셋 방어망을 정밀히 구축합니다.\n\n- **위성 개별주 리스크 스로틀(Satellite Risk Throttle) 가이드:**\n - **최종 스로틀 상태: 🟡 경계 (50% 분할·축소)**\n - **발동 사유:** 미 거시 4사분면의 Q4 침체 진입과 더불어 국내 변동성 지수 VKOSPI(41.49)가 경계 임계치(>=30)를 크게 상회함에 따라, 06번 모듈 정량 룰에 의거하여 위성 신규 진입 강도를 즉시 50%로 축소 집행합니다.\n - **실행 지침:** `SEC Innovation`, `Bottleneck`, `KR SmallMid VQI` 개별 종목 신규 매수 시 리스크 예산의 50%만 집행하며, 나머지 50%는 현금 완충으로 유지하여 추가 낙폭 과대 시 바닥 확인 매수 실탄으로 확보합니다.\n\n- **정량적 반증 조건 (Falsification Triggers):**\n - **① Q4 침체 진단 철회 조건:** Core PCE MoM 3개월 연율 < 2.0% 하회 + 미 비농업고용(NFP) +150K 이상 복귀 + SPY-TLT 60D 상관계수 -0.40 이하 유지가 동시 충족될 경우 '골디락스(위성 100%)'로 스탠스를 상향 수정합니다.\n - **② 위성 동결(0%) 강등 조건:** HY OAS가 5.0%(500bp)를 돌파하거나, VIX 백워데이션(IVTS >= 1.00)과 함께 SOFR-IORB 스프레드가 +15bp 이상 확대될 경우 위성 신규 진입을 즉시 전면 동결(0%) 조치합니다."
+        }
+      ],
+      "falsification_triggers": [
+        "Q4 침체 철회: Core PCE MoM 3개월 연율 < 2.0% + NFP +150K 이상 복귀 + SPY-TLT 60D 상관 < -0.40 동시 충족 시 골디락스(위성 100%)로 전향.",
+        "위성 전면 동결(0%): HY OAS >= 5.0%(500bp) 돌파 또는 IVTS >= 1.00(VIX 백워데이션) 진입 시 위성 신규 매수 0%로 즉시 강등."
+      ],
+      "cited_news_indices": [
+        0,
+        1,
+        3,
+        4,
+        8,
+        14,
+        18
+      ],
+      "date": "2026-12-31",
+      "updated_kst": "2026-12-31 20:45 KST",
+      "model": "gemini-3.6-flash",
+      "modules": [
+        "03 4사분면·방패",
+        "04 인터마켓·섹터",
+        "05 신용·부채사이클",
+        "06 변동성·스로틀"
+      ],
+      "overrides": [
+        "VOL_STRESS(IVTS=None, VIX=16.82, VKOSPI=41.49, KR_VRP=3.0)"
+      ],
+      "news_sources": [
+        {
+          "tier": "Official",
+          "source": "Federal Reserve (Press)",
+          "date": "2026-12-31",
+          "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "CNBC",
+          "date": "2026-12-31",
+          "title": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "WSJ",
+          "date": "2026-12-31",
+          "title": "Treasury, Gilt Yields Jump in Shortened Trading Day"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Bloomberg.com",
+          "date": "2026-12-31",
+          "title": "Fed Minutes Show All Officials Supported December Rate Hike"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "CNBC",
+          "date": "2026-12-31",
+          "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "WSJ",
+          "date": "2026-12-31",
+          "title": "Fed Officials Worried This Month That Inflation Progress Has Stalled"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Australian shares set for smallest annual gain since 2014 as inflation, rate hikes bite"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "WSJ",
+          "date": "2026-12-31",
+          "title": "Copper Jumps After U.S. Imposes New Tariff"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "What do Trump's new copper tariffs cover and who supplies the US?"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Trump hits refined copper imports with 15% import tariff"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Bloomberg.com",
+          "date": "2026-12-31",
+          "title": "Copper Spikes After US Announces Tariffs on Imports of the Metal"
+        }
+      ]
+    },
+    {
+      "period": "Daily",
+      "period_key": "2026-12-31",
+      "title": "2026-12-31 | 매파적 연준과 이란·관세 충격 속 베어 플래트닝 및 국내 변동성 스파이크",
+      "quadrant": "침체/디스인플레",
+      "guardrail": "경계",
+      "throttle": "경계 50%",
+      "summary": "12월 FOMC 의사록의 매파적 인상 검토와 이란발 유가 폭등(+6.16%)으로 미 10년물 금리가 5.07%를 기록했습니다. Q4 침체 레짐과 VKOSPI 41.49 고변동성 지속에 따라 위성 스로틀은 '경계 50%'를 유지합니다.",
+      "executive_bullets": [
+        "연준 12월 의사록의 매파적 금리 인상 검토 기조와 이란 지정학 리스크로 WTI 원유 1D +6.16%($81.06) 폭등, 미 10년물 금리 5.07% 선 안착",
+        "트럼프 정련 구리 15% 관세 부과로 구리/금 비율 1D +9.6% 급등 노이즈 발생; NFP 부진(-6K) 및 4Q GDPNow +0.8% 하향 속에 Q4 침체·디스인플레 레짐 가리킴",
+        "코어 퀀트 포트폴리오는 방화벽(Firewall)으로 격리 유지하며, VKOSPI 41.49 극단 스트레스 및 커브 베어 플래트닝 반영하여 위성 스로틀 '경계 50%' 집행"
+      ],
+      "sections": [
+        {
+          "heading": "1. 어제 대비 달라진 점 (1D Δ 핵심 3대 변화 & 당일 Tier-1 촉매)",
+          "body": "- **1D Δ 핵심 3대 거시 변화:**\n 1. **연준 매파 재평가 및 유가 폭등:** 12월 FOMC 의사록에서 당초 예상과 달리 모든 참석자가 금리 인상을 지지했으며 일부 위원은 빅스텝 인상 가능성까지 언급했다는 소식에 10년물 미국채 금리가 5.07% 수준(1D 보합, 20D +0.2bp)을 유지했습니다. 동시에 이란 관련 보고서로 WTI 원유가 1D +6.16% 급등한 $81.06/bbl을 기록하며 에너지 물가 압력을 자극했습니다.\n 2. **구리 관세 조치에 따른 원자재 비율 노이즈:** 미국 정부가 정련 구리 수입품에 15% 관세를 기습 부과함에 따라 구리/금 비율이 하루 만에 +9.6%(1.685) 급등했습니다. 이는 실물 경기 회복에 따른 수요 증가가 아닌 단기 무역 정책 충격에 의한 롤오버 노이즈로 판독됩니다.\n 3. **국내 시장 변동성 극단화 지속:** VKOSPI가 41.49(KR VRP +3.0%)를 기록하며 한·미 변동성 스프레드가 +18.13%p로 벌어졌습니다. 한국 12월 CPI가 넉 달 만에 2.9%로 반등한 점과 맞물려 국내 자산 시장 고유의 변동성 스트레스가 지속되고 있습니다.\n\n- **당일 Tier-1 촉매 및 인과 추론:**\n - 연합인포맥스 및 Reuters에 따르면, 12월 FOMC 의사록 발표 직후 FedWatch 상 2027년 1월 동결 및 추가 인상 가능성이 재평가되었습니다. Bernanke의 포워드 가이던스 프레임워크에 따르면, 물가 목표 2%로의 수렴 정체 우려가 연준의 정책 회랑 하단을 강하게 지지하면서 2년물 금리가 4.85%로 단기 금리 상승을 주도하고 있습니다."
+        },
+        {
+          "heading": "2. 거시·연준 배관·금리 (11대 지표 서프라이즈 · TIPS+BEI 분해 · SOFR−IORB/순유동성 · 커브 20D 추세 vs 1D 변동)",
+          "body": "- **11대 거시 지표 서프라이즈 분석 (Baumohl 원칙):**\n - 11월 비농업고용(NFP)이 -6K(컨센서스 +90K 대비 -96K 서프라이즈 하회)로 쇼크를 기록한 반면 실업률은 4.0%로 소폭 하강했습니다. 이는 가계조사의 경제활동참가율 변동에 따른 착시로, 4주 이동평균 실업청구 및 GDPNow(4Q +0.8%, 직전 대비 -0.7%p 하향)의 둔화 궤적을 종합할 때 경기 냉각 신호가 우세합니다.\n\n- **금리 구조 및 TIPS + BEI 분해:**\n - 미 국채 10년물 명목금리 5.07%는 10년 TIPS 실질금리 2.89%와 10년 기대인플레이션(BEI) 2.16%로 분해됩니다. 실질금리가 2.89%(96백분위)로 역사적 고점에 위치하여 자본 비용 부담을 가중시키고 있으나, BEI는 2.16%로 연준의 2.0% 목표 근처에 닻을 내리고 있어(Bernanke 앵커링 조건) 일시적 유가 급등에도 기대인플레이션 발작으로 전이되지는 않았습니다.\n\n- **연준 유동성 배관(Plumbing) 및 단기 자금시장 (Wang 원칙):**\n - 연준 순유동성(`WALCL − TGA − ON RRP`)은 $5.885T로 4주 누적 +$770B 공급 상태를 유지하고 있습니다(TGA 잔고 $0.873T로 감소하며 유동성 방출). 그러나 연말 기말 결제와 딜러 대차대조표 마감 여파로 `SOFR − IORB` 스프레드가 +6.0bp(97백분위)로 상승해 레포 시장 배관에 미세한 긴장 상태가 포착됩니다.\n\n- **수익률 곡선(Yield Curve) 레짐 및 20D 추세 vs 1D Δ:**\n - 20일 추세 라벨은 **베어 플래트닝(Bear Flattening)**입니다. 2년물 금리(4.85%, 20일 간 +16bp)가 10년물 금리(5.07%, 20일 간 +13bp)보다 가파르게 올라 2s10s 스프레드는 +0.22%(+22bp) 수준을 가리키고 있습니다. 단기 금리가 연준의 긴축 장기화 기조를 반영하며 커브 압축을 주도하는 전형적인 긴축/경색 구간입니다."
+        },
+        {
+          "heading": "3. 환율·원자재·섹터 전이 (DXY·USD/KRW 환노출 영향 · 구리/금·WTI 노이즈 필터 · 3M/6M 섹터 TOP3/BOTTOM3)",
+          "body": "- **FX 레짐 & 한국 투자자 환노출 손익 방향 고정 규칙:**\n - 달러 인덱스(DXY)는 106.99(1D -0.01%, 20D +2.0%)로 강세 기조를 유지하고 있으며, 원/달러 환율(USD/KRW)은 1,329.8원(1D -0.05%, 20D +0.2%)으로 마감했습니다. 투자자의 해외 주식 계좌는 달러 환노출(Unhedged) 구조이므로, 하루 동안의 원/달러 소폭 하락(-0.05%)은 단기 원화 환산 평가액에 소폭의 환차손(역풍)으로 작용하나, 1,330원선의 높은 환율 수준 자체가 펀드 평가액의 방어막(자연 완충) 역할을 수행하고 있습니다.\n\n- **원자재 펀더멘털 vs 단기 노이즈 필터링:**\n - WTI 원유의 1D +6.16% 급등($81.06)은 지정학적 충격에 따른 단기 노이즈 성격이 강하므로 3개월 이동평균 기저 추세 확인 전까지 펀더멘털 급변으로 단정하지 않습니다. 구리/금 비율 1D +9.6% 급등 역시 트럼프 행정부의 정련 구리 15% 관세 발표에 따른 행정적 롤오버 왜곡으로 판단하여 거시 경기 확장 신호 해석에서 제외합니다.\n\n- **미국 11개 섹터 상대강도(RS) 궤적 (3M / 6M):**\n - **3M TOP 3:** 필수소비재(XLP, RS 115.03 / 초과수익 +15.03%), 유틸리티(XLU, RS 114.52 / 초과수익 +14.52%), 부동산(XLRE, RS 113.89 / 초과수익 +13.89%).\n - **3M BOTTOM 3:** 정보기술(XLK, RS 88.09 / 초과수익 -11.91%), 산업재(XLI, RS 105.10 / 초과수익 +5.10%), 소재(XLB, RS 105.97 / 초과수익 +5.97%).\n - **해설 (Ilmanen & Murphy 프레임):** 실질금리 상승(TIPS 2.89%)과 Q4 침체 레짐 장화로 높은 밸류에이션의 IT(XLK) 섹터가 극심한 감산 및 할인율 타격을 받고 있는 반면, 필수소비재·유틸리티 등 전형적인 방어적 가치주 섹터로 자금 대피가 명확히 관측됩니다."
+        },
+        {
+          "heading": "4. 변동성·파생 수급 & 위성 리스크 스로틀 (VIX/IVTS/VRP · VKOSPI 한국 고유 스트레스 · 코어 격리 vs 위성 100/50/0%)",
+          "body": "- **미국 옵션 변동성 Surface 및 VRP 진단 (Sinclair 구조):**\n - VIX 레벨은 16.82(41백분위)로 안정적이며, VIX 기간구조 비율(IVTS = VIX/VIX3M)은 0.88로 정상 콘탱고 상태를 가리킵니다. SKEW 지수는 149.1(76백분위)로 기관의 OTM 풋옵션 헤지 수요가 상당 수준 누적되어 있습니다. 미국 VRP는 -3.55%로 실현변동성(RV20 20.37%)이 내재변동성을 소폭 상회하고 있어 옵션 매도 전략의 프리미엄 완충 폭이 줄어든 상태입니다.\n\n- **국내 증시 변동성(VKOSPI) 및 한·미 변동성 스프레드:**\n - 국내 VKOSPI는 41.49(KR VRP +3.0%)로 극단적 공포 구간에 머물러 있습니다. 한·미 실현변동성 스프레드(`KOSPI RV20 − SPX RV20`)가 +18.13%p로 벌어져 있어, 미국 시장 대비 한국 증시 고유의 수급 불안과 환율 탈동조화에 따른 고변동 스트레스 국면이 지속되고 있습니다.\n\n- **포트폴리오 거버넌스 및 위성 리스크 스로틀(Throttle) 집행:**\n - **코어 퀀트(TAA v2.2 + Macro v1.1 + DBMF/CTA):** 방화벽(Firewall) 원칙을 엄격히 적용합니다. 일간 금리·변동성 스파이크에 따른 임의 조정을 철저히 금지하며, 오직 월말 기계적 리밸런싱 해설용으로만 상태를 감시합니다.\n - **위성 개별주(SEC Innovation · Bottleneck · KR SmallMid VQI):** 대시보드 4사분면이 'Q4 침체·디스인플레' 위치에 있고, 국내 VKOSPI가 41.49(>=30 임계치 초과) 및 SOFR-IORB +6.0bp에 도달함에 따라 **'경계 50%'** 스로틀을 집행합니다. 신규 개별주 진입 강도를 50%로 제한하고 현금 완충 비율을 30~50% 수준으로 상향 관리합니다."
+        },
+        {
+          "heading": "5. 다음 거래일 체크포인트 · 양방향 시나리오 & 반증 조건",
+          "body": "- **다음 거래일(2027-01-04) 핵심 감시 지표 및 이벤트:**\n - 한국시간 12월 31일 22:30 발표 예정인 미국 주간 신규 실업수당 청구건수(컨센서스 190K) 및 1월 6일 ISM 제조업 PMI(예상 55.1)의 실물 서프라이즈 여부.\n - 미 파생상품 만기일(OPEX)은 2027년 1월 15일(D-15)로 단기 수급 이벤트 공백 구간에 진입하여 장중 감마 노이즈는 제한적일 것으로 전망됩니다.\n\n- **양방향 미장/국장 대응 시나리오:**\n - **강세 (Bull) 시나리오:** 신규 실업청구가 190K를 상회하며 노동시장 냉각이 확인되고 Core PCE 둔화 흐름이 재확인될 경우, 10년물 금리가 4.90% 이하로 하강하면서 TLT 채권 방패 효과가 극대화되고 주식 시장의 멀티플 압박이 완화될 것입니다.\n - **약세 (Bear) 시나리오:** 이란 지정학적 사태 악화로 WTI가 $85/bbl을 돌파하고 연준 위원들의 매파적 발언이 이어지며 10년물 금리가 5.15%를 상향 이탈할 경우, 고밸류 성장주(XLK) 중심의 추가 투매와 함께 글로벌 위험자산 전반의 밸류에이션 재평가가 불가피합니다.\n\n- **정량적 반증 조건 (Falsification Triggers):**\n - 현재 진단된 'Q4 침체 경계 및 위성 50%' 스탠스는 아래 정량 조건 달성 시 즉각 수정됩니다."
+        }
+      ],
+      "falsification_triggers": [
+        "상향 철회 (골디락스 100% 복귀): Core PCE 3개월 연율 2.3% 하회 + SPY-TLT 60일 상관계수 -0.30 이하 유지 + VKOSPI 25.0 하회 안착 동시 충족 시",
+        "하향 강화 (위성 동결 0% 전환): VIX 기간구조 비율(IVTS) 1.00 돌파(백워데이션 전환) 또는 HY OAS 5.0% 상회 또는 SOFR-IORB > +15bp 스파이크 발생 시"
+      ],
+      "cited_news_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        14
+      ],
+      "date": "2026-12-31",
+      "updated_kst": "2026-12-31 20:45 KST",
+      "model": "gemini-3.6-flash",
+      "modules": [
+        "01 지표·서프라이즈",
+        "02 연준배관·통화",
+        "06 변동성·스로틀"
+      ],
+      "overrides": [
+        "VOL_STRESS(IVTS=None, VIX=16.82, VKOSPI=41.49, KR_VRP=3.0)"
+      ],
+      "news_sources": [
+        {
+          "tier": "Official",
+          "source": "Federal Reserve (Press)",
+          "date": "2026-12-31",
+          "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "CNBC",
+          "date": "2026-12-31",
+          "title": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "WSJ",
+          "date": "2026-12-31",
+          "title": "Treasury, Gilt Yields Jump in Shortened Trading Day"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Bloomberg.com",
+          "date": "2026-12-31",
+          "title": "Fed Minutes Show All Officials Supported December Rate Hike"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "CNBC",
+          "date": "2026-12-31",
+          "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "WSJ",
+          "date": "2026-12-31",
+          "title": "Fed Officials Worried This Month That Inflation Progress Has Stalled"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Australian shares set for smallest annual gain since 2014 as inflation, rate hikes bite"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "WSJ",
+          "date": "2026-12-31",
+          "title": "Copper Jumps After U.S. Imposes New Tariff"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "What do Trump's new copper tariffs cover and who supplies the US?"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Trump hits refined copper imports with 15% import tariff"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Bloomberg.com",
+          "date": "2026-12-31",
+          "title": "Copper Spikes After US Announces Tariffs on Imports of the Metal"
+        }
       ]
     }
   ]
