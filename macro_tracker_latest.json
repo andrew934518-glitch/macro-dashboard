@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_kst": "2026-12-31 21:05 KST",
+    "updated_kst": "2026-12-31 21:51 KST",
     "fred_ok": 8,
     "fred_total": 8,
     "fred_mode": "API",
@@ -16,12 +16,12 @@
     {
       "time_kst": "01.06 00:00",
       "name": "ISM 제조업 PMI",
-      "forecast": "55.1"
+      "forecast": "55.0"
     },
     {
       "time_kst": "01.08 00:00",
       "name": "ISM 서비스업 PMI",
-      "forecast": "55.2"
+      "forecast": "55.0"
     },
     {
       "time_kst": "01.08 22:30",
@@ -151,7 +151,7 @@
       "surp_dir": "inline",
       "surp_text": "● 부합",
       "surp_sub": "vs 예상",
-      "next_release": "01.08 (예상 3.10%)",
+      "next_release": "01.08 (예상 3.20%)",
       "latest_val": 3.0,
       "prev_val": 3.2,
       "cons_val": 3.0
@@ -187,7 +187,7 @@
       "surp_dir": "up",
       "surp_text": "▲ +0.4pt",
       "surp_sub": "vs 예상",
-      "next_release": "01.06 (예상 55.1)",
+      "next_release": "01.06 (예상 55.0)",
       "latest_val": 55.4,
       "prev_val": 55.5,
       "cons_val": 55.0
@@ -205,7 +205,7 @@
       "surp_dir": "up",
       "surp_text": "▲ +1.3pt",
       "surp_sub": "vs 예상",
-      "next_release": "01.08 (예상 55.2)",
+      "next_release": "01.08 (예상 55.0)",
       "latest_val": 55.8,
       "prev_val": 54.5,
       "cons_val": 54.5

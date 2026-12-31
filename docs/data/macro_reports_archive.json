@@ -1,5 +1,5 @@
 {
-  "updated_kst": "2026-12-31 21:22 KST",
+  "updated_kst": "2026-12-31 22:05 KST",
   "daily": [
     {
       "period_type": "daily",
@@ -260,6 +260,293 @@
     }
   ],
   "reports": [
+    {
+      "period": "Daily",
+      "period_key": "2026-12-31",
+      "title": "2026-12-31 | Fed 매파 의사록과 원자재 공급 충격 속 장기금리 재급등 및 단기 자금배관 긴장",
+      "quadrant": "혼조",
+      "guardrail": "경계",
+      "throttle": "경계 50%",
+      "summary": "12월 FOMC 의사록의 추가 인상 가능성 시사와 미 정제 구리 관세 및 이란 리스크에 따른 유가·구리 폭등으로 US10Y 금리가 5.07%를 상회했습니다. SOFR-IORB 스프레드(+6.0bp)와 국내 VKOSPI(41.49)의 고변동성 스트레스가 지속되는 가운데 거시 여건 긴축이 전이되고 있습니다.",
+      "executive_bullets": [
+        "12월 FOMC 의사록에서 위원 전원의 인상 지지 및 추가 50bp 인상 검토 사실이 공개되며, 10년물 국채 금리가 5.07%로 상승하고 커브는 베어 플래트닝 기조를 유지했습니다.",
+        "미국의 정제 구리 15% 관세 부과 및 이란 지정학적 불안으로 구리/금 비율(+8.81%)과 WTI(+5.67%)가 폭등하며 정체된 디스인플레 경로에 공급측 압력을 추가했습니다.",
+        "연준 순유동성($5.885T) 보합세 속 SOFR-IORB 스프레드가 +6.0bp(97백분위)로 심화되었으며, VKOSPI(41.49) 중심의 한국 고유 변동성 스트레스가 외환·외화 유동성 경선으로 전이되는 국면입니다."
+      ],
+      "sections": [
+        {
+          "heading": "1. 어제 대비 핵심 변화와 당일 촉매 (1D Δ & Why Did It Move?)",
+          "lead": "지난 24시간 동안 금융시장은 12월 FOMC 의사록 공개와 트럼프 행정부의 구리 관세 발표라는 두 가지 초대형 촉매를 동시에 소화했습니다. 연준의 긴축 재가속 가능성이 재평가되는 가운데 원자재 가격 급등이 실질 금리와 텀 프리미엄을 동시에 자극했습니다.",
+          "subsections": [
+            {
+              "subheading": "12월 FOMC 의사록: 인플레이션 정체 우려와 '빅스텝' 인상 검토",
+              "paragraph": "",
+              "items": [
+                {
+                  "text": "**연준 긴축 재가속 신호:** 공개된 12월 FOMC 의사록에 따르면 위원 전원이 금리 인상을 지지했을 뿐만 아니라 일부 위원은 50bp 인상 가능성까지 열어두었던 것으로 확인되었습니다. 물가 목표 2% 복귀 시점이 1년 이상 지연될 수 있다는 경계감이 확산되며 FedWatch상 2027년 상반기 추가 인상 확률이 급증했습니다.",
+                  "sub_items": [
+                    "버냉키의 '제약된 재량(Constrained Discretion)' 프레임워크에 따라, 기대인플레이션 탈고정을 막기 위해 연준이 경작 둔화를 감수하더라도 매파적 포워드 가이던스를 강화한 결과입니다.",
+                    "2년물 금리가 4.85%로 고착화되며 통화정책 긴축 스탠스가 단기 자금시장에 직접적인 하한선으로 작용하고 있습니다."
+                  ]
+                }
+              ]
+            },
+            {
+              "subheading": "원자재 공급 충격: 구리 관세 부과 및 이란 지정학 리스크",
+              "paragraph": "",
+              "items": [
+                {
+                  "text": "**공급망 병목 및 리플레이션 압력:** 미국이 정제 구리 수입품에 15% 관세를 부과함에 따라 구리 선물 가격이 폭등했으며, 이란 관련 군사적 긴장감으로 WTI 원유가 하루 만에 5.67% 급등해 barrel당 $80.69를 기록했습니다.",
+                  "sub_items": [
+                    "구리/금 비율(Copper/Gold Ratio)이 1일 만에 +8.81% 급등(1.673)했으나, 이는 실물 수요 회복에 따른 선순환이 아닌 관세 왜곡 및 노이즈에 기인합니다.",
+                    "에너지 및 산업용 원자재의 동반 상승은 PPI 최종재 물가를 거쳐 6~9개월 후 CPI 재화 부문으로 전이될 위험을 높입니다."
+                  ]
+                }
+              ]
+            }
+          ],
+          "body": ""
+        },
+        {
+          "heading": "2. 거시 지표 서프라이즈 · 금리 분해(TIPS+BEI) 및 연준 자금배관(SOFR−IORB·순유동성)",
+          "lead": "미국 10년물 명목 금리가 5.07% 수준을 위협하는 과정에서 실질금리(TIPS)와 텀 프리미엄이 상승세를 견인하고 있습니다. 동시에 연준의 대차대조표 배관 내부에서는 SOFR-IORB 스프레드가 지속적으로 확대되며 단기 자금시장의 자율적 흡수 능력이 저하되고 있음을 시사합니다.",
+          "subsections": [
+            {
+              "subheading": "10년물 금리 구조 분해: 실질금리(TIPS) 중심의 긴축 재평가",
+              "paragraph": "",
+              "items": [
+                {
+                  "text": "**TIPS 실질금리 2.89% 진입:** 10년물 명목 금리 5.07% 중 실질금리(10Y TIPS)가 2.89%로 상향 이동하며 전체 금리 상승을 주도하고 있습니다. 10년물 기대인플레이션(BEI)은 2.16% 수준에서 안정되어 있어, 이번 금리 발작이 인플레이션 기대 심리 이탈보다는 연준의 높은 중립금리($R^*$) 재평가와 실질 긴축에 기인함을 보여줍니다.",
+                  "sub_items": [
+                    "Antti Ilmanen의 자산 가격 결정 이론에 따라 높은 실질금리는 주식 등 위험자산의 미래 현금흐름 할인율을 직접 높여 밸류에이션 부담을 가중시킵니다.",
+                    "10년물 텀 프리미엄(TP10)은 0.90%(96백분위)로 역사적 상단에 위치해 미국의 지속적인 재정적자와 국채 발행 부담을 가격에 반영 중입니다."
+                  ]
+                }
+              ]
+            },
+            {
+              "subheading": "연준 유동성 배관: SOFR-IORB +6.0bp와 지준 마찰",
+              "paragraph": "",
+              "items": [
+                {
+                  "text": "**단기 자금시장 병목 경보:** 연준 순유동성(WALCL − TGA − ON RRP)은 $5.885T 수준을 유지하고 있으나, SOFR − IORB 스프레드가 +6.0bp(역사적 백분위 97%)를 기록하며 금리 회랑 상단을 압박하고 있습니다.",
+                  "sub_items": [
+                    "Joseph Wang의 연준 배관 분석에 따르면, 역레포(ON RRP) 잔고가 $0.001T으로 사실상 고갈된 상태에서 연말 대차대조표 규제(SLR) 및 재무부 결제가 중첩되며 딜러들의 레포 조달 여력이 제약되었습니다.",
+                    "지급준비금의 적정선 근접 여부에 대한 긴장이 이어지고 있어, 향후 TGA 잔고($0.873T) 재충전 시 단기 자금시장 스프레드 발작 위험이 존재합니다."
+                  ]
+                }
+              ]
+            }
+          ],
+          "body": ""
+        },
+        {
+          "heading": "3. 수익률 곡선(20D 추세 vs 1D 변동) · 외환(DXY·USD/KRW) 및 원자재 전이 경로",
+          "lead": "수익률 곡선은 20일 추세상 단기금리 상승이 견인하는 베어 플래트닝(Bear Flattening) 구조를 견고하게 유지하고 있습니다. 달러화의 일방적 강세 지속과 원/달러 환율의 높은 수준 고착화는 한국 등 신흥국 수입물가와 통화정책 경로에 부정적 파급력을 미치고 있습니다.",
+          "subsections": [
+            {
+              "subheading": "수익률 곡선 동학: 베어 플래트닝(Bear Flattening) 유지",
+              "paragraph": "",
+              "items": [
+                {
+                  "text": "**2s10s 스프레드 22bp 축소 기조:** 최근 20일간 2년물 금리는 +16bp(4.85%), 10년물 금리는 +13bp(5.07%) 상승하며 수익률 곡선 플래트닝이 진행되었습니다. 이는 전형적인 매파적 연준 긴축 재평가 레짐을 나타냅니다.",
+                  "sub_items": [
+                    "단기금리가 통화정책 금리 하한선에 밀착하여 상승함에 따라 기업 차입 비용 및 가계 부채 이자 부담이 기계적으로 증가하고 있습니다.",
+                    "3M-10Y 스프레드는 0.60%로 커브 역전을 벗어났으나, 이는 단기 정책금리 인하 지연 속 장기 텀 프리미엄이 스티프닝을 방지하는 특이 구조입니다."
+                  ]
+                }
+              ]
+            },
+            {
+              "subheading": "외환 및 원자재 전이: DXY 107.06 돌파 및 환율 마찰",
+              "paragraph": "",
+              "items": [
+                {
+                  "text": "**달러화 강세와 원/달러 1,329.7원 관망:** 주요국 금리차 확대와 매파 연준 효과로 달러 인덱스(DXY)가 107.06으로 상승했습니다. 원/달러 환율은 1,329.7원 수준에서 하단이 지지되고 있습니다.",
+                  "sub_items": [
+                    "한국 12월 소비자물가 상승률이 2.9%로 4개월 만에 반등(연간 2.7%)한 상황에서 원화 약세와 WTI 원유(+5.67%) 폭등이 겹쳐 한국은행의 금리 인하 여력을 제한하고 있습니다.",
+                    "미-한 10년물 국채 금리 차이가 1.39%p(US 5.07% vs KR 3.68%)까지 벌어지며 외환시장의 자본 유출 압력이 지속되고 있습니다."
+                  ]
+                }
+              ]
+            }
+          ],
+          "body": ""
+        },
+        {
+          "heading": "4. 변동성 구조(VIX·IVTS·VRP · VKOSPI 한국 고유 스트레스)와 섹터 로테이션",
+          "lead": "미국 옵션 시장은 VIX 16.82, 기간구조 콘탱고(IVTS 0.88)로 비교적 안정적인 구조를 보이고 있는 반면, 국내 증시는 VKOSPI가 41.49의 극단적 발작 수치를 기록하며 현격한 온도 차를 드러내고 있습니다. 주식 시장 내부에서는 금리 상승 부담으로 인해 방어주 중심의 상대적 우위가 뚜렷해지고 있습니다.",
+          "subsections": [
+            {
+              "subheading": "변동성 디커플링: 미국 콘탱고 vs 국내 VKOSPI 41.49 스트레스",
+              "paragraph": "",
+              "items": [
+                {
+                  "text": "**국내 고변동성 스트레스 지속:** 미국 VIX는 16.82로 안정화되어 있으나, VKOSPI는 41.49(상대 스프레드 +18.13%p)를 기록하며 고변동성 스트레스 구간에 갇혀 있습니다.",
+                  "sub_items": [
+                    "Euan Sinclair의 변동성 이론에 따르면 미국 VRP(VIX − RV20)가 -3.55%로 실현변동성이 옵션 가격을 하회하는 반면, 한국 시장은 반도체 수급 쏠림과 외인 선물 급변으로 인한 한국 고유 미세구조 불균형이 극대화된 상태입니다.",
+                    "미국 IVTS(VIX/VIX3M)는 0.88로 정상 콘탱고 상태를 유지해 전반적인 글로벌 시스템 위기 전이 단계는 아닌 것으로 진단됩니다."
+                  ]
+                }
+              ]
+            },
+            {
+              "subheading": "미국 섹터 로테이션: 필수소비재·유틸리티 강세 vs IT 극심한 부진",
+              "paragraph": "",
+              "items": [
+                {
+                  "text": "**방어주와 에너지의 상대 강도 우위:** 최근 3개월 상대강도(RS) 기준 필수소비재(XLP, 115.03), 유틸리티(XLU, 114.52), 부동산(XLRE, 113.89) 등 방어적 섹터가 시장을 압도하고 있습니다. 반면 정보기술(XLK, 88.09) 섹터는 SPY 대비 -11.91% 하미하며 극심한 둔화를 겪고 있습니다.",
+                  "sub_items": [
+                    "10년물 실질금리가 2.89%까지 치솟으면서 밸류에이션 듀레이션이 긴 IT·성장주 섹터의 멀티플 디레이팅(De-rating)이 집중 진행되고 있습니다.",
+                    "유가 급등과 정제 구리 관세 여파로 에너지(XLE, 1년 RS 133.27) 섹터의 구조적 상대 우위가 재개될 가능성이 높습니다."
+                  ]
+                }
+              ]
+            }
+          ],
+          "body": ""
+        },
+        {
+          "heading": "5. 다음 거래일 핵심 지표·이벤트 및 양방향 시장 시나리오",
+          "lead": "새해 첫 거래일들을 앞두고 미 주간 신규 실업수당 청구건수와 ISM 제조업 PMI 발표가 예정되어 있습니다. 매파적 연준 스탠스와 원자재 공급 충격이 중첩된 현 환경에서 실물 지표의 상·하방 서프라이즈는 금리와 주식 시장에 비대칭적 충격을 가할 수 있습니다.",
+          "subsections": [
+            {
+              "subheading": "핵심 지표 일정 및 관전 포인트",
+              "paragraph": "",
+              "items": [
+                {
+                  "text": "**주요 발표 지표:** 12월 31일 22:30 KST 미 주간 신규 실업수당 청구건수(예상 190K), 1월 6일 ISM 제조업 PMI(예상 55.0)의 발표가 대기 중입니다.",
+                  "sub_items": [
+                    "Bernanke 및 Baumohl 원칙에 따라, 둔화된 NFP(-6K) 이후 실업수당 청구건수가 컨센서스(190K)를 하회(노동시장 견조)할 경우 매파 연준 우려를 자극하여 금리 추가 급등 촉매로 작용할 수 있습니다.",
+                    "ISM 제조업 PMI 내부의 가격지수(Prices Paid) 반등 여부는 관세 부과 악재와 결합하여 물가 경보를 강화할 핵심 컴포넌트입니다."
+                  ]
+                }
+              ]
+            },
+            {
+              "subheading": "양방향 매크로 시나리오 메커니즘",
+              "paragraph": "",
+              "items": [
+                {
+                  "text": "**상방 시나리오 (긴축 우려 완화 및 금리 안정):** 신규 실업청구건수 상승(200K 상회) + ISM 가격지수 둔화 시, 연준의 추가 인상 공포가 퇴조하며 10년물 금리가 4.95% 하향 안착하고 성장주 반등 계기가 형성됩니다.",
+                  "sub_items": [
+                    "이 경우 달러 인덱스(DXY)가 106.0 아래로 하락하고 원/달러 환율 안정을 통해 VKOSPI 변동성 스파이크가 해소되는 경로로 전이됩니다."
+                  ]
+                },
+                {
+                  "text": "**하방 시나리오 (스태그플레이션 경계 및 자금시장 경색):** 실업청구건수 180K 하회 + 유가 추가 급등($85 상회) 시, 10년물 금리가 5.15%를 돌파하며 금융여건(NFCI)이 급격히 긴축됩니다.",
+                  "sub_items": [
+                    "SOFR-IORB 스프레드가 +10bp를 돌파하는 배관 병목과 함께 VKOSPI 스트레스가 가중되어 글로벌 주식 시장 전체의 할인율 발작이 유발될 수 있습니다."
+                  ]
+                }
+              ]
+            }
+          ],
+          "body": ""
+        }
+      ],
+      "falsification_triggers": [
+        "미국 10년물 국채 금리 4.80% 하회 및 SOFR−IORB 스프레드 +2.0bp 이하 복귀 시 '고금리 고착 및 자금배관 병목' 진단 철회",
+        "VKOSPI 25.0 이하 하락 안착 및 US 10Y BEI 2.0% 하회 동시 충족 시 '한국 고유 변동성 스트레스 및 인플레이션 경계' 리포트 기조 철회"
+      ],
+      "cited_news_indices": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8,
+        10,
+        13,
+        18,
+        19
+      ],
+      "date": "2026-12-31",
+      "updated_kst": "2026-12-31 21:51 KST",
+      "model": "gemini-3.6-flash",
+      "modules": [
+        "01 지표·서프라이즈",
+        "02 연준배관·통화",
+        "06 변동성·VRP"
+      ],
+      "overrides": [
+        "VOL_STRESS(IVTS=None, VIX=16.82, VKOSPI=41.49, KR_VRP=3.0)"
+      ],
+      "news_sources": [
+        {
+          "tier": "Official",
+          "source": "Federal Reserve (Press)",
+          "date": "2026-12-31",
+          "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "CNBC",
+          "date": "2026-12-31",
+          "title": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Bloomberg.com",
+          "date": "2026-12-31",
+          "title": "Fed Minutes Show All Officials Supported December Rate Hike"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "WSJ",
+          "date": "2026-12-31",
+          "title": "Treasury, Gilt Yields Jump in Shortened Trading Day"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "CNBC",
+          "date": "2026-12-31",
+          "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "WSJ",
+          "date": "2026-12-31",
+          "title": "Fed Officials Worried This Month That Inflation Progress Has Stalled"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Australian shares set for smallest annual gain since 2014 as inflation, rate hikes bite"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "WSJ",
+          "date": "2026-12-31",
+          "title": "Copper Jumps After U.S. Imposes New Tariff"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "What do Trump's new copper tariffs cover and who supplies the US?"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Trump hits refined copper imports with 15% tariff"
+        },
+        {
+          "tier": "Tier-1",
+          "source": "Reuters",
+          "date": "2026-12-31",
+          "title": "Reaction to US imposing import tariffs on refined copper"
+        }
+      ]
+    },
     {
       "period": "Yearly",
       "period_key": "2026",
@@ -1042,280 +1329,6 @@
         "03 4사분면·방패",
         "04 인터마켓·섹터",
         "05 신용·부채사이클",
-        "06 변동성·VRP"
-      ],
-      "overrides": [
-        "VOL_STRESS(IVTS=None, VIX=16.82, VKOSPI=41.49, KR_VRP=3.0)"
-      ],
-      "news_sources": [
-        {
-          "tier": "Official",
-          "source": "Federal Reserve (Press)",
-          "date": "2026-12-31",
-          "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026"
-        },
-        {
-          "tier": "Tier-1",
-          "source": "CNBC",
-          "date": "2026-12-31",
-          "title": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report"
-        },
-        {
-          "tier": "Tier-1",
-          "source": "WSJ",
-          "date": "2026-12-31",
-          "title": "Treasury, Gilt Yields Jump in Shortened Trading Day"
-        },
-        {
-          "tier": "Tier-1",
-          "source": "Bloomberg.com",
-          "date": "2026-12-31",
-          "title": "Fed Minutes Show All Officials Supported December Rate Hike"
-        },
-        {
-          "tier": "Tier-1",
-          "source": "Reuters",
-          "date": "2026-12-31",
-          "title": "Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern"
-        },
-        {
-          "tier": "Tier-1",
-          "source": "CNBC",
-          "date": "2026-12-31",
-          "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show"
-        },
-        {
-          "tier": "Tier-1",
-          "source": "WSJ",
-          "date": "2026-12-31",
-          "title": "Fed Officials Worried This Month That Inflation Progress Has Stalled"
-        },
-        {
-          "tier": "Tier-1",
-          "source": "Reuters",
-          "date": "2026-12-31",
-          "title": "Australian shares set for smallest annual gain since 2014 as inflation, rate hikes bite"
-        },
-        {
-          "tier": "Tier-1",
-          "source": "WSJ",
-          "date": "2026-12-31",
-          "title": "Copper Jumps After U.S. Imposes New Tariff"
-        },
-        {
-          "tier": "Tier-1",
-          "source": "Reuters",
-          "date": "2026-12-31",
-          "title": "What do Trump's new copper tariffs cover and who supplies the US?"
-        },
-        {
-          "tier": "Tier-1",
-          "source": "Reuters",
-          "date": "2026-12-31",
-          "title": "Trump hits refined copper imports with 15% tariff"
-        },
-        {
-          "tier": "Tier-1",
-          "source": "Bloomberg.com",
-          "date": "2026-12-31",
-          "title": "Copper Spikes After US Announces Tariffs on Imports of the Metal"
-        }
-      ]
-    },
-    {
-      "period": "Daily",
-      "period_key": "2026-12-31",
-      "title": "2026-12-31 | 연준 12월 의사록 매파 기조와 구리 15% 관세 촉발",
-      "quadrant": "침체/디스인플레",
-      "guardrail": "경계",
-      "throttle": "경계 50%",
-      "summary": "연준 12월 의사록에서 전원 금리 인상·물가 고착 우려가 확인된 가운데, 미국이 정련동에 15% 관세를 부과하며 구리 가격이 급등했습니다. 국내 시장은 VKOSPI 41.49의 고변동 스트레스 레짐을 지속 중입니다.",
-      "executive_bullets": [
-        "연준 December FOMC 의사록에 따르면 전원 위원이 추가 금리 인상 가능성을 열어두며 인플레이션 진정 지연에 대한 강력한 경계감을 표출했습니다.",
-        "미국의 15% 정련동 수입 관세 부과 발표로 구리/금 비율이 전일 대비 9.6% 폭등하며 도매 물가 및 원자재 공급망 압박을 심화시켰습니다.",
-        "미국 10년물 국채금리가 5.07%로 소폭 조정을 거친 반면, 국내 증시는 VKOSPI 41.49의 높은 변동성 속에서 환율(1,330.4원) 탈동조화 장세를 보이고 있습니다."
-      ],
-      "sections": [
-        {
-          "heading": "1. 어제 대비 핵심 변화와 당일 촉매 (1D Δ & Why Did It Move?)",
-          "lead": "지난 24시간 동안 글로벌 금융시장은 FOMC 의사록의 매파적 잔향과 미국 정부의 전격적인 광물 관세 조치라는 이중 촉매에 직면했습니다. 이로 인해 단기 금리와 원자재 섹터가 가파른 반응을 보이며 리스크 프리미엄을 재정립했습니다.",
-          "subsections": [
-            {
-              "subheading": "FOMC 의사록의 매파적 시그널과 금리 반응",
-              "paragraph": "",
-              "items": [
-                {
-                  "text": "**연준 12월 의사록 공개:** 연준 위원 전원이 12월 회의에서 추가 금리 인상 필요성을 지지하며 인플레이션 하락 경로가 1년 가량 지연될 수 있음을 시사했습니다.",
-                  "sub_items": [
-                    "시장 반응: 2년물 금리는 4.85%로 보합세를 보였으나, 10년물 국채금리는 5.07% 수준에 안착하며 장기 텀프리미엄(96%ile) 압박을 지속."
-                  ]
-                }
-              ]
-            },
-            {
-              "subheading": "미국의 구리 관세 부과와 원자재 가격 급등",
-              "paragraph": "",
-              "items": [
-                {
-                  "text": "**정련동 15% 관세 충격:** 미국 정부가 수입 정련동에 15%의 관세를 전격 부과하면서 구리 가격과 구리/금 비율(1.685, +9.6% Δ)이 단기 급등세를 연출했습니다.",
-                  "sub_items": [
-                    "파급 경로: 공급망 비용 상승이 PPI를 거쳐 향후 인플레이션 파이프라인 전반에 재차 상방 압력을 가할 위험이 부각되었습니다."
-                  ]
-                }
-              ]
-            }
-          ],
-          "body": ""
-        },
-        {
-          "heading": "2. 거시 지표 서프라이즈 · 금리 분해(TIPS+BEI) 및 연준 자금배관(SOFR−IORB·순유동성)",
-          "lead": "거시 지표는 인플레이션 고착화와 고용 둔화의 혼조세를 보이고 있으며, 연준의 자금 배관은 풍부한 지준 속에서도 단기 자금시장의 미세 마찰을 반영하고 있습니다. 순유동성은 재무부 TGA 잔고 변화에 힘입어 완만한 확장 국면을 유지 중입니다.",
-          "subsections": [
-            {
-              "subheading": "물가와 고용 지표의 교차 판독",
-              "paragraph": "",
-              "items": [
-                {
-                  "text": "**Core PCE 및 CPI 동향:** 미국 11월 Core PCE MoM은 +0.25%로 예상에 부합했으나 YoY는 2.93%를 기록하며 물가 둔화 속도가 완만해졌음을 입증했습니다.",
-                  "sub_items": [
-                    "고용 지표: NFP가 -6K로 급감하고 실업률이 4.0%로 하락했으나, 이는 노동시장 수급 마찰과 둔화 추세가 복합 작용한 결과입니다."
-                  ]
-                }
-              ]
-            },
-            {
-              "subheading": "금리 구조 분해와 연준 유동성 배관 작동",
-              "paragraph": "",
-              "items": [
-                {
-                  "text": "**TIPS와 BEI 분해:** 10년물 명목금리(5.07%)는 실질금리(TIPS 10Y 2.89%)와 기대인플레이션(BEI 10Y 2.16%)의 복합 산물로, 실질금리의 높은 수준이 금융여건을 제약하고 있습니다.",
-                  "sub_items": [
-                    "배관 건전성: SOFR-IORB 스프레드가 +6bp를 기록하며 단기 자금조달 시장의 제한적인 마찰을 나타내고 있으나, 연준 순유동성(5.885T 달러)은 TGA 감축 효과로 전월 대비 완만한 유동성 공급 우위를 유지하고 있습니다."
-                  ]
-                }
-              ]
-            }
-          ],
-          "body": ""
-        },
-        {
-          "heading": "3. 수익률 곡선(20D 추세 vs 1D 변동) · 외환(DXY·USD/KRW) 및 원자재 전이 경로",
-          "lead": "수익률 곡선은 20일 기준 베어 플래트닝 추세를 유지하는 가운데 장기물 중심의 일시적 변동성을 보이고 있습니다. 외환시장은 달러화의 강세 기조 속에서 원/달러 환율이 국내 수급 요인과 결합해 독특한 동조화 흐름을 형성하고 있습니다.",
-          "subsections": [
-            {
-              "subheading": "수익률 곡선 베어 플래트닝과 텀 프리미엄",
-              "paragraph": "",
-              "items": [
-                {
-                  "text": "**2s10s 스프레드 구조:** 2s10s 스프레드가 0.22%를 기록하며 연준의 매파적 장기화 우려를 반영하는 베어 플래트닝 레짐이 20일 추세로 고착화되었습니다.",
-                  "sub_items": [
-                    "텀 프리미엄 영향: 10년물 텀 프리미엄이 0.9%(96%ile)에 도달해 대규모 국채발행 소화 부담과 인플레이션 불확실성을 가격에 온전히 투영하고 있습니다."
-                  ]
-                }
-              ]
-            },
-            {
-              "subheading": "외환 및 원자재 전이 메커니즘",
-              "paragraph": "",
-              "items": [
-                {
-                  "text": "**DXY와 원/달러 환율:** 달러 인덱스(DXY)는 107.06으로 20일 추세(2.1% 상승)상 강세를 유지하고 있으며, 원/달러 환율은 1,330.4원에서 뚜렷한 방향성 없이 국내 수급 주도형 탈동조화(상관계수 0.06)를 보이고 있습니다.",
-                  "sub_items": [
-                    "원자재 파급: WTI 원유(81.06달러, +6.16% 1D)와 구리 가격 급등은 수입 물가 압력을 높여 제조업 원가 부담으로 직결됩니다."
-                  ]
-                }
-              ]
-            }
-          ],
-          "body": ""
-        },
-        {
-          "heading": "4. 변동성 구조(VIX·IVTS·VRP · VKOSPI 한국 고유 스트레스)와 섹터 로테이션",
-          "lead": "글로벌 옵션 시장의 변동성 지표는 안정세를 보이는 반면, 국내 금융시장은 고유의 수급 및 지정학적 변수로 인해 높은 수준의 변동성 스트레스 레짐에 체류하고 있습니다. 섹터 관점에서는 방어주 중심의 상대강도 우위가 지속되고 있습니다.",
-          "subsections": [
-            {
-              "subheading": "미국 옵션 변동성 레짐과 한국 VKOSPI 괴리",
-              "paragraph": "",
-              "items": [
-                {
-                  "text": "**VIX와 기간구조:** VIX는 16.82(41%ile), VIX/VIX3M 비율(IVTS)은 0.88로 콘탱고 구조를 유지하며 글로벌 공포 진정세를 가리키고 있습니다.",
-                  "sub_items": [
-                    "국내 스트레스 심화: 반면 VKOSPI는 41.49를 기록하며 KOSPI 실현변동성(38.49%)과의 스프레드(+18.13%p)를 바탕으로 한국 고유의 고변동 스트레스 국면(KR VRP +3.0)을 지속하고 있습니다."
-                  ]
-                }
-              ]
-            },
-            {
-              "subheading": "미국 섹터별 상대강도(RS) 재편",
-              "paragraph": "",
-              "items": [
-                {
-                  "text": "**방어 섹터 우위:** 최근 3개월 및 1년 기준 필수소비재(XLP, RS 115.03), 유틸리티(XLU), 부동산(XLRE) 등 방어적 섹터가 S&P 500 대비 초과수익을 기록 중입니다.",
-                  "sub_items": [
-                    "경기민감 압박: 정보기술(XLK, RS 88.09) 등 고밸류에이션 기술주는 높은 할인율 부담과 매파적 연준 기조의 직격탄을 맞아 상대적 부진을 면치 못하고 있습니다."
-                  ]
-                }
-              ]
-            }
-          ],
-          "body": ""
-        },
-        {
-          "heading": "5. 다음 거래일 핵심 지표·이벤트 및 양방향 시장 시나리오",
-          "lead": "차기 거래일은 연초 고용 지표 및 제조업 PMI 발표를 앞두고 방향성 탐색 국면이 예상됩니다. 미국 시장은 중립적인 변동성 하에서 선별적 접근이 요구되며, 국내 시장은 높은 VKOSPI에 기반한 엄격한 리스크 관리가 필수적입니다.",
-          "subsections": [
-            {
-              "subheading": "주요 경제지표 일정 및 컨센서스",
-              "paragraph": "",
-              "items": [
-                {
-                  "text": "**핵심 발표 대기:** 신규 실업수당 청구건수(예상 190K), ISM 제조업 PMI(예상 55.1), 그리고 주간 고용지표들이 시장의 경기 연착륙 여부를 판가름할 예정입니다.",
-                  "sub_items": [
-                    "이벤트 모니터링: 1월 중순 예정된 미국 월간 옵션 만기와 VIX 선물 만기에 대비한 감마 헤지 변동성 관리가 요구됩니다."
-                  ]
-                }
-              ]
-            },
-            {
-              "subheading": "양방향 시장 시나리오 및 가드레일",
-              "paragraph": "",
-              "items": [
-                {
-                  "text": "**미국장 시나리오 (중립 60/100):** VIX 안정이 지속될 경우 섹터별 차별화 장세가 이어지겠으나, VIX 22 돌파 시 위험자산 축소 가드레일이 발동됩니다.",
-                  "sub_items": [
-                    "국내장 시나리오 (경계 15/100): VKOSPI 41.5의 극단적 스트레스 하에서 지수 추격 매수를 자제하고 현금 및 방어 비중을 유지하는 보수적 포지셔닝이 권장됩니다."
-                  ]
-                }
-              ]
-            }
-          ],
-          "body": ""
-        }
-      ],
-      "falsification_triggers": [
-        "미국 10년물 국채금리가 5.25%를 상향 돌파하고 IVTS가 1.0을 넘어 백워데이션으로 전환될 경우",
-        "VKOSPI가 30 이하로 급락하고 원/달러 환율이 1,310원 하회 안착하며 한미 변동성 스프레드가 축소될 경우"
-      ],
-      "cited_news_indices": [
-        0,
-        1,
-        3,
-        4,
-        5,
-        9,
-        11,
-        12,
-        13,
-        17,
-        18,
-        20
-      ],
-      "date": "2026-12-31",
-      "updated_kst": "2026-12-31 21:05 KST",
-      "model": "gemini-3.5-flash-lite",
-      "modules": [
-        "01 지표·서프라이즈",
-        "02 연준배관·통화",
         "06 변동성·VRP"
       ],
       "overrides": [
