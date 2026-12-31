@@ -1,11 +1,11 @@
 {
   "meta": {
-    "updated_kst": "2026-12-31 15:24 KST",
+    "updated_kst": "2026-12-31 15:31 KST",
     "fred_ok": 8,
     "fred_total": 8,
     "fred_mode": "API",
     "tv_ok": true,
-    "gdpnow_src": "FRED API"
+    "gdpnow_src": "Atlanta Fed"
   },
   "upcoming": [
     {
@@ -217,15 +217,15 @@
       "category": "성장",
       "cat_group": "growth",
       "period": "2026 Q4 (12-23)",
-      "prev_str": "+3.3%",
+      "prev_str": "+1.5%",
       "cons_str": "모델추정",
       "latest_str": "+0.8%",
       "surp_dir": "down",
-      "surp_text": "▼ -2.5%p",
-      "surp_sub": "전기비",
-      "next_release": "–",
-      "latest_val": 0.7758,
-      "prev_val": 3.2721,
+      "surp_text": "▼ -0.7%p",
+      "surp_sub": "직전추정비",
+      "next_release": "01.04",
+      "latest_val": 0.8,
+      "prev_val": 1.5,
       "cons_val": null
     }
   ]
