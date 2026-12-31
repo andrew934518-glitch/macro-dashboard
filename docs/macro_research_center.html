@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quant Macro Research Center</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #191919;
+    --card: #202020;
+    --sub: #181818;
+    --border: #2e2e2e;
+    --border-sub: #292929;
+    --text: #e6e6e6;
+    --muted: #8b949e;
+    --cyan: #38bdf8;
+    --green: #3fb950;
+    --amber: #e3b341;
+    --red: #ff7b72;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    padding: 10px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    scrollbar-width: thin;
+    scrollbar-color: #333333 #191919;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #191919; }
+  ::-webkit-scrollbar-thumb { background: #333333; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #484848; }
+
+  .shell {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px 12px 16px;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid #2b2b2b;
+    margin-bottom: 11px;
+  }
+  .brand h2 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #f3f4f6;
+    letter-spacing: -0.2px;
+  }
+  .brand .sub-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tabs {
+    display: inline-flex;
+    background: #151515;
+    border: 1px solid #303030;
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .tab-btn {
+    background: transparent;
+    color: #9ca3af;
+    border: none;
+    border-radius: 5px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: #f3f4f6; }
+  .tab-btn.active {
+    background: #3b6ea5;
+    color: #ffffff;
+  }
+  .tab-btn .cnt {
+    font-size: 10px;
+    opacity: 0.78;
+    margin-left: 3px;
+  }
+  .period-select {
+    background: #151515;
+    color: #e6e6e6;
+    border: 1px solid #353b42;
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 11.5px;
+    font-family: ui-monospace, Menlo, monospace;
+    cursor: pointer;
+    outline: none;
+  }
+  .period-select:focus { border-color: var(--cyan); }
+
+  .headline-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .headline-text {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+  }
+  .kw-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .kw-chip {
+    background: #171c22;
+    border: 1px solid #2b3440;
+    color: #9ecbff;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 11px;
+  }
+  .kpi {
+    background: var(--sub);
+    border: 1px solid var(--border-sub);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .kpi-lbl { font-size: 10.5px; color: var(--muted); margin-bottom: 3px; }
+  .kpi-val {
+    font-size: 14px;
+    font-weight: 700;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  .c-ok { color: var(--green); }
+  .c-cyan { color: var(--cyan); }
+  .c-warn { color: var(--amber); }
+  .c-danger { color: var(--red); }
+  .c-purple { color: var(--purple); }
+
+  .story-box {
+    background: #171a1f;
+    border: 1px solid #2a313b;
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-bottom: 12px;
+  }
+  .story-box.ok { border-left-color: var(--green); }
+  .story-box.warn { border-left-color: var(--amber); }
+  .story-box.danger { border-left-color: var(--red); }
+  .story-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #f3f4f6;
+    margin-bottom: 6px;
+  }
+  .story-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .story-list li { font-size: 12px; color: #d6dde6; }
+
+  .sec-card {
+    background: var(--sub);
+    border: 1px solid var(--border-sub);
+    border-radius: 8px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+  }
+  .sec-card h3 {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #f3f4f6;
+    padding-bottom: 7px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #262626;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sec-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .grid-2 .sec-card { margin-bottom: 0; }
+
+  .bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .bullet-list li {
+    position: relative;
+    padding-left: 11px;
+    font-size: 12px;
+    color: #cfd6de;
+    word-break: keep-all;
+  }
+  .bullet-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #6b7280;
+    font-weight: 700;
+  }
+  .lead { color: #f3f4f6; font-weight: 700; }
+
+  .sub-divider {
+    height: 1px;
+    background: #262626;
+    margin: 10px 0 8px 0;
+  }
+  .sub-head {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #9ecbff;
+    margin-bottom: 6px;
+  }
+
+  details.news-toggle {
+    background: #161616;
+    border: 1px solid #282828;
+    border-radius: 7px;
+    padding: 7px 11px;
+    margin-bottom: 10px;
+  }
+  details.news-toggle summary {
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #9ca3af;
+    user-select: none;
+  }
+  details.news-toggle summary:hover { color: #e5e7eb; }
+  details.news-toggle ul {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px solid #252525;
+  }
+
+  .empty-box {
+    background: var(--sub);
+    border: 1px dashed #353535;
+    border-radius: 8px;
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid #2a2a2a;
+    font-size: 10.5px;
+    color: #7d8590;
+  }
+
+  @media (max-width: 780px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <div class="top-bar">
+      <div class="brand">
+        <h2>Quant Macro Research Center (Daily · Monthly · Quarterly · Yearly)</h2>
+        <div class="sub-meta" id="topMeta">로딩 중...</div>
+      </div>
+      <div class="controls">
+        <div class="tabs" id="periodTabs">
+          <button class="tab-btn active" data-type="daily">Daily<span class="cnt" id="cnt-daily"></span></button>
+          <button class="tab-btn" data-type="monthly">Monthly<span class="cnt" id="cnt-monthly"></span></button>
+          <button class="tab-btn" data-type="quarterly">Quarterly<span class="cnt" id="cnt-quarterly"></span></button>
+          <button class="tab-btn" data-type="yearly">Yearly<span class="cnt" id="cnt-yearly"></span></button>
+        </div>
+        <select class="period-select" id="periodSelect" aria-label="리포트 기간 선택"></select>
+      </div>
+    </div>
+
+    <div id="reportRoot"></div>
+
+    <div class="footer">
+      <span id="footerLeft"></span>
+      <span>※ 본 리포트는 macro-dashboard 정량 데이터 및 공개 뉴스 요약 참고 자료이며 최종 투자 판단과 책임은 본인에게 있습니다.</span>
+    </div>
+  </div>
+
+<script>
+const ARCHIVE = {"updated_kst": "2026-12-31 17:22 KST", "daily": [{"period_type": "daily", "period_key": "2026-12-31", "period_label": "2026-12-31 (목)", "as_of": "2026-12-31", "generated_at_kst": "2026-12-31 17:22 KST", "model_used": "gemini-3.6-flash", "headline": "매파적 연준 의사록과 디스인플레이션 속 국내 시장 고변동성 국면", "quadrant": "침체", "guardrail": "경계", "us_score": 75.0, "kr_score": 15.0, "satellite_stance": "분할 (50%)", "keywords": "연준 의사록 · 달러 강세 · 국내 고변동성", "sec0_title": "0. 어제 대비 달라진 점 & 핵심 원인 해부", "story_3lines": ["[핵심 원인] 12월 FOMC 의사록에서 연준 위원들의 인플레이션 진전 정체 우려와 추가 인상 가능성이 확인되며 주요 국채 금리와 달러화가 강세를 나타냈습니다.", "[시장 반응] 미국 10년물 금리는 5.07%로 고점을 유지하고 달러 인덱스(DXY)가 107.27로 상승한 반면, 원/달러 환율은 1,329.08원으로 소폭 하락하며 달러 대비 원화 흐름이 탈동조화되었습니다.", "[위험도 & 톤] 미국 시장은 VIX 16.82로 안정적인 콘탱고 레짐을 유지 중이나, 국내 VKOSPI가 41.49의 스트레스 구간에 진입함에 따라 위성 자산은 분할 매수 기조로 신중히 대응합니다."], "sec0_key_drivers": ["[핵심 포인트 1] 12월 연준 회의록 공개 후 매파적 기류가 재확인되며 달러 인덱스가 107.27(+0.25%)로 7주 연속 상승세를 이어갔습니다. 연준 위원들이 물가 개선 지연 시 추가 금리 인상 가능성을 열어두면서 단기금리 상방 압력이 지속되고 있습니다.", "[핵심 포인트 2] 구리/금 비율은 1.715(+11.55%), WTI 유가는 79.85달러(+4.57%)로 일간 급등했으나, 이는 실물 수요 급증보다는 연말 저유동성 환경과 선물 롤오버 노이즈가 복합 작용한 결과로 해석됩니다.", "[핵심 포인트 3] 국내 증시에서 코스피는 5,177.80(-1.16%)으로 하락한 반면 코스닥은 779.11(+2.27%)로 반등하며 차별화되었으나, VKOSPI가 41.49로 극단적 고변동성 구간을 기록해 리스크 관리 필요성이 높아졌습니다."], "sec1_macro": ["[거시 4사분면 & 수익률 곡선] 현재 거시 환경은 성장률 하락 지표와 기대인플레이션(10년 BEI 2.16%) 낮춤에 따라 침체 및 디스인플레이션(Q4) 국면에 위치해 있습니다. 수익률 곡선은 60일 간 스프레드가 -25bp 축소되는 베어 플래트닝 추세를 유지하고 있으나, 당일 기준 10년-2년 스프레드는 0.22%로 직전 대비 +3bp 확대되며 일간 단기 반등을 나타냈습니다.", "[거시 트래커 & FedWatch] 애틀랜타 연은 GDPNow 4분기 성장률 추정치가 +0.8%로 하향 조정되고 11월 비농업고용이 -6K로 부진을 보인 반면, 서비스업 PMI(55.8)는 견조함을 유지했습니다. 2027년 1월 FOMC 기준금리는 4.25~4.50% 동결 확률이 92.0%로 압도적이며 상방 위험에 무게가 실리고 있습니다.", "[금리 분해 & 유동성 배관] 미국 10년물 명목금리 5.07%는 10년물 TIPS 2.89%와 BEI 2.16%로 분해되어 실질금리가 높은 수준을 유지하고 있습니다. 연준 순유동성은 5.885조 달러(총자산 6.758조, TGA 0.873조, 역레포 0.001조 달러 잔고)로 4주간 +770억 달러 늘어 유동성을 뒷받침하고 있으며 SOFR-IORB 스프레드는 6bp 수준입니다.", "[신용·시스템 스트레스] 하이일드 스프레드는 3.51%로 안정적이며 MOVE 지수는 88.64, NFCI는 -0.458로 미 금융시스템 스트레스는 낮습니다. SPY와 TLT의 60일 상관계수가 -0.32로 음의 상관을 보여 주가 하락 시 국채의 전통적 방어 기능이 정상 작동하고 있습니다."], "sec2_fx_comm": ["[달러(DXY) & 원/달러(USD/KRW)] 달러 인덱스는 107.27(+0.25%)로 20일 기준 +2.43pt 상승한 반면, 원/달러 환율은 1,329.08원(-0.11%)으로 일간 소폭 하락했습니다. 20일간 원/달러와 DXY의 상관계수는 0.06에 불과해 글로벌 달러 강세보다 국내 수급 요인이 독자적으로 작용하고 있습니다.", "[구리/금 비율 & WTI 유가] 구리/금 비율은 1.715로 일간 +11.55% 급등하고 WTI 유가는 79.85달러로 +4.57% 상승했습니다. 이러한 1일 급변동은 펀더멘털 급변 외에도 연말 거래량 부족에 따른 저유동성 노이즈 및 선물 롤오버 영향이 크므로 며칠간 추적 확인이 필요합니다."], "sec3_vol_flow": ["[미국 옵션 변동성] 미국 VIX 지수는 16.82(5년 백분위 41%), VIX/VIX3M 비율은 0.88로 안정적인 콘탱고 구조를 형성하고 있습니다. VRP는 -3.55, SKEW 지수는 149.1(76 백분위)로 꼬리 위험에 대한 보강 수요는 존재하나 전반적인 변동성 레짐은 우호적입니다.", "[국내 변동성 & 파생/수급] 국내 VKOSPI는 41.49(5년 최고치 근접)로 극단적 스트레스 레벨을 기록 중이며, 국내 변동성 위험프리미엄(KR VRP)은 3.0pt 수준입니다. 한국과 미국의 20일 실현 변동성 격차는 18.13%p로 벌어져 있어 국내 파생시장 수급 안정이 최우선 과제입니다.", "[섹터 로테이션] 최근 3개월 상대강도 상위는 필수소비재(XLP, +10.4%), 유틸리티(XLU, +9.9%), 부동산(XLRE, +9.3%) 등 방어주가 독식했습니다. 반면 정보기술(XLK, -15.5%), 산업재(XLI, +0.9%), 소재(XLB, +1.7%) 등 경기민감 섹터는 부진하여 전형적인 경기 방어형 로테이션이 진행되고 있습니다."], "sec4_portfolio": ["[코어 퀀트 (TAA + Macro + DBMF/CTA)] Q4 침체 국면 진입에 따라 장기국채(TLT) 및 금(GLD) 중심의 듀레이션 방어 포지션을 유지합니다. 메리츠 Super365 및 한국투자 ISA 등 달러 환노출 계좌에서는 원/달러 환율 일간 하락(-1.47원)에 따른 단기 평가 손실 역풍이 발생하나, 월말 기계적 리밸런싱 규칙에 따라 정해진 목표 비중을 엄격히 준수합니다.", "[위성 개별주 전략] VKOSPI 41.49 및 한국 시장 점수(15점) 감안 시 위성 자산은 신규 진입을 분할(50%) 기조로 제한합니다. 고변동성 국면에서 지수 추격 매수를 지양하고 가드레일 임계치인 MOVE 120 돌파나 VKOSPI 추가 급등 여부를 지속 감시합니다.", "[핵심 시나리오] 향후 1월 고용보고서(NFP) 및 ISM 제조업 PMI 발표에서 경제 지표가 상회할 경우 금리 상방 압력 지속 속 리플레이션 전환 시나리오가 작동하며, 하회 시 국채 가격 상승과 침체 디스인플레이션 강화 시나리오가 현실화될 것입니다."], "upcoming_events": ["12.31 22:30 · 미국 신규 실업수당 청구 건수 · 예상 190K (주간 고용 온기 점검)", "01.06 00:00 · 미국 ISM 제조업 PMI · 예상 55.1 (제조업 경기 확장세 유지 여부)", "01.08 00:00 · 미국 ISM 서비스업 PMI · 예상 55.2 (서비스업 서프라이즈 지속 확인)", "01.08 22:30 · 미국 비농업고용 (NFP) · 예상 +67K (고용 둔화 속 실업률 4.1% 전망)"], "news_refs": ["[WSJ] Fed Officials Worried This Month That Inflation Progress Has Stalled - WSJ", "[CNBC] Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show - CNBC", "[The Guardian] Fed officials see further rate hikes amid US inflation concern, minutes show - The Guardian", "[Reuters] Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters", "[Consumer Finance Monitor] Fed and FDIC Announce 2027 Community Reinvestment Act Thresholds - Consumer Finance Monitor", "[www.stonex.com] US Dollar Forecast: DXY Seven-Week Rally Faces Make-or-Break Resistance - www.stonex.com", "[FXEmpire] US Dollar Price Forecast: DXY Tests 107.09 as EUR/USD, GBP/USD Slide After Fed Minutes - FXEmpire", "[Bloomberg.com] Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap - Bloomberg.com"]}], "monthly": [{"period_type": "monthly", "period_key": "2026-12", "period_label": "2026년 12월 월간 리포트", "as_of": "2026-12-31", "generated_at_kst": "2026-12-31 17:22 KST", "model_used": "gemini-3.5-flash-lite", "headline": "연준 긴축 우려와 침체 국면 진입 속 12월 월간 자산 리밸런싱", "quadrant": "침체", "guardrail": "경계", "us_score": 45.0, "kr_score": 25.0, "satellite_stance": "분할 (50%)", "keywords": "연준 긴축 · 침체·디스인플레 · 원달러 환차익", "sec0_title": "0. 이달의 핵심 거시 흐름 & 월간 변곡점 (Monthly Review)", "story_3lines": ["[핵심 원인] 12월 FOMC 의사록을 통해 확인된 연준의 인플레이션 고착화 경계와 추가 금리 인상 시사 기조가 시장을 지배했습니다.", "[시장 반응] 달러지수(DXY)가 107선을 테스트하며 강세를 보인 반면, 10년물 국채금리는 5.07% 수준에서 등락하며 수익률 곡선이 베어 플래트닝 압박을 받았습니다.", "[위험도 & 톤] 코스피가 월말 5,177.8선을 기록하며 변동성을 보였고, 국내 VKOSPI가 41.49로 경계 국면을 시사함에 따라 리스크 관리 중심의 보수적 대응 기조를 유지합니다."], "sec0_key_drivers": ["[핵심 포인트 1] 미 연준의 12월 의사록 발표 결과, 인플레이션 진전 정체에 대한 우려로 추가 금리 인상 가능성이 대두되며 미국 2년물 금리가 4.85%, 10년물이 5.07%를 기록했습니다.", "[핵심 포인트 2] 거시 4사분면은 성장 둔화와 물가 압력이 교차하는 '침체·디스인플레(성장↓·물가↓)' 구간에 머물러 전통 채권과 방어적 자산 선호가 유지되었습니다.", "[핵심 포인트 3] 원/달러 환율이 1,329.1원으로 마감된 가운데, 달러 환노출 계좌는 환율 상승 시 자연 완충(환차익) 효과를 기대할 수 있으나 국내장 고유 변동성에 대비한 분할 접근이 요구됩니다."], "sec1_macro": ["[거시 4사분면 & 수익률 곡선] 거시 4사분면은 Q4 침체·디스인플레(성장↓·물가↓) 국면에 위치하며, 20일 추세상 베어 플래트닝 양상을 보이다가 당일 1일 스프레드가 0.22%로 소폭 확대되는 혼조세를 나타냈습니다.", "[거시 트래커 & FedWatch] 11월 비농업고용이 -6K로 부진하고 실업률이 4.0%를 기록한 가운데, FedWatch는 내년 1월 FOMC에서 4.25–4.50% 금리 유지 확률을 92%로 반영하며 추가 긴축 경로를 주시하고 있습니다.", "[금리 분해 & 유동성 배관] 명목 10년물 금리(5.07%)는 TIPS 실질금리(2.89%)와 10년 BEI(2.16%)로 분해되며, 연준 순유동성은 WALCL(6.758조 달러)과 TGA(0.873조 달러)의 증감 속에 4주간 77억 달러 증가를 기록했습니다.", "[신용·시스템 스트레스] 하이일드 스프레드가 3.51%, MOVE 지수가 88.64, NFCI가 -0.458로 전반적인 신용 경색 시그널은 제한적이나 SPY-TLT 60일 상관계수(-0.32)를 통해 전통 채권의 방어력이 작동하고 있습니다."], "sec2_fx_comm": ["[달러(DXY) & 원/달러(USD/KRW)] 달러지수(DXY)가 107.27로 20일간 2.3% 상승하며 강세 흐름을 보였고, 원/달러 환율은 1,329.1원으로 마감되어 20일 상관계수 0.06 속에서 국내 고유 수급과 변동성에 연동되었습니다.", "[구리/금 비율 & WTI 유가] 구리/금 비율은 1.715로 단기 급변동성을 보였으나 실물 수요 단정보다는 연말 선물 롤오버 및 저유동성 노이즈의 영향이 겹쳤으며, WTI 유가는 79.85달러로 20일간 8.2% 하락했습니다."], "sec3_vol_flow": ["[미국 옵션 변동성] VIX가 16.82(5년 백분위 41%), VIX/VIX3M 비율이 0.88을 기록하고 VRP가 -3.55, SKEW가 149.1로 안정 속 하방 헤지 수요가 공존하는 레짐을 형성했습니다.", "[국내 변동성 & 파생/수급] 코스피 실현 변동성(38.49)과 VKOSPI(41.49)가 높은 수준을 유지하며 한미간 변동성 격차를 보였고, 월말 수급 공백기 속 연초 파생 이벤트에 대비한 모니터링이 필요합니다.", "[섹터 로테이션] 최근 3개월 및 1년 기준 필수소비재(XLP), 헬스케어(XLV), 에너지(XLE) 등 방어 및 자원 섹터가 강세를 보인 반면, 정보기술(XLK)과 임의소비재(XLY)는 부진하며 경기민감 대 방어주 스프레드가 하방 압력을 받았습니다."], "sec4_portfolio": ["[코어 퀀트 (TAA + Macro + DBMF/CTA)] 침체·디스인플레 국면과 베어 플래트닝 압력 속에서 달러 환노출 원화 계좌는 원/달러 환율 변동에 따른 환차익이 자연 완충 역할을 수행하며, 월말 기계적 리밸런싱을 통해 자산 배분 비중을 엄격히 준수합니다.", "[위성 개별주 전략] 대외 긴축 우려와 국내장 고유의 고변동성 스트레스(VKOSPI 41.49)를 감안하여 위성 진입 강도는 '분할 (50%)'로 설정하고 추격 매수를 자제하며 가드레일 임계치를 엄수합니다.", "[핵심 시나리오] 강세 시나리오에서는 물가 안정세 확인과 함께 연준의 금리 인하 기대가 재부각되며 리스크 자산이 반등할 수 있으나, 약세 시나리오에서는 인플레이션 고착화와 추가 긴축 우려가 채권과 주식에 동반 하방 압력으로 작용할 수 있습니다."], "upcoming_events": ["2027-01-04 · 애틀랜타 연은 GDPNow (2026 Q4) · 직전추정비 +0.8% 모델 추정치 주목", "2027-01-06 · ISM 제조업 PMI (12월) · 예상치 55.1 및 경기 모멘텀 점검", "2027-01-08 · 미국 비농업고용(NFP) 및 실업률 (12월) · 예상치 NFP +67K, 실업률 4.1%", "2027-01-08 · ISM 서비스업 PMI (12월) · 예상치 55.2 및 서비스업 업황 확인", "2027-01-15 · 미국 월간 옵션 만기 (Monthly OPEX) · 행사가 부근 핀 리스크 및 감마 헤지 점검"], "news_refs": ["[WSJ] Fed Officials Worried This Month That Inflation Progress Has Stalled - WSJ", "[CNBC] Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show - CNBC", "[The Guardian] Fed officials see further rate hikes amid US inflation concern, minutes show - The Guardian", "[Reuters] Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters", "[Consumer Finance Monitor] Fed and FDIC Announce 2027 Community Reinvestment Act Thresholds - Consumer Finance Monitor", "[www.stonex.com] US Dollar Forecast: DXY Seven-Week Rally Faces Make-or-Break Resistance - www.stonex.com", "[FXEmpire] US Dollar Price Forecast: DXY Tests 107.09 as EUR/USD, GBP/USD Slide After Fed Minutes - FXEmpire", "[Bloomberg.com] Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap - Bloomberg.com"]}], "quarterly": [{"period_type": "quarterly", "period_key": "2026-Q4", "period_label": "2026년 4분기 리포트", "as_of": "2026-12-31", "generated_at_kst": "2026-12-31 17:22 KST", "model_used": "gemini-3.5-flash-lite", "headline": "인플레이션 경계와 베어 플래트닝 속 침체 방어 국면", "quadrant": "침체", "guardrail": "경계", "us_score": 65.0, "kr_score": 35.0, "satellite_stance": "분할 (50%)", "keywords": "베어 플래트닝 · 채권 방패 · 유동성 배관", "sec0_title": "0. 분기 거시 국면 전환 & 핵심 리스크 Top 3 (Quarterly Review)", "story_3lines": ["[핵심 원인] 연준의 매파적 의사록 공개와 인플레이션 정체 우려 속 단기금리가 상승하며 거시 환경이 압박을 받았습니다.", "[시장 반응] 수익률 곡선이 베어 플래트닝 양상을 보이고 달러(DXY 107.27)가 강세를 유지한 반면, 주식-채권 60일 상관계수는 -0.32를 기록했습니다.", "[위험도 & 톤] 국내 코스피의 극단적 변동성(VKOSPI 41.49)과 지정학적 노이즈를 고려해 방어적 자산 배분과 분할 매수 기조를 유지합니다."], "sec0_key_drivers": ["[핵심 포인트 1] 10년물 국채금리가 5.07%, 2년물 금리가 4.85%를 기록하며 단기금리 상승이 커브 축소를 주도하는 베어 플래트닝 국면이 심화되었습니다.", "[핵심 포인트 2] 애틀랜타 연은 GDPNow 4분기 성장률 추정치가 0.8%로 하향된 가운데, 11월 비농업고용이 -6K를 기록하여 고용 시장의 둔화 조짐이 뚜렷해졌습니다.", "[핵심 포인트 3] 연준 순유동성이 5조 8,850억 달러로 한 달간 770억 달러 증가했으나, TGA 잔고(8,730억 달러)의 증감과 연준의 매파적 기조가 맞물려 시장 전반의 경계감이 지속되고 있습니다."], "sec1_macro": ["[거시 4사분면 & 수익률 곡선] 현재 거시 국면은 성장률 둔화와 인플레이션 압력이 혼재된 침체·디스인플레 국면에 위치하며, 60일간 10Y-2Y 스프레드가 -25bp 축소된 반면 1일 당일에는 +3bp 확대되는 혼조세를 보였습니다.", "[거시 트래커 & FedWatch] 11월 비농업고용 서프라이즈 하회(-6K)에도 불구하고 12월 FOMC 의사록에서 추가 인상 가능성이 제기되면서, 2027년 1월 금리 동결 및 이후 경로에 대한 매파적 전망이 강화되었습니다.", "[금리 분해 & 유동성 배관] 명목 10년물 5.07%는 TIPS 2.89%와 BEI 2.16%로 분해되며, SOFR-IORB 스프레드는 +6.0bp로 단기 자금시장 배관의 안정성을 유지하고 있습니다.", "[신용·시스템 스트레스] HY 스프레드가 3.51%, MOVE 지수가 88.64로 신용 및 채권 시장의 시스템 스트레스는 통제 가능하나, SPY-TLT 60일 상관계수 -0.32는 전통적 채권 방패의 부분적 회복을 시사합니다."], "sec2_fx_comm": ["[달러(DXY) & 원/달러(USD/KRW)] DXY는 107.27로 7주 연속 랠리 저항선을 테스트하고 있으며, 원/달러 환율은 1,329.1원으로 마감되어 20일 상관계수 0.06을 기록하며 국내 고유의 수급 요인이 크게 작용했습니다.", "[구리/금 비율 & WTI 유가] 구리/금 비율은 1.715로 전일 대비 11.55% 급변동을 보였고 WTI 유가는 79.85달러를 기록했으나, 이러한 단기 급변은 실물의 급격한 변화보다는 연말 저유동성 구간의 노이즈와 선물 롤오버 요인이 복합적으로 반영된 결과입니다."], "sec3_vol_flow": ["[미국 옵션 변동성] VIX는 16.82(5년 백분위 41%), VIX/VIX3M 비율은 0.88, VRP는 -3.55, SKEW는 149.1을 기록하며 완만한 콘탱고 구조 속 하방 헤지 수요가 통제되는 안정 국면을 나타냈습니다.", "[국내 변동성 & 파생/수급] VKOSPI는 41.49로 극단적 경계 레벨에 머물렀으며, 코스피 실현 변동성(38.49)과의 스프레드가 18.13%p를 기록해 연말 지수 등락에 따른 파생·수급적 스트레스가 반영되었습니다.", "[섹터 로테이션] 최근 3개월간 필수소비재(XLP, +10.4%), 유틸리티(XLU, +9.9%), 부동산(XLRE, +9.3%)이 강세를 보인 반면, 정보기술(XLK, -15.5%)과 산업재(XLI)는 소외되며 경기 방어주 우위의 스프레드가 뚜렷했습니다."], "sec4_portfolio": ["[코어 퀀트 (TAA + Macro + DBMF/CTA)] 침체·디스인플레 국면과 베어 플래트닝 압력 속에서 달러 환노출 원화 계좌는 원/달러 환율 하락 시 환차손 역풍에 노출되므로, 월말 기계적 리밸런싱을 통해 듀레이션 방어 자산과 대안 전략의 비중을 엄격히 관리해야 합니다.", "[위성 개별주 전략] 국내 증시의 높은 변동성과 엇갈린 실물 지표를 감안해 위성 진입 강도는 '분할 (50%)'로 설정하고, 지수 추격 매수를 자제하며 가드레일 임계치 내에서 보수적으로 운용합니다.", "[핵심 시나리오] 강세 시나리오에서는 인플레이션 압력 완화와 유동성 공급 지속에 따른 완만한 반등을 기대하며, 약세 시나리오에서는 고금리 장기화와 지정학적 리스크 재부각에 따른 변동성 확대에 대비합니다."], "upcoming_events": ["2027-01-04 · 애틀랜타 연은 GDPNow 최종 추정치 · 4분기 성장률 확인", "2027-01-06 · ISM 제조업 PMI · 예상치 55.1 (제조업 경기 모멘텀 점검)", "2027-01-08 · ISM 서비스업 PMI · 예상치 55.2 (서비스업 수요 확인)", "2027-01-08 · 미국 비농업고용 (NFP) · 예상치 +67K (고용 시장 건전성 평가)", "2027-01-15 · 미국 월간 옵션 만기 (Monthly OPEX) · 행사가 부근 핀 리스크 및 감마 헤지 점검"], "news_refs": ["[WSJ] Fed Officials Worried This Month That Inflation Progress Has Stalled - WSJ", "[CNBC] Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show - CNBC", "[The Guardian] Fed officials see further rate hikes amid US inflation concern, minutes show - The Guardian", "[Reuters] Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters", "[Consumer Finance Monitor] Fed and FDIC Announce 2027 Community Reinvestment Act Thresholds - Consumer Finance Monitor", "[www.stonex.com] US Dollar Forecast: DXY Seven-Week Rally Faces Make-or-Break Resistance - www.stonex.com", "[FXEmpire] US Dollar Price Forecast: DXY Tests 107.09 as EUR/USD, GBP/USD Slide After Fed Minutes - FXEmpire", "[Bloomberg.com] Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap - Bloomberg.com"]}], "yearly": [{"period_type": "yearly", "period_key": "2026", "period_label": "2026년 연간 매크로 백서", "as_of": "2026-12-31", "generated_at_kst": "2026-12-31 17:22 KST", "model_used": "gemini-3.5-flash-lite", "headline": "2026년 연간 매크로 백서: 인플레 경계와 긴축 재개 속 자산별 명암", "quadrant": "침체", "guardrail": "경계", "us_score": 45.0, "kr_score": 30.0, "satellite_stance": "분할 (50%)", "keywords": "인플레이션 재가속 · 연준 긴축 · 환율 변동성", "sec0_title": "0. 연간 거시 결산 & 내년 핵심 변수 (Yearly Outlook)", "story_3lines": ["[핵심 원인] 연말 공개된 연방공개시장위원회(FOMC) 의사록에서 인플레이션 정체 우려와 추가 금리 인상 가능성이 대두되며 시장의 통화정책 경로를 강하게 압박했습니다.", "[시장 반응] 10년물 국채금리가 연간 5.07% 수준으로 상승하고, 수익률 곡선은 단기물 주도의 베어 플래트닝을 거쳐 2년/10년 스프레드가 0.22%로 축소되었습니다.", "[위험도 & 톤] VIX가 16.82로 안정세를 보이나 국내 VKOSPI가 41.49로 극단적 스트레스를 기록함에 따라, 신중한 분할 매수와 리스크 관리를 유지합니다."], "sec0_key_drivers": ["[핵심 포인트 1] 미국 10년물 국채금리는 연간 21.58%(+0.90%p) 급등한 5.07%, 2년물은 36.24%(+1.29%p) 상승한 4.85%를 기록하며 연준의 매파적 정책 전환을 반영했습니다.", "[핵심 포인트 2] 연준 순유동성은 5조 8,850억 달러로 전년 대비 소폭(1.41%) 증가했으나, 연말 재무부 일반계정(TGA) 잔고가 8,730억 달러로 유지되며 시중 유동성 흡수 압력이 지속되었습니다.", "[핵심 포인트 3] 코스피는 연간 28.78% 상승한 5,177.8을 기록했으나 하반기 급등락을 겪었고, 원/달러 환율은 연간 9.77% 하락(원화 강세)하며 환산 자산에 역풍을 제공했습니다."], "sec1_macro": ["[거시 4사분면 & 수익률 곡선] 현재 거시경제는 침체·디스인플레 국면에 위치하며, 20일/60일간 이어진 베어 플래트닝 추세와 달리 당일 1일 10-2스프레드가 +3bp 확대되는 혼조세를 보였습니다.", "[거시 트래커 & FedWatch] 11월 미국 Core PCE 상승률이 2.93%로 집계되고 비농업고용이 -6K를 기록하는 등 지표 엇갈림 속에서, 페드워치는 내년 초 추가 금리 인상 가능성을 반영하고 있습니다.", "[금리 분해 & 유동성 배관] 명목 10년물 금리(5.07%)는 TIPS(실질금리 2.89%)와 BEI(기대인플레 2.16%)로 분해되며, 연준 순유동성은 TGA 변동성에 연동되어 단기 자금시장(SOFR-IORB 스프레드 6.0bp)의 긴장세를 자극했습니다.", "[신용·시스템 스트레스] HY 스프레드는 3.51%, MOVE 지수는 88.64로 상대적 안정을 보였으나, SPY-TLT 60일 상관계수가 -0.32를 기록해 전통적 채권의 방어력이 제한적으로 작동했습니다."], "sec2_fx_comm": ["[달러(DXY) & 원/달러(USD/KRW)] 달러 인덱스(DXY)는 107.27로 250일간 8.21% 상승하며 강세를 보였고, 원/달러 환율은 1,329.1원으로 마감되어 환노출 계좌에 단기 환차손 역풍을 유발했습니다.", "[구리/금 비율 & WTI 유가] 구리/금 비율은 1.715로 연간 강세를 보였으나 당일 11.55% 급등은 선물 롤오버 및 연말 저유동성 노이즈의 영향이 큽니다."], "sec3_vol_flow": ["[미국 옵션 변동성] VIX는 16.82(5년 백분위 41%), VIX3M 대비 비율은 0.88로 콘탱고 구조를 유지하며 완만한 리스크 온 심리를 반영했습니다.", "[국내 변동성 & 파생/수급] VKOSPI가 41.49로 극단적 수준을 기록한 반면 한미 실현 변동성 격차가 확대되어, 국내 파생시장은 연말 수급 왜곡과 높은 경계감을 나타냈습니다.", "[섹터 로테이션] 최근 1년 기준 XLE(에너지, +43.1%), XLV(헬스케어, +18.0%), XLP(필수소비재, +16.1%)가 상위 승자를 차지한 반면, 금융·임의소비재·커뮤니케이션은 부진했습니다."], "sec4_portfolio": ["[코어 퀀트 (TAA + Macro + DBMF/CTA)] 연준 긴축과 변동성 장세 속에서 코어 자산은 환노출 구조에 따라 원/달러 환율 하락 시 환차손을 겪으므로, 월말 기계적 리밸런싱을 통해 자산 배분 비중을 엄격히 통제해야 합니다.", "[위성 개별주 전략] 국내시장의 높은 변동성(VKOSPI 41.49)을 고려해 위성 진입 강도는 '분할 (50%)'로 설정하고, 추격 매수를 자제하며 가드레일 임계치 내에서 방어적으로 운용합니다.", "[핵심 시나리오] 기본 시나리오는 인플레 압력 완화와 점진적 금리 안정이나, 약세 시나리오에서는 추가 금리 인상 충격으로 인한 경기민감주 하방 압력에 대비해야 합니다."], "upcoming_events": ["2027-01-06 00:00 · ISM 제조업 PMI · 예상치 55.1 및 경기 모멘텀 주목", "2027-01-08 00:00 · ISM 서비스업 PMI · 예상치 55.2 및 서비스 물가 점검", "2027-01-08 22:30 · 비농업고용(NFP) · 예상치 +67K 및 고용시장 둔화 여부 확인", "2027-01-15 00:00 · 미국 소매판매 · 소비 경기 건전성 검증", "2027-01-15 (Fri) · 미국 월간 옵션 만기 (Monthly OPEX) · 행사가 부근 핀 리스크 점검"], "news_refs": ["[WSJ] Fed Officials Worried This Month That Inflation Progress Has Stalled - WSJ", "[CNBC] Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show - CNBC", "[The Guardian] Fed officials see further rate hikes amid US inflation concern, minutes show - The Guardian", "[Reuters] Fed December meeting minutes show strong lean to more rate hikes, heightened inflation concern - Reuters", "[Consumer Finance Monitor] Fed and FDIC Announce 2027 Community Reinvestment Act Thresholds - Consumer Finance Monitor", "[www.stonex.com] US Dollar Forecast: DXY Seven-Week Rally Faces Make-or-Break Resistance - www.stonex.com", "[FXEmpire] US Dollar Price Forecast: DXY Tests 107.09 as EUR/USD, GBP/USD Slide After Fed Minutes - FXEmpire", "[Bloomberg.com] Asian Stocks Decline, Brent Rallies on Iran Report: Markets Wrap - Bloomberg.com"]}]};
+let curType = 'daily';
+let curIdx = 0;
+
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function fmtBullet(text) {
+  const safe = esc(text);
+  const m = safe.match(/^(\[[^\]]+\]|[^:：]{2,34}[:：])\s*(.+)$/);
+  if (m) {
+    return `<li><span class="lead">${m[1]}</span> ${m[2]}</li>`;
+  }
+  return `<li>${safe}</li>`;
+}
+
+function quadClass(q) {
+  if (q === '골디락스') return 'c-ok';
+  if (q === '리플레이션') return 'c-cyan';
+  if (q === '스태그플레이션') return 'c-warn';
+  if (q === '침체') return 'c-danger';
+  return 'c-purple';
+}
+
+function guardClass(g) {
+  if (g === '정상') return ['c-ok', 'ok'];
+  if (g === '위기') return ['c-danger', 'danger'];
+  return ['c-warn', 'warn'];
+}
+
+function stanceClass(s) {
+  if (String(s).includes('100')) return 'c-ok';
+  if (String(s).includes('0%')) return 'c-danger';
+  return 'c-warn';
+}
+
+function updateCounts() {
+  ['daily', 'monthly', 'quarterly', 'yearly'].forEach(t => {
+    const n = (ARCHIVE[t] || []).length;
+    const el = document.getElementById('cnt-' + t);
+    if (el) el.textContent = n > 0 ? `(${n})` : '';
+  });
+}
+
+function populateSelect() {
+  const sel = document.getElementById('periodSelect');
+  const list = ARCHIVE[curType] || [];
+  if (!list.length) {
+    sel.innerHTML = '<option value="0">발행 대기</option>';
+    sel.disabled = true;
+    return;
+  }
+  sel.disabled = false;
+  sel.innerHTML = list.map((item, i) =>
+    `<option value="${i}">${esc(item.period_label || item.period_key)}</option>`
+  ).join('');
+  sel.value = String(curIdx);
+}
+
+function renderReport() {
+  const list = ARCHIVE[curType] || [];
+  const root = document.getElementById('reportRoot');
+  const meta = document.getElementById('topMeta');
+  const fLeft = document.getElementById('footerLeft');
+
+  if (!list.length) {
+    meta.textContent = `최근 배치 갱신: ${ARCHIVE.updated_kst || '-'}`;
+    fLeft.textContent = '아직 해당 주기의 발행 리포트가 없습니다.';
+    root.innerHTML = `<div class="empty-box">선택한 주기(${curType.toUpperCase()})의 리포트가 아직 생성되지 않았습니다.<br/>다음 정기 배치(월말/분기말/연말) 시 자동 생성됩니다.</div>`;
+    return;
+  }
+
+  const R = list[curIdx] || list[0];
+  meta.textContent = `대상: ${R.period_label || R.period_key} | 기준일: ${R.as_of || '-'} | Updated: ${R.generated_at_kst || ARCHIVE.updated_kst || '-'}`;
+  fLeft.textContent = `모델: ${R.model_used || '-'} | 자동 아카이브: Daily ${(ARCHIVE.daily||[]).length} · Monthly ${(ARCHIVE.monthly||[]).length} · Quarterly ${(ARCHIVE.quarterly||[]).length} · Yearly ${(ARCHIVE.yearly||[]).length}`;
+
+  const [gTextCls, gBoxCls] = guardClass(R.guardrail);
+  const kwArr = String(R.keywords || '').split(/[·,|]/).map(s => s.trim()).filter(Boolean).slice(0, 4);
+  const usStr = (R.us_score !== null && R.us_score !== undefined) ? `${R.us_score}점` : '-';
+  const krStr = (R.kr_score !== null && R.kr_score !== undefined) ? `${R.kr_score}점` : '-';
+
+  const newsHtml = (R.news_refs && R.news_refs.length) ? `
+    <details class="news-toggle">
+      <summary>🗞️ 분석에 참고한 최근 매크로 뉴스 (${R.news_refs.length}건)</summary>
+      <ul class="bullet-list">${R.news_refs.map(fmtBullet).join('')}</ul>
+    </details>
+  ` : '';
+
+  const evHtml = (R.upcoming_events && R.upcoming_events.length) ? `
+    <div class="sub-divider"></div>
+    <div class="sub-head">📅 향후 주요 일정 & 체크포인트</div>
+    <ul class="bullet-list">${R.upcoming_events.map(fmtBullet).join('')}</ul>
+  ` : '';
+
+  root.innerHTML = `
+    <div class="headline-row">
+      <div class="headline-text">${esc(R.period_key)} | ${esc(R.headline)}</div>
+      <div class="kw-chips">${kwArr.map(k => `<span class="kw-chip">${esc(k)}</span>`).join('')}</div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-lbl">거시 4사분면 (성장 × 물가)</div>
+        <div class="kpi-val ${quadClass(R.quadrant)}">${esc(R.quadrant || '혼조/전환')}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">시스템 가드레일</div>
+        <div class="kpi-val ${gTextCls}">${esc(R.guardrail || '경계')}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">종합 브리프 점수 (US · KR)</div>
+        <div class="kpi-val c-cyan">US ${usStr} <span style="color:#6b7280;font-weight:400;">/</span> KR ${krStr}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">위성 개별주 진입 강도</div>
+        <div class="kpi-val ${stanceClass(R.satellite_stance)}">${esc(R.satellite_stance || '분할 (50%)')}</div>
+      </div>
+    </div>
+
+    <div class="story-box ${gBoxCls}">
+      <div class="story-title">🧭 핵심 3줄 스토리 (Executive Summary)</div>
+      <ul class="story-list">${(R.story_3lines || []).map(fmtBullet).join('')}</ul>
+    </div>
+
+    <div class="sec-card">
+      <h3><span class="sec-dot" style="background:#38bdf8;"></span>${esc(R.sec0_title || '0. 핵심 변화 & 원인 해부')}</h3>
+      <ul class="bullet-list">${(R.sec0_key_drivers || []).map(fmtBullet).join('')}</ul>
+    </div>
+
+    <div class="grid-2">
+      <div class="sec-card">
+        <h3><span class="sec-dot" style="background:#3fb950;"></span>1. 거시 경제 위치 · 금리 분해 · 유동성 · 신용</h3>
+        <ul class="bullet-list">${(R.sec1_macro || []).map(fmtBullet).join('')}</ul>
+      </div>
+      <div class="sec-card">
+        <h3><span class="sec-dot" style="background:#e3b341;"></span>3. 변동성 · 파생 수급 · 섹터 로테이션</h3>
+        <ul class="bullet-list">${(R.sec3_vol_flow || []).map(fmtBullet).join('')}</ul>
+      </div>
+      <div class="sec-card">
+        <h3><span class="sec-dot" style="background:#a78bfa;"></span>2. 환율 · 원자재 · 글로벌 자금 흐름</h3>
+        <ul class="bullet-list">${(R.sec2_fx_comm || []).map(fmtBullet).join('')}</ul>
+        ${evHtml}
+      </div>
+      <div class="sec-card">
+        <h3><span class="sec-dot" style="background:#ff7b72;"></span>4. 포트폴리오 체크포인트 & 양방향 시나리오</h3>
+        <ul class="bullet-list">${(R.sec4_portfolio || []).map(fmtBullet).join('')}</ul>
+      </div>
+    </div>
+
+    ${newsHtml}
+  `;
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    curType = btn.dataset.type;
+    curIdx = 0;
+    populateSelect();
+    renderReport();
+  });
+});
+
+document.getElementById('periodSelect').addEventListener('change', (e) => {
+  curIdx = Number(e.target.value) || 0;
+  renderReport();
+});
+
+updateCounts();
+populateSelect();
+renderReport();
+</script>
+</body>
+</html>
