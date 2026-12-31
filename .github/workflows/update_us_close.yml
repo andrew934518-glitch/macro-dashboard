@@ -104,6 +104,16 @@ jobs:
         continue-on-error: true
         run: python next_session_brief.py
 
+      - name: 10. Generate Macro Research Center (Daily · Monthly · Quarterly · Yearly)
+        id: daily_report
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 22 * * 0-5'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_MACRO_REPORT_DB_ID: ${{ secrets.NOTION_MACRO_REPORT_DB_ID }}
+        run: python -u daily_macro_report.py
+
       - name: Commit and push updated artifacts
         run: |
           git config user.name "github-actions[bot]"
@@ -123,6 +133,8 @@ jobs:
             "docs/sector_rs.html"
             "docs/derivatives_calendar.html"
             "docs/next_session_brief.html"
+            "docs/data/macro_reports_archive.json"
+            "docs/macro_research_center.html"
           )
           for f in "${FILES[@]}"; do
             if [ -f "$f" ]; then
@@ -135,19 +147,9 @@ jobs:
             exit 0
           fi
 
-          git commit -m "chore: US close & institutional macro batch update"
+          git commit -m "chore: US close & macro research center batch update"
           git pull --rebase -X theirs origin main
           git push origin main
-
-      - name: 10. Publish Daily 1-Page Macro Report to Notion (Morning 07:30 KST & Manual)
-        id: daily_report
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 22 * * 0-5'
-        continue-on-error: true
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_MACRO_REPORT_DB_ID: ${{ secrets.NOTION_MACRO_REPORT_DB_ID }}
-        run: python -u daily_macro_report.py
 
       - name: Report partial failures (after safe push)
         if: >-
