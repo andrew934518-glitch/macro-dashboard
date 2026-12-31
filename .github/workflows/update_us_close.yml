@@ -139,6 +139,16 @@ jobs:
           git pull --rebase -X theirs origin main
           git push origin main
 
+      - name: 10. Publish Daily 1-Page Macro Report to Notion (Morning 07:30 KST & Manual)
+        id: daily_report
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 22 * * 0-5'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_MACRO_REPORT_DB_ID: ${{ secrets.NOTION_MACRO_REPORT_DB_ID }}
+        run: python -u daily_macro_report.py
+
       - name: Report partial failures (after safe push)
         if: >-
           steps.macro.outcome == 'failure' ||
@@ -149,8 +159,9 @@ jobs:
           steps.vol.outcome == 'failure' ||
           steps.sectors.outcome == 'failure' ||
           steps.derivatives.outcome == 'failure' ||
-          steps.brief.outcome == 'failure'
+          steps.brief.outcome == 'failure' ||
+          steps.daily_report.outcome == 'failure'
         run: |
           echo "Partial failure detected. Healthy artifacts were committed."
-          echo "macro=${{ steps.macro.outcome }} | inst=${{ steps.inst_macro.outcome }} | fedwatch=${{ steps.fedwatch.outcome }} | tracker=${{ steps.tracker.outcome }} | fx=${{ steps.fx.outcome }} | vol=${{ steps.vol.outcome }} | sectors=${{ steps.sectors.outcome }} | derivatives=${{ steps.derivatives.outcome }} | brief=${{ steps.brief.outcome }}"
+          echo "macro=${{ steps.macro.outcome }} | inst=${{ steps.inst_macro.outcome }} | fedwatch=${{ steps.fedwatch.outcome }} | tracker=${{ steps.tracker.outcome }} | fx=${{ steps.fx.outcome }} | vol=${{ steps.vol.outcome }} | sectors=${{ steps.sectors.outcome }} | derivatives=${{ steps.derivatives.outcome }} | brief=${{ steps.brief.outcome }} | daily_report=${{ steps.daily_report.outcome }}"
           exit 1
