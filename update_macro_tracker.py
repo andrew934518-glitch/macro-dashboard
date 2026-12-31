@@ -174,8 +174,10 @@ HEADERS_WEB = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/124.0.0.0 Safari/537.36"
-    )
+        "Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
 }
 
 
@@ -252,10 +254,10 @@ def fetch_fred_last_updated(series_id: str, api_key: str = ""):
 
 
 def _parse_en_date(date_str: str, ref_date: dt.date):
-    """'December 23, 2026', 'Jan. 4, 2027', 'January 4' 형태 파싱."""
+    """'December 23, 2026', 'January 04, 2027', 'Jan. 4', '1/4/2027' 형태 파싱."""
     cleaned = re.sub(r"\.", "", date_str).strip()
     cleaned = re.sub(r"\s+", " ", cleaned)
-    for fmt in ("%B %d, %Y", "%b %d, %Y"):
+    for fmt in ("%B %d, %Y", "%b %d, %Y", "%m/%d/%Y"):
         try:
             return dt.datetime.strptime(cleaned, fmt).date()
         except ValueError:
@@ -274,53 +276,90 @@ def _parse_en_date(date_str: str, ref_date: dt.date):
     return None
 
 
-def fetch_atlanta_gdpnow():
-    """애틀랜타 연은 GDPNow 공식 페이지에서 최신 추정치·갱신일·직전 추정치·다음 발표일 파싱."""
-    url = "https://www.atlantafed.org/cqer/research/gdpnow"
+def _fetch_clean_text(url: str) -> str:
     try:
-        resp = requests.get(url, headers=HEADERS_WEB, timeout=10)
+        resp = requests.get(url, headers=HEADERS_WEB, timeout=12)
         resp.raise_for_status()
-        raw_html = resp.text
-        no_script = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw_html, flags=re.S | re.I)
+        no_script = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", resp.text, flags=re.S | re.I)
         text = html.unescape(re.sub(r"<[^>]+>", " ", no_script))
-        text = re.sub(r"\s+", " ", text).strip()
+        return re.sub(r"\s+", " ", text).strip()
+    except Exception as exc:
+        print(f"[WARN] Fetch failed ({url}): {exc}")
+        return ""
 
-        today = dt.datetime.now(KST).date()
-        result = {}
 
-        # 1) 최신 추정치 + 업데이트 날짜
-        m_latest = re.search(
-            r"Latest\s+estimate\s*:\s*([+-]?\d+(?:\.\d+)?)\s*(?:percent|%)\s*[—–\-]\s*([A-Za-z]+\.?\s+\d{1,2}(?:,\s*\d{4})?)",
-            text,
+def fetch_atlanta_gdpnow():
+    """애틀랜타 연은 GDPNow 개편 메인 페이지 + 코멘터리 페이지에서 최신치·갱신일·직전추정치·다음예정일 파싱."""
+    today = dt.datetime.now(KST).date()
+    result = {}
+
+    # 1) 개편된 공식 메인 페이지 (0.8% Fourth-Quarter GDPNow Estimate for 2026:Q4. Updated: ... Next update: ...)
+    main_url = "https://www.atlantafed.org/research-and-data/data/gdpnow"
+    main_text = _fetch_clean_text(main_url)
+    if main_text:
+        m_est = re.search(
+            r"([+-]?\d+(?:\.\d+)?)\s*%\s*(?:[A-Za-z\-]+\s+){0,4}GDPNow\s+Estimate\s+for\s+(\d{4})\s*:\s*Q([1-4])",
+            main_text,
             flags=re.I,
         )
-        if m_latest:
-            result["latest"] = float(m_latest.group(1))
-            result["release_date"] = _parse_en_date(m_latest.group(2), today)
+        if m_est:
+            result["latest"] = float(m_est.group(1))
+            result["quarter"] = f"{m_est.group(2)} Q{m_est.group(3)}"
 
-        # 2) 대상 분기 (예: fourth quarter of 2026 / Q4 2026 / 2026:Q4)
-        q_map = {"first": 1, "second": 2, "third": 3, "fourth": 4}
-        m_q_word = re.search(
-            r"(first|second|third|fourth)\s+quarter\s+of\s+(\d{4})",
-            text,
+        # Updated + Next update 묶음 우선 추출
+        m_pair = re.search(
+            r"Updated\s*:\s*([A-Za-z]+\.?\s+\d{1,2}(?:,\s*\d{4})?)\s*\.?\s*"
+            r"Next\s+update\s*:\s*(?:[A-Za-z]+,\s+)?([A-Za-z]+\.?\s+\d{1,2}(?:,\s*\d{4})?)",
+            main_text,
             flags=re.I,
         )
-        if m_q_word:
-            q_num = q_map[m_q_word.group(1).lower()]
-            result["quarter"] = f"{m_q_word.group(2)} Q{q_num}"
+        if m_pair:
+            result["release_date"] = _parse_en_date(m_pair.group(1), today)
+            ref_next = result["release_date"] or today
+            result["next_date"] = _parse_en_date(m_pair.group(2), ref_next)
         else:
-            m_q_code = re.search(r"(?:Q([1-4])\s+(\d{4})|(\d{4})\s*:?\s*Q([1-4]))", text)
-            if m_q_code:
-                if m_q_code.group(1):
-                    result["quarter"] = f"{m_q_code.group(2)} Q{m_q_code.group(1)}"
-                else:
-                    result["quarter"] = f"{m_q_code.group(3)} Q{m_q_code.group(4)}"
+            m_upd = re.search(
+                r"Updated\s*:\s*([A-Za-z]+\.?\s+\d{1,2}(?:,\s*\d{4})?)",
+                main_text,
+                flags=re.I,
+            )
+            if m_upd:
+                result["release_date"] = _parse_en_date(m_upd.group(1), today)
 
-        # 3) 본문에서 최신치·직전 추정치 보강 (예: is 0.8 percent on December 23, down from 1.5 percent on December 17)
+            m_next = re.search(
+                r"Next\s+update\s*:\s*(?:[A-Za-z]+,\s+)?([A-Za-z]+\.?\s+\d{1,2}(?:,\s*\d{4})?)",
+                main_text,
+                flags=re.I,
+            )
+            if m_next:
+                ref_next = result.get("release_date") or today
+                result["next_date"] = _parse_en_date(m_next.group(1), ref_next)
+
+        # 구버전 표기 폴백
+        if "latest" not in result:
+            m_old = re.search(
+                r"Latest\s+estimate\s*:\s*([+-]?\d+(?:\.\d+)?)\s*(?:percent|%)\s*[—–\-]\s*([A-Za-z]+\.?\s+\d{1,2}(?:,\s*\d{4})?)",
+                main_text,
+                flags=re.I,
+            )
+            if m_old:
+                result["latest"] = float(m_old.group(1))
+                result.setdefault("release_date", _parse_en_date(m_old.group(2), today))
+
+    # 2) 코멘터리 페이지 (직전 추정치 down from 1.5 percent 및 다음 발표일 보강)
+    comm_url = "https://www.atlantafed.org/en/research-and-data/data/gdpnow/current-and-past-gdpnow-commentaries"
+    comm_text = _fetch_clean_text(comm_url)
+    if comm_text:
+        if "quarter" not in result:
+            q_map = {"first": 1, "second": 2, "third": 3, "fourth": 4}
+            m_qw = re.search(r"(first|second|third|fourth)\s+quarter\s+of\s+(\d{4})", comm_text, flags=re.I)
+            if m_qw:
+                result["quarter"] = f"{m_qw.group(2)} Q{q_map[m_qw.group(1).lower()]}"
+
         m_body = re.search(
             r"is\s+([+-]?\d+(?:\.\d+)?)\s*(?:percent|%)\s+on\s+([A-Za-z]+\.?\s+\d{1,2}(?:,\s*\d{4})?)"
-            r"(?:,\s*(?:up|down|unchanged)\s+from\s+([+-]?\d+(?:\.\d+)?)\s*(?:percent|%))?",
-            text,
+            r"(?:[^.]{0,80}?(?:up|down|unchanged)\s+from\s+([+-]?\d+(?:\.\d+)?)\s*(?:percent|%))?",
+            comm_text,
             flags=re.I,
         )
         if m_body:
@@ -332,41 +371,37 @@ def fetch_atlanta_gdpnow():
                 result["prev"] = float(m_body.group(3))
                 result["prev_basis"] = "직전추정비"
 
-        if "prev" not in result:
-            m_prev = re.search(
-                r"(?:up|down|unchanged)\s+from\s+([+-]?\d+(?:\.\d+)?)\s*(?:percent|%)",
-                text,
+        if not result.get("next_date"):
+            m_next_c = re.search(
+                r"next\s+GDPNow\s+update\s+is\s+(?:[A-Za-z]+,\s+)?([A-Za-z]+\.?\s+\d{1,2}(?:,\s*\d{4})?)",
+                comm_text,
                 flags=re.I,
             )
-            if m_prev:
-                result["prev"] = float(m_prev.group(1))
-                result["prev_basis"] = "직전추정비"
+            if m_next_c:
+                ref_next = result.get("release_date") or today
+                result["next_date"] = _parse_en_date(m_next_c.group(1), ref_next)
 
-        # 4) 다음 업데이트 예정일 (예: The next GDPNow update is Monday, January 4, 2027.)
-        m_next = re.search(
-            r"next\s+GDPNow\s+update\s+is\s+(?:[A-Za-z]+,\s+)?([A-Za-z]+\.?\s+\d{1,2}(?:,\s*\d{4})?)",
-            text,
-            flags=re.I,
+    # 3) Release Dates 표에서 차기 발표일 최후 폴백
+    if not result.get("next_date") and main_text:
+        idx_rel = main_text.lower().find("date of release")
+        if idx_rel != -1:
+            tail = main_text[idx_rel : idx_rel + 4000]
+            future_dates = []
+            for m_d in re.finditer(r"\b(\d{1,2}/\d{1,2}/\d{4})\b", tail):
+                d_val = _parse_en_date(m_d.group(1), today)
+                if d_val and d_val > (result.get("release_date") or today):
+                    future_dates.append(d_val)
+            if future_dates:
+                result["next_date"] = min(future_dates)
+
+    if result:
+        print(
+            f"[GDPNOW] Atlanta Fed parsed: quarter={result.get('quarter')}, "
+            f"latest={result.get('latest')}, prev={result.get('prev')}, "
+            f"rel={result.get('release_date')}, next={result.get('next_date')}"
         )
-        if not m_next:
-            m_next = re.search(
-                r"Next\s+update\s*:?\s*(?:[A-Za-z]+,\s+)?([A-Za-z]+\.?\s+\d{1,2}(?:,\s*\d{4})?)",
-                text,
-                flags=re.I,
-            )
-        if m_next:
-            ref_next = result.get("release_date") or today
-            result["next_date"] = _parse_en_date(m_next.group(1), ref_next)
-
-        if result.get("latest") is not None:
-            print(
-                f"[GDPNOW] Atlanta Fed parsed: quarter={result.get('quarter')}, "
-                f"latest={result.get('latest')}, prev={result.get('prev')}, "
-                f"rel={result.get('release_date')}, next={result.get('next_date')}"
-            )
-            return result
-    except Exception as exc:
-        print(f"[WARN] Atlanta Fed GDPNow scrape failed (fallback to FRED): {exc}")
+        return result
+    print("[WARN] Atlanta Fed GDPNow parse empty (fallback to FRED)")
     return None
 
 
@@ -675,15 +710,12 @@ def build_rows(fred_data: dict, tv_events: list, gdpnow_web: dict, gdpnow_fred_u
                 unit,
             )
 
-        # TradingView 최신 확정치 우선, 없으면 FRED 폴백 (단, FRED가 더 최신이면 FRED 활용)
         latest = tv_actual if tv_actual is not None else (fred_metric["latest"] if fred_metric else None)
         prev = tv_prev if tv_prev is not None else (fred_metric["prev"] if fred_metric else None)
         cons = tv_forecast
 
-        # 기준월 / 발표일 문자열
         if fred_metric and tv_rel_dt is not None:
             rel_kst = tv_rel_dt.astimezone(KST)
-            # FRED 관측월과 TV 발표일이 합리적 범위(65일 이내)면 FRED 기준월 + TV 발표일 결합
             if abs((rel_kst.date() - fred_metric["obs_date"]).days) <= 65:
                 period_str = f"{fred_metric['period']} ({rel_kst.strftime('%m-%d')})"
             else:
@@ -695,7 +727,6 @@ def build_rows(fred_data: dict, tv_events: list, gdpnow_web: dict, gdpnow_fred_u
         else:
             period_str = "–"
 
-        # 서프라이즈 계산 (컨센서스 우선, 없으면 직전치 대비)
         tol = 0.5 * (10 ** -decimals)
         if latest is not None and cons is not None:
             diff = latest - cons
@@ -720,7 +751,6 @@ def build_rows(fred_data: dict, tv_events: list, gdpnow_web: dict, gdpnow_fred_u
         else:
             surp_dir, surp_text, surp_sub = "none", "–", ""
 
-        # 다음 발표 일정
         next_release_str = "–"
         if next_tv:
             next_dt, next_ev = next_tv
@@ -775,7 +805,6 @@ def build_rows(fred_data: dict, tv_events: list, gdpnow_web: dict, gdpnow_fred_u
             }
         )
 
-    # 다가오는 발표 바 중복 시각·지표 정리 후 최대 4개 선택
     upcoming_items.sort(key=lambda x: x["dt"])
     dedup_up = []
     seen_labels = set()
@@ -799,7 +828,6 @@ def build_html(rows: list, upcoming: list, meta: dict) -> str:
     tv_ok = meta["tv_ok"]
     gdpnow_src = meta.get("gdpnow_src", "FRED")
 
-    # 다가오는 발표 HTML
     up_chips = []
     for item in upcoming:
         fc_part = f" · 예상 {html.escape(item['fc_str'])}" if item["fc_str"] else ""
@@ -815,7 +843,6 @@ def build_html(rows: list, upcoming: list, meta: dict) -> str:
     else:
         up_html = "".join(up_chips)
 
-    # 테이블 행 HTML
     tr_list = []
     for r in rows:
         surp_cls = f"badge-{r['surp_dir']}"
