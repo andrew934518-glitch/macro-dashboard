@@ -21,8 +21,8 @@ NOTION_API = "https://api.notion.com/v1"
 NOTION_VERSION = "2022-06-28"
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
-GEMINI_FALLBACK_MODELS = [GEMINI_MODEL, "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip() or "gemini-3.8-flash"
+GEMINI_FALLBACK_MODELS = [GEMINI_MODEL, "gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
 
 NOTION_TOKEN = os.getenv("NOTION_TOKEN", "").strip()
 RAW_DB_ID = os.getenv("NOTION_MACRO_REPORT_DB_ID", "").strip()
@@ -261,7 +261,6 @@ def call_gemini(ctx: dict[str, Any]) -> dict[str, Any]:
             "systemInstruction": {"parts": [{"text": SYSTEM_INSTRUCTION}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {
-                "temperature": 0.2,
                 "responseMimeType": "application/json",
             },
         }
