@@ -1,9 +1,9 @@
 """
 Daily 1-Page Institutional Macro Report Generator -> Notion (Quant Portfolio DB)
-- macro-dashboard 최신 JSON + HTML 위젯 내 embedded JS(const RAW)까지 완전 추출
-- 모든 시계열 지표의 1D / 1W(5D) / 1M(20D) / 3M(60D) 변화폭(Delta)을 사전 계산
-- 본인 API 키의 사용 가능한 최신 고성능 Gemini 모델(Flash/Pro) 자동 탐색
-- Google Search 실시간 뉴스 그라운딩으로 '수치 변화의 원인(Why)'까지 심층 분석
+- macro-dashboard 최신 JSON + HTML 위젯 내장 JS(const RAW) 완전 추출 (sector_rs periods 포함)
+- 시계열 지표 1D / 5D / 20D / 60D 변화폭(Delta) 사전 계산
+- 무료 Google News RSS(미국 거시·환율/원자재 + 한국 증시/환율) 72시간 뉴스 촉매 자동 수집
+- 본인 API 키의 가용 모델(Flash -> Pro -> Flash-Lite) 자동 탐색 및 순수 JSON 안정 호출
 - 노션 Quant Portfolio '데일리 매크로 리포트' DB에 당일 페이지 자동 Upsert
 """
 
@@ -11,6 +11,8 @@ import json
 import os
 import re
 import time
+import urllib.parse
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -48,7 +50,7 @@ def notion_headers() -> dict[str, str]:
 
 
 # ---------------------------------------------------------------------------
-# 1. 대시보드 데이터 수집 + embedded JS(const RAW) 추출 + 변화폭(Delta) 계산
+# 1. 대시보드 정량 데이터 수집 + embedded JS(const RAW) 추출 + 변화폭(Delta) 계산
 # ---------------------------------------------------------------------------
 class VisibleTextExtractor(HTMLParser):
     def __init__(self) -> None:
@@ -76,7 +78,6 @@ def _is_num(v: Any) -> bool:
 
 
 def summarize_numeric_array(arr: list[Any]) -> dict[str, Any]:
-    """숫자 시계열 리스트에서 최신값 및 1D/5D/20D/60D 변화량(절대·%)을 계산."""
     valid = [(i, float(v)) for i, v in enumerate(arr) if _is_num(v)]
     if not valid:
         return {"latest": None}
@@ -86,7 +87,6 @@ def summarize_numeric_array(arr: list[Any]) -> dict[str, Any]:
 
     def find_ago(steps: int) -> float | None:
         target = last_idx - steps
-        # target 이하에서 가장 가까운 유효값 탐색
         for i, val in reversed(valid[:-1]):
             if i <= target:
                 return val
@@ -95,8 +95,7 @@ def summarize_numeric_array(arr: list[Any]) -> dict[str, Any]:
     for label, steps in (("1d", 1), ("5d", 5), ("20d", 20), ("60d", 60)):
         prev_val = valid[-2][1] if (steps == 1 and len(valid) >= 2) else find_ago(steps)
         if prev_val is not None:
-            diff = round(last_val - prev_val, 4)
-            out[f"chg_{label}"] = diff
+            out[f"chg_{label}"] = round(last_val - prev_val, 4)
             if abs(prev_val) > 1e-9:
                 out[f"chg_{label}_pct"] = round((last_val / prev_val - 1.0) * 100.0, 2)
 
@@ -108,14 +107,12 @@ def summarize_numeric_array(arr: list[Any]) -> dict[str, Any]:
 
 
 def summarize_dict_timeseries(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """[{'date': ..., 'us10y': ...}, ...] 형태 시계열에서 최신/직전 + 1D/5D/20D 변화량 산출."""
     n = len(rows)
     latest = rows[-1]
     deltas: dict[str, Any] = {}
-    num_keys = [k for k, v in latest.items() if _is_num(v)]
-    for k in num_keys:
-        series = [r.get(k) for r in rows]
-        deltas[k] = summarize_numeric_array(series)
+    for k, v in latest.items():
+        if _is_num(v):
+            deltas[k] = summarize_numeric_array([r.get(k) for r in rows])
     return {
         "_rows": n,
         "_latest_date": latest.get("date") or latest.get("Date"),
@@ -125,7 +122,6 @@ def summarize_dict_timeseries(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def compact_with_deltas(obj: Any, depth: int = 0) -> Any:
-    """긴 시계열은 최신값+변화폭(1D/5D/20D/60D)으로 압축하고, 소규모 표(지표/회의)는 원본 유지."""
     if depth > 7:
         return "..."
 
@@ -133,11 +129,9 @@ def compact_with_deltas(obj: Any, depth: int = 0) -> Any:
         n = len(obj)
         if n == 0:
             return []
-        # 숫자 시계열 리스트 (길이 8 이상)
         sample = [x for x in obj[-30:] if x is not None]
         if n >= 8 and sample and all(_is_num(x) for x in sample):
             return summarize_numeric_array(obj)
-        # 날짜 문자열 리스트 (길이 8 이상)
         if n >= 8 and all(isinstance(x, str) for x in obj[:5]) and re.match(r"^\d{4}-\d{2}", str(obj[-1])):
             return {
                 "start": obj[0],
@@ -145,16 +139,13 @@ def compact_with_deltas(obj: Any, depth: int = 0) -> Any:
                 "latest": obj[-1],
                 "count": n,
             }
-        # dict 시계열 리스트 (길이 20 초과)
         if n > 20 and isinstance(obj[-1], dict):
             return summarize_dict_timeseries(obj)
-        # 소규모 리스트(11대 지표, FOMC 회의, 섹터 목록 등)는 그대로 보존
         return [compact_with_deltas(x, depth + 1) for x in obj[:20]]
 
     if isinstance(obj, dict):
         out: dict[str, Any] = {}
         for k, v in obj.items():
-            # 차트 렌더링용 무의미한 대용량 좌표/스타일 키는 제외
             if k.lower() in ("svg", "html", "colors", "palette"):
                 continue
             out[k] = compact_with_deltas(v, depth + 1)
@@ -164,7 +155,6 @@ def compact_with_deltas(obj: Any, depth: int = 0) -> Any:
 
 
 def extract_embedded_js_json(html_text: str) -> dict[str, Any] | None:
-    """HTML <script> 내부의 `const RAW = {...};` 또는 `const DATA = {...};` JSON을 추출."""
     decoder = json.JSONDecoder()
     for pat in (
         r"\bconst\s+RAW\s*=\s*",
@@ -175,9 +165,8 @@ def extract_embedded_js_json(html_text: str) -> dict[str, Any] | None:
         m = re.search(pat, html_text)
         if not m:
             continue
-        start = m.end()
         try:
-            obj, _ = decoder.raw_decode(html_text[start:])
+            obj, _ = decoder.raw_decode(html_text[m.end():])
             if isinstance(obj, dict):
                 return obj
         except Exception:
@@ -186,39 +175,36 @@ def extract_embedded_js_json(html_text: str) -> dict[str, Any] | None:
 
 
 def summarize_sector_raw(raw_obj: dict[str, Any]) -> dict[str, Any]:
-    """sector_rs.html의 RAW JSON에서 1M/3M/6M 섹터 상대강도 TOP 3 / BOTTOM 3를 정확히 계산."""
-    summary = compact_with_deltas(raw_obj)
-    # RAW에 series 또는 sectors 딕셔너리({티커: [...]})가 있으면 기간별 순위 산출
-    series_map = None
-    for candidate_key in ("series", "rs", "sectors", "data"):
-        val = raw_obj.get(candidate_key)
-        if isinstance(val, dict) and len(val) >= 5:
-            first_v = next(iter(val.values()))
-            if isinstance(first_v, list) and len(first_v) >= 20:
-                series_map = val
-                break
-            if isinstance(first_v, dict) and isinstance(first_v.get("values") or first_v.get("rs"), list):
-                series_map = {k: (v.get("values") or v.get("rs")) for k, v in val.items()}
-                break
-
-    if series_map:
-        rankings: dict[str, Any] = {}
-        for label, lookback in (("1M_20d", 20), ("3M_63d", 63), ("6M_126d", 126)):
-            perf = []
-            for sec, vals in series_map.items():
-                valid = [float(x) for x in vals if _is_num(x)]
-                if len(valid) > lookback and abs(valid[-lookback - 1]) > 1e-9:
-                    chg_pct = round((valid[-1] / valid[-lookback - 1] - 1.0) * 100.0, 2)
-                    perf.append((sec, chg_pct))
-            if perf:
-                perf.sort(key=lambda x: x[1], reverse=True)
-                rankings[label] = {
-                    "top3": [{"sector": s, "rs_chg_pct": p} for s, p in perf[:3]],
-                    "bottom3": [{"sector": s, "rs_chg_pct": p} for s, p in perf[-3:]],
-                }
-        if rankings:
-            summary["_computed_sector_rankings"] = rankings
-    return summary
+    """sector_rs.html의 periods 구조에서 3M/6M/1Y 강세 TOP 3, 약세 BOTTOM 3, 로테이션 스프레드만 깔끔히 추출."""
+    periods = raw_obj.get("periods")
+    if isinstance(periods, dict):
+        out_periods: dict[str, Any] = {}
+        for code in ("3M", "6M", "1Y"):
+            p = periods.get(code)
+            if not isinstance(p, dict):
+                continue
+            ranking = p.get("ranking") or []
+            fmt = lambda r: {
+                "ticker": r.get("ticker"),
+                "name": r.get("name"),
+                "group": r.get("group"),
+                "rs": r.get("rs"),
+                "excess_pt": r.get("excess"),
+                "abs_ret_pct": r.get("abs_ret"),
+            }
+            out_periods[code] = {
+                "label": p.get("label"),
+                "spy_ret_pct": p.get("spy_ret"),
+                "cyc_def_spread_pt": p.get("cyc_def_spread"),
+                "top3": [fmt(r) for r in ranking[:3]],
+                "bottom3": [fmt(r) for r in ranking[-3:]],
+            }
+        return {
+            "as_of": raw_obj.get("as_of"),
+            "updated_kst": raw_obj.get("updated_kst"),
+            "periods": out_periods,
+        }
+    return compact_with_deltas(raw_obj)
 
 
 def load_json_snapshot(path_str: str) -> Any | None:
@@ -233,7 +219,9 @@ def load_json_snapshot(path_str: str) -> Any | None:
         return None
 
 
-def extract_html_widget(path_str: str, is_sector: bool = False, max_chars: int = 2400) -> dict[str, Any] | None:
+def extract_html_widget(
+    path_str: str, is_sector: bool = False, keep_visible_if_embedded: bool = False, max_chars: int = 2200
+) -> dict[str, Any] | None:
     p = Path(path_str)
     if not p.exists():
         return None
@@ -247,16 +235,67 @@ def extract_html_widget(path_str: str, is_sector: bool = False, max_chars: int =
                 summarize_sector_raw(embedded) if is_sector else compact_with_deltas(embedded)
             )
 
-        parser = VisibleTextExtractor()
-        parser.feed(html_text)
-        visible = re.sub(r"\s+", " ", " | ".join(parser.parts)).strip()
-        if visible:
-            result["visible_text"] = visible[:max_chars] + (" ..." if len(visible) > max_chars else "")
+        if embedded is None or keep_visible_if_embedded:
+            parser = VisibleTextExtractor()
+            parser.feed(html_text)
+            visible = re.sub(r"\s+", " ", " | ".join(parser.parts)).strip()
+            if visible:
+                result["visible_text"] = visible[:max_chars] + (" ..." if len(visible) > max_chars else "")
 
         return result if result else None
     except Exception as e:
         print(f"[WARN] HTML 위젯 파싱 실패 ({path_str}): {e}")
         return None
+
+
+# ---------------------------------------------------------------------------
+# 2. 무료 실시간 매크로 뉴스 수집기 (Google News RSS · 할당량 0 소모)
+# ---------------------------------------------------------------------------
+def fetch_google_news_rss(query: str, hl: str, gl: str, ceid: str, limit: int = 5) -> list[dict[str, str]]:
+    url = (
+        "https://news.google.com/rss/search?"
+        + urllib.parse.urlencode({"q": query, "hl": hl, "gl": gl, "ceid": ceid})
+    )
+    items: list[dict[str, str]] = []
+    try:
+        res = requests.get(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; MacroDashboardBot/1.0)"},
+            timeout=10,
+        )
+        if res.status_code != 200:
+            return []
+        root = ET.fromstring(res.text)
+        for item in root.findall("./channel/item"):
+            title = (item.findtext("title") or "").strip()
+            pub = (item.findtext("pubDate") or "").strip()
+            source_el = item.find("source")
+            src = (source_el.text or "").strip() if source_el is not None else ""
+            if title:
+                items.append({"title": title, "source": src, "pub_date": pub[:22]})
+            if len(items) >= limit:
+                break
+    except Exception as e:
+        print(f"[WARN] 뉴스 RSS 수집 실패 ({gl}): {e}")
+    return items
+
+
+def collect_recent_macro_news() -> list[dict[str, str]]:
+    feeds = [
+        ('(Fed OR "Treasury yield" OR inflation OR payrolls OR "S&P 500") when:3d', "en-US", "US", "US:en", 5),
+        ('(dollar DXY OR "WTI crude" OR "gold price" OR copper) when:3d', "en-US", "US", "US:en", 4),
+        ('(코스피 OR "원달러 환율" OR 한국은행 OR "미국 국채금리" OR VKOSPI) when:3d', "ko", "KR", "KR:ko", 6),
+    ]
+    seen_titles = set()
+    news: list[dict[str, str]] = []
+    for q, hl, gl, ceid, lim in feeds:
+        for row in fetch_google_news_rss(q, hl, gl, ceid, limit=lim):
+            key = row["title"][:45].lower()
+            if key not in seen_titles:
+                seen_titles.add(key)
+                news.append(row)
+    print(f"[NEWS] 최근 72시간 매크로 뉴스 {len(news)}건 수집 완료 (무료 RSS)")
+    return news
 
 
 def collect_dashboard_context() -> dict[str, Any]:
@@ -282,6 +321,7 @@ def collect_dashboard_context() -> dict[str, Any]:
         "generated_at_kst": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
         "json_data": {},
         "html_widgets": {},
+        "recent_news": collect_recent_macro_news(),
     }
 
     for key, path_str in json_sources.items():
@@ -290,7 +330,7 @@ def collect_dashboard_context() -> dict[str, Any]:
             ctx["json_data"][key] = data
 
     for key, (path_str, is_sector) in html_sources.items():
-        w = extract_html_widget(path_str, is_sector=is_sector)
+        w = extract_html_widget(path_str, is_sector=is_sector, keep_visible_if_embedded=False)
         if w:
             ctx["html_widgets"][key] = w
 
@@ -302,12 +342,16 @@ def collect_dashboard_context() -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# 2. 사용 가능한 최신 고성능 Gemini 모델 자동 탐색 + Google Search 그라운딩 호출
+# 3. 가용 Gemini 모델 전 계층 탐색 (Flash -> Pro -> Flash-Lite) & 순수 JSON 호출
 # ---------------------------------------------------------------------------
 def discover_gemini_models() -> list[str]:
     preferred: list[str] = []
     if GEMINI_MODEL_OVERRIDE:
         preferred.append(GEMINI_MODEL_OVERRIDE)
+
+    flash_bucket: list[tuple[tuple[float, int], str]] = []
+    pro_bucket: list[tuple[tuple[float, int], str]] = []
+    lite_bucket: list[tuple[tuple[float, int], str]] = []
 
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models?key={GEMINI_API_KEY}&pageSize=100"
@@ -315,7 +359,6 @@ def discover_gemini_models() -> list[str]:
         res.raise_for_status()
         models = res.json().get("models", [])
 
-        scored: list[tuple[tuple[int, float, int], str]] = []
         skip_words = (
             "embedding", "imagen", "veo", "tts", "audio", "image",
             "robotics", "computer-use", "deep-research", "aqa", "vision", "live",
@@ -330,71 +373,61 @@ def discover_gemini_models() -> list[str]:
 
             ver_m = re.search(r"gemini-(\d+(?:\.\d+)?)", low)
             ver = float(ver_m.group(1)) if ver_m else 0.0
+            stable = 0 if any(t in low for t in ("exp", "preview", "latest")) else 1
 
-            # 우선순위: 표준 flash(4) > pro(3) > 기타(2) > lite(1)
-            # (하루 1회 배치이므로 lite는 최후 폴백으로만 사용)
             if "lite" in low:
-                tier = 1
+                lite_bucket.append(((ver, stable), name))
             elif "flash" in low:
-                tier = 4
+                flash_bucket.append(((ver, stable), name))
             elif "pro" in low:
-                tier = 3
-            else:
-                tier = 2
+                pro_bucket.append(((ver, stable), name))
 
-            stable_bonus = 0 if any(t in low for t in ("exp", "preview", "latest")) else 1
-            scored.append(((tier, ver, stable_bonus), name))
+        flash_bucket.sort(key=lambda x: x[0], reverse=True)
+        pro_bucket.sort(key=lambda x: x[0], reverse=True)
+        lite_bucket.sort(key=lambda x: x[0], reverse=True)
 
-        scored.sort(key=lambda x: x[0], reverse=True)
-        for _, name in scored:
+        # 각 계층에서 상위 모델들을 골고루 배치하여 Flash/Pro 429 시 Lite로 안전 폴백 보장
+        for _, name in flash_bucket[:3] + pro_bucket[:2] + lite_bucket[:4]:
             if name not in preferred:
                 preferred.append(name)
-        print(f"[GEMINI] 사용 가능 모델 탐색 (상위 6개): {preferred[:6]}")
+        print(f"[GEMINI] 탐색된 계층별 후보 모델: {preferred}")
     except Exception as e:
-        print(f"[WARN] 모델 목록 자동 탐색 실패({e}) — 기본 폴백 목록 사용")
+        print(f"[WARN] 모델 목록 탐색 실패({e}) — 기본 폴백 사용")
 
-    for fb in ("gemini-3.5-flash", "gemini-3.5-pro", "gemini-2.5-flash", "gemini-3.5-flash-lite"):
+    for fb in ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.0-flash-lite"):
         if fb not in preferred:
             preferred.append(fb)
-    return preferred[:6]
+    return preferred[:10]
 
 
 SYSTEM_INSTRUCTION = """당신은 글로벌 자산운용사 매크로 리서치 데스크의 수석 애널리스트입니다.
-사용자의 개인 매크로 대시보드(macro-dashboard) 최신 정량 데이터와(검색 도구 활성화 시) 최근 24~72시간 실제 미국·한국 매크로 뉴스를 결합해,
-매일 아침 3분 만에 "무엇이 변했고, 왜 변했으며, 내 포트폴리오에 어떤 의미인가"를 입체적으로 이해할 수 있는 '1장 심층 데일리 매크로 리포트'를 한국어로 작성합니다.
+사용자의 개인 매크로 대시보드(macro-dashboard) 최신 정량 데이터(1D/5D/20D/60D 변화폭 포함)와 최근 72시간 실제 미국·한국 매크로 뉴스(recent_news)를 결합해,
+매일 아침 3분 만에 "무엇이 얼마나 변했고(Δ), 왜 변했으며(Why), 내 포트폴리오에 어떤 의미인가(So What)"를 명쾌하게 이해할 수 있는 '1장 심층 데일리 매크로 리포트'를 한국어로 작성합니다.
 
-[핵심 작성 원칙 — 반드시 준수]
-1. 단순 수치 나열 금지: "~는 X를 기록했습니다"로 끝내는 문장을 쓰지 마세요. 모든 항목은 반드시 **「수치 + 변화폭(1D/1W/1M) → 변화의 구체적 원인(지표 분해·실시간 뉴스/촉매) → 자산군·시장에 미치는 의미」** 3단 구조로 2~3문장씩 밀도 있게 서술하세요.
-2. 수치 정확성 엄수: 대시보드 데이터에 실제로 존재하는 수치와 날짜만 인용하세요. 없는 숫자는 절대 지어내지 마세요.
-3. 인과 분해 프레임 필수 적용:
-   - 금리: 명목 10Y = 실질금리(TIPS) + 기대물가(BEI)로 분해해 "금리 상승/하락이 경기·긴축(TIPS) 때문인지 물가 공포(BEI) 때문인지" 명시하고, 수익률 곡선(Bull/Bear Steepening·Flattening)의 발생 원인을 설명하세요.
-   - 엇갈림(Divergence) 해설: 예) NFP 급감 vs 실업률 하락 vs ISM 호조처럼 지표가 충돌할 때, 왜 그런 괴리가 생겼고 시장(FedWatch·국채)이 어느 쪽에 무게를 두고 있는지 짚어주세요.
-   - 환율 탈동조화: DXY와 USD/KRW의 20일 상관계수가 낮다면, 글로벌 달러 요인 vs 한국 고유 요인(경상수지·반도체 수출·한은 금리/외환수급·외국인 자금)으로 원인을 쪼개 설명하세요.
-   - 변동성/섹터: embedded_data의 VIX/VIX3M · VRP · SKEW(5Y 백분위) · VKOSPI · KR-US RV20 격차와 실제 섹터 강세 TOP 3 / 약세 BOTTOM 3 티커·변화율을 직접 인용해 자금이 경기민감 vs 방어 중 어디로 쏠리는지 설명하세요.
-4. 자연스러운 한국어: JSON 필드명(`satellite_stance`, `quadrant` 등)을 본문에 그대로 쓰지 말고, 전문 용어 옆에 직관적인 괄호 해석을 달아 초보자도 매끄럽게 읽히게 쓰세요.
-5. 사용자 포트폴리오 맞춤 연결:
-   - 코어 퀀트: TAA v2.2 + Macro v1.1 + DBMF/CTA (월말 1회 기계적 리밸런싱 → 일간 뉴스로 임의 매매 금지 원칙 유지). 한투 ISA의 환노출(USD) 자산 특성상 원/달러 변화가 원화 계좌 수익률에 주는 통화 효과도 필요 시 짚어주세요.
-   - 위성 전략: 개별주(SEC Innovation · KR SmallMid 등) → 거시 가드레일과 변동성 상태에 따른 진입 강도(정상 100% / 분할 50% / 신규 보류 0%)와 근거 제시.
-6. 출력 형식: 마크다운 코드펜스나 설명 텍스트 없이 순수 JSON 객체 1개만 출력하세요.
+[절대 작성 규칙]
+1. 단순 나열 금지: "~는 X를 기록했습니다" 같은 단답 문장을 쓰지 마세요. 모든 항목은 반드시 **「최신 수치 + 변화폭(1D/5D/20D) → 변화의 구체적 원인(지표 분해·recent_news 촉매·지표 간 인과) → 시장/자산군 파급 의미」** 3단 구조로 2~3문장씩 밀도 있게 서술하세요.
+2. 수치 정확성 엄수: 제공된 JSON/HTML 데이터에 실제로 존재하는 수치·날짜·티커만 인용하세요. 없는 숫자는 절대 추측하지 마세요.
+3. 필수 원인 해부 포인트 5가지:
+   - [금리·커브 원인] 명목 10Y = 실질금리(TIPS) + 기대물가(BEI)로 분해해 금리 움직임이 긴축/실질금리 요인인지 물가 기대 요인인지 명시하고, 수익률 곡선(Bull/Bear 스팁·플랫) 변화의 원인을 설명하세요.
+   - [지표 엇갈림 해부] 예) NFP 급감 vs 실업률 하락 vs ISM 호조처럼 지표가 충돌할 때 왜 괴리가 생겼는지, 그리고 FedWatch가 어느 쪽을 더 반영하고 있는지 해설하세요.
+   - [환율 탈동조화 원인] DXY와 USD/KRW의 변화폭 및 20일 상관계수를 바탕으로 글로벌 달러 요인 vs 한국 고유 요인(경상수지·외환당국·한은 금리·외국인 수급·recent_news)을 구분해 설명하세요.
+   - [변동성·섹터 실제 수치 인용] volatility_regime(VIX/VIX3M·VRP·SKEW·5Y 백분위), kr_volatility(VKOSPI·KR VRP·KR-US RV20 격차), sector_rs(3M·6M 강세 TOP 3 / 약세 BOTTOM 3 실제 티커와 초과수익·cyc_def_spread)를 직접 인용해 자금 흐름의 이유를 설명하세요.
+   - [최근 뉴스 연결] recent_news에 관련 뉴스가 있다면 변화의 배경 촉매로 자연스럽게 연결하세요. (무관한 뉴스는 무시)
+4. 자연스러운 한국어: JSON 키 이름(`satellite_stance`, `cyc_def_spread` 등)을 본문에 절대 쓰지 말고, 전문 용어 옆에 직관적인 짧은 해설을 붙이세요.
+5. 포트폴리오 맞춤 연결:
+   - 코어 퀀트: TAA v2.2 + Macro v1.1 + DBMF/CTA (월말 1회 기계적 리밸런싱 → 일간 뉴스로 임의 매매 금지 원칙 유지, 환노출 원화 계좌의 환율 효과도 짚어줌).
+   - 위성 개별주: SEC Innovation · KR SmallMid 등 → 거시 가드레일과 변동성 상태에 따른 진입 강도(정상 100% / 분할 50% / 신규 보류 0%)와 구체적 임계치 제시.
+6. 출력 형식: 순수 JSON 객체 1개만 출력하세요.
 """
 
 
-def build_user_prompt(ctx: dict[str, Any], use_search: bool) -> str:
+def build_user_prompt(ctx: dict[str, Any]) -> str:
     payload_str = json.dumps(ctx, ensure_ascii=False)
-    if len(payload_str) > 48000:
-        payload_str = payload_str[:48000] + " ...(truncated)"
+    if len(payload_str) > 42000:
+        payload_str = payload_str[:42000] + " ...(truncated)"
 
-    search_guide = (
-        f"검색 도구를 사용해 오늘({ctx['report_date_kst']}) 기준 최근 48시간 내 미국 국채금리·연준·고용/물가·달러/원화·유가·미국/한국 증시 변동의 핵심 뉴스 촉매 2~3건을 확인하고, "
-        "대시보드 정량 지표 변화의 실제 원인으로 자연스럽게 녹여 설명하세요."
-        if use_search
-        else "제공된 대시보드 지표들의 전일·1주·1개월 변화폭(chg_1d, chg_5d, chg_20d)과 지표 간 교차 관계(TIPS vs BEI, 2Y vs 10Y, DXY vs KRW, 미국 vs 한국 변동성, 섹터 순위)를 바탕으로 변화의 구조적 원인을 깊이 있게 추론해 설명하세요."
-    )
-
-    return f"""오늘({ctx['report_date_kst']}) 최신 macro-dashboard 스냅샷 데이터입니다.
-{search_guide}
-
-아래 JSON 스키마에 정확히 맞춰 **각 항목이 '변화(Δ) → 원인(Why) → 의미(So What)'를 담도록** 깊이 있게 작성하세요.
+    return f"""오늘({ctx['report_date_kst']}) 최신 macro-dashboard 스냅샷 데이터와 최근 72시간 매크로 뉴스(recent_news)입니다.
+아래 JSON 스키마에 맞춰 **모든 항목을 '변화(Δ) → 원인(Why) → 의미(So What)' 3단 구조(각 2~3문장)**로 깊이 있게 작성해 주세요.
 
 [출력 JSON 스키마]
 {{
@@ -406,41 +439,41 @@ def build_user_prompt(ctx: dict[str, Any], use_search: bool) -> str:
   "satellite_stance": "정상 (100%) | 분할 (50%) | 신규 보류 (0%) 중 정확히 1개",
   "keywords": "핵심 키워드 3개 (예: 베어 플래트닝 · 원화 탈동조화 · VKOSPI 42 경계)",
   "story_3lines": [
-    "[원인 · 거시 촉매] 오늘(최근) 시장을 움직인 가장 결정적인 거시·뉴스·지표 원인 (2문장)",
-    "[반응 · 금리/유동성/환율] 그 원인이 채권 커브·실질금리·유동성·달러/원화에 어떻게 반영되었는지 (2문장)",
+    "[원인 · 거시 촉매] 오늘(최근) 시장을 움직인 가장 결정적인 거시·지표·뉴스 원인 (2문장)",
+    "[반응 · 금리/유동성/환율] 그 원인이 국채 커브·실질금리·유동성·달러/원화에 반영된 경로 (2문장)",
     "[위험도 · 수급/대응] 변동성·섹터 수급 경보기 상태와 오늘의 전체 톤 (1~2문장)"
   ],
   "sec0_key_drivers": [
-    "[변화 1 · 원인 해부] 가장 눈에 띄는 변화(예: 금리 커브 또는 고용/물가 괴리)의 수치·변화폭과 왜 그런 움직임이 나왔는지 2~3문장 심층 해설",
-    "[변화 2 · 원인 해부] 두 번째 핵심 변화(예: 강달러 속 원화 탈동조화 또는 한·미 변동성 격차)의 수치·변화폭과 배경 원인 2~3문장 심층 해설",
-    "[변화 3 · 원인 해부] 세 번째 핵심 변화(예: 유동성/신용 또는 원자재·섹터 로테이션)의 수치·변화폭과 시장 의미 2~3문장 심층 해설"
+    "[핵심 변화 1 · 원인 해부] 가장 두드러진 변화(예: 금리 커브 또는 고용/물가 지표 괴리)의 수치·변화폭과 왜 그런 움직임이 나왔는지 2~3문장 심층 해설",
+    "[핵심 변화 2 · 원인 해부] 두 번째 핵심 변화(예: 강달러 속 원화 탈동조화 또는 한·미 변동성 격차 확대)의 수치·변화폭과 배경 원인 2~3문장 심층 해설",
+    "[핵심 변화 3 · 원인 해부] 세 번째 핵심 변화(예: 유동성·신용 또는 원자재·섹터 로테이션)의 수치·변화폭과 시장 의미 2~3문장 심층 해설"
   ],
   "sec1_macro": [
-    "[4사분면 & 커브 원인] 현재 4사분면 위치·이동 방향과 수익률 곡선(Bull/Bear 스팁·플랫) 변화폭 및 발생 원인 (2~3문장)",
-    "[거시 트래커 & FedWatch 충돌] 최근 주요 지표 서프라이즈(상회/하회 수치)와 지표 간 엇갈림 원인, 이것이 FedWatch 금리 경로에 미친 영향 (2~3문장)",
-    "[금리 분해 & 유동성 배관] 명목 10Y를 TIPS(실질금리)+BEI(기대물가)로 분해한 변화 원인 + 연준 순유동성(4주 변화)·SOFR-IORB·텀 프리미엄 점검 (2~3문장)",
-    "[신용·시스템 스트레스] HY 스프레드·MOVE·NFCI·SPY-TLT 60일 상관계수의 최근 변화와 채권 방패 작동 여부 해석 (2~3문장)"
+    "[4사분면 & 수익률 곡선 원인] 현재 거시 4사분면 위치·이동 배경과 수익률 곡선(Bull/Bear 스팁·플랫) 변화폭 및 발생 원인 (2~3문장)",
+    "[거시 트래커 & FedWatch 해석] 주요 지표 서프라이즈(상회/하회 수치)와 지표 간 엇갈림 원인, 이것이 FedWatch 금리 경로에 미친 영향 (2~3문장)",
+    "[금리 분해 & 유동성 배관] 명목 10Y = TIPS(실질금리) + BEI(기대물가) 분해로 본 금리 변화 원인 + 연준 순유동성·SOFR-IORB·텀 프리미엄 점검 (2~3문장)",
+    "[신용·시스템 스트레스] HY 스프레드·MOVE·NFCI·SPY-TLT 60일 상관계수의 최근 추이와 채권 방패 작동 여부 (2~3문장)"
   ],
   "sec2_fx_comm": [
-    "[달러(DXY) & 원/달러(USD/KRW)] 두 지표의 최신값·변화폭과 20일 상관계수 해석 — 글로벌 달러 요인과 한국 고유 수급 요인을 구분해 원인 설명 (2~3문장)",
-    "[구리/금 비율 & WTI 유가] 최근 변화 방향과 그 배경(실물 경기 기대·인플레 압력·수급) 및 자산군 시사점 (2~3문장)"
+    "[달러(DXY) & 원/달러(USD/KRW)] 최신값·변화폭과 20일 상관계수를 바탕으로 글로벌 달러 강약 vs 한국 고유 수급 요인 분해 해설 (2~3문장)",
+    "[구리/금 비율 & WTI 유가] 최근 변화 방향과 배경(경기 기대·인플레 압력·수급) 및 자산군 시사점 (2~3문장)"
   ],
   "sec3_vol_flow": [
     "[미국 옵션 변동성] VIX/VIX3M · VIX · VRP · SKEW 수치(5Y 백분위 포함)와 조합 레짐(골디락스/얇은 얼음/백워데이션)의 원인·의미 (2~3문장)",
-    "[국내 변동성 & 파생/수급] VKOSPI · KR VRP · KR-US RV20 격차가 왜 벌어졌는지(한국 고유 리스크 vs 글로벌) + D-5 이내 파생 만기 노이즈 및 COT 쏠림(데이터 존재 시) 점검 (2~3문장)",
-    "[섹터 로테이션] embedded_data의 실제 강세 TOP 3 vs 약세 BOTTOM 3 섹터(티커·변화율)를 직접 인용해 자금이 왜 그쪽으로 이동 중인지 해석 (2~3문장)"
+    "[국내 변동성 & 파생/수급] VKOSPI · KR VRP · KR-US RV20 격차가 왜 벌어졌는지(한국 고유 리스크 vs 글로벌) + 파생 만기(D-5 이내 여부) 및 COT(데이터 존재 시) 점검 (2~3문장)",
+    "[섹터 로테이션] sector_rs의 3M·6M 강세 TOP 3와 약세 BOTTOM 3 실제 티커·초과수익·경기민감 vs 방어 스프레드를 직접 인용해 자금 이동 원인 해석 (2~3문장)"
   ],
   "sec4_portfolio": [
-    "[코어 퀀트 (TAA + Macro + DBMF/CTA)] 현재 거시 국면이 코어 자산군(주식·장기채·금·단기채·달러 환노출 원화 계좌)에 미치는 영향과 월말 기계적 리밸런싱 유지 근거 (2~3문장)",
-    "[위성 개별주 진입 전략] 선택한 진입 강도(정상/분할/보류)의 구체적 정량 근거와 당장 피해야 할 행동 및 지켜볼 가드레일 임계치 (2~3문장)",
+    "[코어 퀀트 (TAA + Macro + DBMF/CTA)] 현재 거시 국면이 코어 자산군(주식·장기채·금·단기채·환노출 원화 계좌)에 미치는 영향과 월말 기계적 리밸런싱 유지 근거 (2~3문장)",
+    "[위성 개별주 진입 전략] 선택한 진입 강도(정상/분할/보류)의 정량 근거, 당장 피해야 할 행동 및 재진입/축소 가드레일 임계치 (2~3문장)",
     "[핵심 이벤트 양방향 시나리오] 다가오는 가장 중요한 발표 1~2건이 예상치를 상회할 때 vs 하회할 때 금리·주식·채권·원화가 어떻게 반응할지 시나리오 정리 (2~3문장)"
   ],
   "upcoming_events": [
-    "날짜(KST) · 지표/이벤트명 · 시장 예상치 및 주목 포인트 (최대 5개)"
+    "날짜(KST) · 지표/이벤트명 · 예상치 및 주목 포인트 (최대 5개)"
   ]
 }}
 
-[대시보드 최신 데이터 (사전 계산된 1D/5D/20D/60D 변화폭 포함)]
+[대시보드 최신 데이터 + 최근 72시간 매크로 뉴스]
 {payload_str}
 """
 
@@ -449,7 +482,6 @@ def extract_json_object(raw_text: str) -> dict[str, Any]:
     text = raw_text.strip()
     text = re.sub(r"^```(?:json)?\s*", "", text)
     text = re.sub(r"\s*```$", "", text)
-    # 텍스트 앞뒤에 혹시 설명이 섞여 있으면 가장 바깥쪽 JSON 객체 추출
     start = text.find("{")
     if start == -1:
         raise ValueError("응답에서 JSON 시작('{')을 찾지 못했습니다.")
@@ -469,27 +501,9 @@ def extract_response_text(data: dict[str, Any]) -> str:
     return "\n".join(texts).strip()
 
 
-def extract_grounding_sources(data: dict[str, Any]) -> list[str]:
-    cand = (data.get("candidates") or [{}])[0]
-    gm = cand.get("groundingMetadata") or {}
-    chunks = gm.get("groundingChunks") or []
-    sources: list[str] = []
-    seen = set()
-    for ch in chunks:
-        web = ch.get("web") or {}
-        title = (web.get("title") or "").strip()
-        uri = (web.get("uri") or "").strip()
-        label = title or uri
-        if label and label not in seen:
-            seen.add(label)
-            sources.append(label)
-        if len(sources) >= 5:
-            break
-    return sources
-
-
 def call_gemini(ctx: dict[str, Any]) -> dict[str, Any]:
     models_to_try = discover_gemini_models()
+    prompt = build_user_prompt(ctx)
     last_err: Exception | None = None
 
     for model in models_to_try:
@@ -497,53 +511,36 @@ def call_gemini(ctx: dict[str, Any]) -> dict[str, Any]:
             f"https://generativelanguage.googleapis.com/v1beta/models/"
             f"{model}:generateContent?key={GEMINI_API_KEY}"
         )
+        body = {
+            "systemInstruction": {"parts": [{"text": SYSTEM_INSTRUCTION}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "maxOutputTokens": 8192,
+            },
+        }
+        try:
+            res = requests.post(url, json=body, timeout=90)
+            if res.status_code >= 400:
+                snippet = res.text.replace("\n", " ")[:220]
+                raise requests.HTTPError(f"HTTP {res.status_code}: {snippet}")
 
-        # 1차: Google Search 실시간 뉴스 그라운딩(원인 심층 분석) -> 실패 시 2차: 순수 정량 JSON 모드
-        for use_search in (True, False):
-            prompt = build_user_prompt(ctx, use_search=use_search)
-            body: dict[str, Any] = {
-                "systemInstruction": {"parts": [{"text": SYSTEM_INSTRUCTION}]},
-                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {"maxOutputTokens": 8192},
-            }
-            if use_search:
-                body["tools"] = [{"google_search": {}}]
-            else:
-                body["generationConfig"]["responseMimeType"] = "application/json"
-
-            mode_label = "search+json" if use_search else "pure-json"
-            try:
-                res = requests.post(url, json=body, timeout=90)
-                if res.status_code == 404:
-                    raise requests.HTTPError(f"404 Not Found ({model})")
-                if res.status_code == 429:
-                    raise requests.HTTPError(f"429 Quota/RateLimit ({model}, {mode_label})")
-                if res.status_code >= 400:
-                    raise requests.HTTPError(f"HTTP {res.status_code} ({mode_label}): {res.text[:260]}")
-
-                data = res.json()
-                raw_text = extract_response_text(data)
-                parsed = extract_json_object(raw_text)
-                parsed["_model_used"] = model
-                parsed["_grounded"] = use_search
-                parsed["_sources"] = extract_grounding_sources(data) if use_search else []
-                print(
-                    f"[GEMINI] 심층 리포트 생성 완료 (model={model}, mode={mode_label}, sources={len(parsed['_sources'])})"
-                )
-                return parsed
-            except Exception as e:
-                last_err = e
-                print(f"[WARN] Gemini 호출 실패 ({model}, {mode_label}): {e}")
-                # 404나 429면 같은 모델로 재시도하지 않고 바로 다음 모델로 이동
-                if "404" in str(e) or "429" in str(e):
-                    break
-                time.sleep(1.5)
+            data = res.json()
+            raw_text = extract_response_text(data)
+            parsed = extract_json_object(raw_text)
+            parsed["_model_used"] = model
+            print(f"[GEMINI] 심층 리포트 생성 완료 (model={model}, prompt_chars={len(prompt)})")
+            return parsed
+        except Exception as e:
+            last_err = e
+            print(f"[WARN] Gemini 호출 실패 ({model}): {e}")
+            time.sleep(1.0)
 
     raise RuntimeError(f"모든 Gemini 모델 호출 실패: {last_err}")
 
 
 # ---------------------------------------------------------------------------
-# 3. 노션 DB 스키마 자동 구성 & 심층 1장 리포트 블록 빌드
+# 4. 노션 DB 스키마 자동 구성 & 심층 1장 리포트 블록 빌드
 # ---------------------------------------------------------------------------
 def ensure_report_db_schema() -> str:
     url = f"{NOTION_API}/databases/{DB_ID}"
@@ -715,23 +712,26 @@ def build_report_blocks(report: dict[str, Any], ctx: dict[str, Any]) -> list[dic
         for ev in upcoming[:5]:
             blocks.append(bullet(ev))
 
-    blocks.append({"object": "block", "type": "divider", "divider": {}})
-
-    sources = report.get("_sources") or []
-    if sources:
-        src_line = "참고 뉴스·검색 출처: " + " · ".join(sources[:5])
+    news_list = ctx.get("recent_news") or []
+    if news_list:
         blocks.append(
             {
                 "object": "block",
-                "type": "paragraph",
-                "paragraph": {"rich_text": rt(src_line)},
+                "type": "toggle",
+                "toggle": {
+                    "rich_text": rt(f"🗞️ 분석에 참고한 최근 72시간 매크로 뉴스 ({len(news_list)}건)", bold=True),
+                    "children": [
+                        bullet(f"[{n.get('source') or 'News'}] {n.get('title')}")
+                        for n in news_list[:10]
+                    ],
+                },
             }
         )
 
-    mode_tag = "실시간 뉴스 그라운딩" if report.get("_grounded") else "대시보드 정량 인과 분석"
+    blocks.append({"object": "block", "type": "divider", "divider": {}})
     footer = (
-        f"자동 생성: {ctx['generated_at_kst']} | 모델: {report.get('_model_used', '-')} ({mode_tag}) | "
-        "본 리포트는 macro-dashboard 정량 데이터 및 시장 정보 요약 참고 자료이며 최종 투자 판단과 책임은 본인에게 있습니다."
+        f"자동 생성: {ctx['generated_at_kst']} | 모델: {report.get('_model_used', '-')} (정량 변화폭 + RSS 뉴스 결합) | "
+        "본 리포트는 macro-dashboard 정량 데이터 및 공개 뉴스 요약 참고 자료이며 최종 투자 판단과 책임은 본인에게 있습니다."
     )
     blocks.append(
         {
