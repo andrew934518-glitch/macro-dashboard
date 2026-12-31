@@ -1,10 +1,11 @@
 """
 Daily 1-Page Institutional Macro Report Generator -> Notion (Quant Portfolio DB)
-- macro-dashboard 최신 JSON + HTML 위젯 내장 JS(const RAW) 완전 추출 (sector_rs periods 포함)
+- macro-dashboard 최신 JSON + HTML 위젯 내장 JS(const RAW) 완전 추출
 - 시계열 지표 1D / 5D / 20D / 60D 변화폭(Delta) 사전 계산
 - 무료 Google News RSS(미국 거시·환율/원자재 + 한국 증시/환율) 72시간 뉴스 촉매 자동 수집
+- 노션 DB에서 직전 발행 리포트를 자동 조회하여 '어제 대비 실제 변화(Delta)' 중심 작성 (반복 재탕 방지)
+- 월요일 07:30 KST 자동 '주간 프리뷰(Weekly Preview)' 모드 전환 / 화~토 '데일리 변동 브리프' 모드
 - 본인 API 키의 가용 모델(Flash -> Pro -> Flash-Lite) 자동 탐색 및 순수 JSON 안정 호출
-- 노션 Quant Portfolio '데일리 매크로 리포트' DB에 당일 페이지 자동 Upsert
 """
 
 import json
@@ -175,7 +176,6 @@ def extract_embedded_js_json(html_text: str) -> dict[str, Any] | None:
 
 
 def summarize_sector_raw(raw_obj: dict[str, Any]) -> dict[str, Any]:
-    """sector_rs.html의 periods 구조에서 3M/6M/1Y 강세 TOP 3, 약세 BOTTOM 3, 로테이션 스프레드 추출."""
     periods = raw_obj.get("periods")
     if isinstance(periods, dict):
         out_periods: dict[str, Any] = {}
@@ -282,9 +282,9 @@ def fetch_google_news_rss(query: str, hl: str, gl: str, ceid: str, limit: int = 
 
 def collect_recent_macro_news() -> list[dict[str, str]]:
     feeds = [
-        ('(Fed OR "Treasury yield" OR inflation OR payrolls OR "S&P 500") when:3d', "en-US", "US", "US:en", 5),
-        ('(dollar DXY OR "WTI crude" OR "gold price" OR copper) when:3d', "en-US", "US", "US:en", 4),
-        ('(코스피 OR "원달러 환율" OR 한국은행 OR "미국 국채금리" OR VKOSPI) when:3d', "ko", "KR", "KR:ko", 6),
+        ('(Fed OR "Treasury yield" OR inflation OR payrolls OR "S&P 500") when:2d', "en-US", "US", "US:en", 5),
+        ('(dollar DXY OR "WTI crude" OR "gold price" OR copper) when:2d', "en-US", "US", "US:en", 4),
+        ('(코스피 OR "원달러 환율" OR 한국은행 OR "미국 국채금리" OR VKOSPI) when:2d', "ko", "KR", "KR:ko", 6),
     ]
     seen_titles = set()
     news: list[dict[str, str]] = []
@@ -294,11 +294,94 @@ def collect_recent_macro_news() -> list[dict[str, str]]:
             if key not in seen_titles:
                 seen_titles.add(key)
                 news.append(row)
-    print(f"[NEWS] 최근 72시간 매크로 뉴스 {len(news)}건 수집 완료 (무료 RSS)")
+    print(f"[NEWS] 최근 48시간 매크로 뉴스 {len(news)}건 수집 완료 (무료 RSS)")
     return news
 
 
+# ---------------------------------------------------------------------------
+# 3. 노션 직전 리포트 자동 조회 (어제 대비 달라진 점 비교 & 재탕 방지용)
+# ---------------------------------------------------------------------------
+def _plain_from_prop(prop: dict[str, Any] | None) -> str:
+    if not prop:
+        return ""
+    ptype = prop.get("type")
+    if ptype in ("title", "rich_text"):
+        return "".join(t.get("plain_text", "") for t in prop.get(ptype, [])).strip()
+    if ptype == "select":
+        return (prop.get("select") or {}).get("name", "")
+    if ptype == "date":
+        return (prop.get("date") or {}).get("start", "")
+    if ptype == "number":
+        v = prop.get("number")
+        return "" if v is None else str(v)
+    return ""
+
+
+def fetch_previous_report_summary(today_str: str) -> dict[str, Any] | None:
+    """노션 DB에서 오늘 이전 가장 최근 리포트 1건의 메타 + 핵심 요약을 조회."""
+    try:
+        url = f"{NOTION_API}/databases/{DB_ID}/query"
+        payload = {
+            "filter": {"property": "날짜", "date": {"before": today_str}},
+            "sorts": [{"property": "날짜", "direction": "descending"}],
+            "page_size": 1,
+        }
+        res = requests.post(url, headers=notion_headers(), json=payload, timeout=15)
+        if res.status_code != 200:
+            return None
+        results = res.json().get("results", [])
+        if not results:
+            return None
+
+        page = results[0]
+        props = page.get("properties", {})
+        title_val = ""
+        for p in props.values():
+            if p.get("type") == "title":
+                title_val = _plain_from_prop(p)
+                break
+
+        # 상단 콜아웃과 핵심 변화 블록만 가볍게 추출 (최대 10개 블록)
+        blk_res = requests.get(
+            f"{NOTION_API}/blocks/{page['id']}/children?page_size=12",
+            headers=notion_headers(),
+            timeout=15,
+        )
+        excerpt_lines: list[str] = []
+        if blk_res.status_code == 200:
+            for b in blk_res.json().get("results", []):
+                btype = b.get("type")
+                if btype in ("callout", "bulleted_list_item", "heading_2"):
+                    rt_arr = (b.get(btype) or {}).get("rich_text", [])
+                    txt = "".join(t.get("plain_text", "") for t in rt_arr).strip()
+                    if txt:
+                        excerpt_lines.append(txt[:280])
+                if len(excerpt_lines) >= 6:
+                    break
+
+        prev = {
+            "date": _plain_from_prop(props.get("날짜")),
+            "title": title_val,
+            "quadrant": _plain_from_prop(props.get("거시 사분면")),
+            "guardrail": _plain_from_prop(props.get("가드레일")),
+            "us_score": _plain_from_prop(props.get("US 점수")),
+            "kr_score": _plain_from_prop(props.get("KR 점수")),
+            "satellite_stance": _plain_from_prop(props.get("위성 진입 강도")),
+            "keywords": _plain_from_prop(props.get("핵심 키워드")),
+            "excerpt": " / ".join(excerpt_lines)[:1300],
+        }
+        print(f"[MEMORY] 직전 리포트 로드 완료: {prev['date']} ({prev['title'][:40]})")
+        return prev
+    except Exception as e:
+        print(f"[WARN] 직전 리포트 조회 건너뜀: {e}")
+        return None
+
+
 def collect_dashboard_context() -> dict[str, Any]:
+    now_kst = datetime.now(KST)
+    today_str = now_kst.strftime("%Y-%m-%d")
+    is_monday = now_kst.weekday() == 0  # 월요일 아침: 주간 프리뷰 모드
+
     json_sources = {
         "macro_core": "macro_data.json",
         "institutional_macro": "docs/data/institutional_macro.json",
@@ -317,8 +400,11 @@ def collect_dashboard_context() -> dict[str, Any]:
     }
 
     ctx: dict[str, Any] = {
-        "report_date_kst": datetime.now(KST).strftime("%Y-%m-%d"),
-        "generated_at_kst": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
+        "report_date_kst": today_str,
+        "weekday_kst": ["월", "화", "수", "목", "금", "토", "일"][now_kst.weekday()],
+        "report_mode": "WEEKLY_PREVIEW" if is_monday else "DAILY_DELTA",
+        "generated_at_kst": now_kst.strftime("%Y-%m-%d %H:%M KST"),
+        "previous_report": fetch_previous_report_summary(today_str),
         "json_data": {},
         "html_widgets": {},
         "recent_news": collect_recent_macro_news(),
@@ -336,13 +422,14 @@ def collect_dashboard_context() -> dict[str, Any]:
 
     embedded_cnt = sum(1 for v in ctx["html_widgets"].values() if "embedded_data" in v)
     print(
-        f"[COLLECT] JSON {len(ctx['json_data'])}종 | HTML 위젯 {len(ctx['html_widgets'])}종 (내장 RAW {embedded_cnt}종) 로드 완료"
+        f"[COLLECT] mode={ctx['report_mode']} | JSON {len(ctx['json_data'])}종 | "
+        f"HTML 위젯 {len(ctx['html_widgets'])}종 (내장 RAW {embedded_cnt}종) 로드 완료"
     )
     return ctx
 
 
 # ---------------------------------------------------------------------------
-# 3. 가용 Gemini 모델 전 계층 탐색 (Flash -> Pro -> Flash-Lite) & 순수 JSON 호출
+# 4. 가용 Gemini 모델 전 계층 탐색 (Flash -> Pro -> Flash-Lite) & 순수 JSON 호출
 # ---------------------------------------------------------------------------
 def discover_gemini_models() -> list[str]:
     preferred: list[str] = []
@@ -400,23 +487,24 @@ def discover_gemini_models() -> list[str]:
 
 
 SYSTEM_INSTRUCTION = """당신은 글로벌 자산운용사 매크로 리서치 데스크의 수석 애널리스트입니다.
-사용자의 개인 매크로 대시보드(macro-dashboard) 최신 정량 데이터(1D/5D/20D/60D 변화폭 포함)와 최근 72시간 실제 미국·한국 매크로 뉴스(recent_news)를 결합해,
-매일 아침 3분 만에 "무엇이 얼마나 변했고, 왜 변했으며, 내 포트폴리오에 어떤 의미인가"를 명쾌하게 이해할 수 있는 '1장 심층 데일리 매크로 리포트'를 한국어로 작성합니다.
+사용자의 개인 매크로 대시보드(macro-dashboard) 최신 정량 데이터(1D/5D/20D/60D 변화폭 포함)와 최근 48시간 실제 미국·한국 매크로 뉴스(recent_news), 그리고 직전 발행 리포트(previous_report)를 결합해
+매일 아침 3분 만에 "어제 대비 무엇이 새로 변했고, 왜 변했으며, 내 포트폴리오에 어떤 의미인가"를 명쾌하게 이해할 수 있는 '1장 심층 매크로 리포트'를 한국어로 작성합니다.
 
-[절대 작성 규칙]
-1. 단순 나열 금지: "~는 X를 기록했습니다" 같은 단답 문장을 쓰지 마세요. 모든 항목은 **최신 수치·변화폭 → 변화의 구체적 원인(지표 분해·뉴스 촉매·지표 간 인과) → 시장/자산군 파급 의미** 순서로 2~3문장 분량으로 밀도 있게 서술하세요.
-2. 금지 표기(매우 중요): 문장 끝에 "(2문장)", "(3문장)", "(1~2문장)" 같은 분량 메모를 절대 붙이지 마세요. 또한 JSON 키 이름(`satellite_stance`, `cyc_def_spread`, `quadrant`, `guardrail` 등)을 본문에 그대로 쓰지 말고 자연스러운 한국어 용어로 풀어 쓰세요.
-3. 수치 정확성 엄수: 제공된 JSON/HTML 데이터에 실제로 존재하는 수치·날짜·티커만 인용하세요. 없는 숫자는 절대 추측하지 마세요.
-4. 필수 원인 해부 포인트 5가지:
-   - [금리·커브 원인] 명목 10Y = 실질금리(TIPS) + 기대물가(BEI)로 분해해 금리 움직임이 긴축/실질금리 요인인지 물가 기대 요인인지 명시하고, 수익률 곡선(Bull/Bear 스팁·플랫) 변화의 원인을 설명하세요.
-   - [지표 엇갈림 해부] 예) NFP 급감 vs 실업률 하락 vs ISM 호조처럼 지표가 충돌할 때 왜 괴리가 생겼는지, 그리고 FedWatch가 어느 쪽을 더 반영하고 있는지 해설하세요.
-   - [환율 탈동조화 원인] DXY와 USD/KRW의 변화폭 및 20일 상관계수를 바탕으로 글로벌 달러 요인 vs 한국 고유 요인(경상수지·외환당국·한은 금리·외국인 수급·최근 뉴스)을 구분해 설명하세요.
-   - [변동성·섹터 실제 수치 인용] 미국 변동성(VIX/VIX3M·VRP·SKEW·5년 백분위), 국내 변동성(VKOSPI·KR VRP·KR-US RV20 격차), 섹터 상대강도(3M·6M 강세 TOP 3 / 약세 BOTTOM 3 실제 티커와 초과수익·경기민감 대비 방어 스프레드)를 직접 인용해 자금 흐름의 이유를 설명하세요.
-   - [최근 뉴스 연결] recent_news에 관련 뉴스가 있다면 변화의 배경 촉매로 자연스럽게 연결하세요.
-5. 포트폴리오 맞춤 연결:
-   - 코어 퀀트: TAA v2.2 + Macro v1.1 + DBMF/CTA (월말 1회 기계적 리밸런싱 → 일간 뉴스로 임의 매매 금지 원칙 유지, 환노출 원화 계좌의 환율 효과도 짚어줌).
-   - 위성 개별주: SEC Innovation · KR SmallMid 등 → 거시 가드레일과 변동성 상태에 따른 진입 강도(정상 100% / 분할 50% / 신규 보류 0%)와 구체적 임계치 제시.
-6. 출력 형식: 순수 JSON 객체 1개만 출력하세요.
+[절대 준수 규칙 — 정확성 & 반복 방지]
+1. 반복 재탕 방지 (가장 중요):
+   - previous_report가 존재하면, 어제 이미 설명한 정적인 배경(예: 며칠 전 FOMC 의사록, 바뀌지 않은 4사분면 위치, 기존 발표치)을 길게 반복하지 말고 "기존 기조 유지" 수준으로 짧게 짚은 뒤, **어제 대비 실제로 달라진 1일 변화폭(chg_1d)과 오늘자 신규 뉴스·점수 변화**를 맨 앞(sec0_key_drivers)에 집중 배치하세요.
+   - 만약 미국 휴장일 등으로 시장 종가가 직전 리포트와 거의 동일하다면, 억지로 어제 문장을 되풀이하지 말고 제목·요약에 "휴장·기조 유지" 성격을 밝히며 휴장 중 신규 뉴스와 다음 개장일 핵심 체크포인트에 집중하세요.
+   - report_mode가 WEEKLY_PREVIEW(월요일 아침)인 경우, 토요일 마감치 단순 재탕 대신 지난 1주(5D) 누적 변화 결산 + 이번 주 핵심 일정 및 양방향 시나리오 중심으로 작성하세요.
+2. 금융 논리 엄수 (오류 절대 금지):
+   - [수익률 곡선] 20일 추세 라벨(예: 베어 플래트닝)과 1일 스프레드 변화(예: +5bp 확대)가 반대 방향일 때 한 문장에 모순되게 합치지 마세요. 반드시 "20일 추세는 베어 플래트닝이나, 당일은 단기 되돌림으로 스프레드가 5bp 확대"처럼 기간을 명확히 분리해 서술하세요.
+   - [연준 순유동성 분해] `순유동성 = 연준 총자산(WALCL) − 재무부 일반계정(TGA) − 역레포(RRP)`입니다. TGA나 RRP의 **현재 잔고 수준(예: 0.73조 달러)**을 '감소폭/증가폭'으로 절대 혼동해 쓰지 마세요. 증감은 오직 변화량(chg)이 주어졌을 때만 쓰세요.
+   - [환노출 계좌 손익 방향] 사용자의 한투 ISA·미국 직투 코어 계좌는 **달러 환노출(USD)** 구조입니다. 따라서 **원/달러 환율 하락(원화 강세)은 원화 환산 수익률에 단기 환차손(역풍)**으로, **원/달러 상승(원화 약세)은 환차익(위기 시 자연 완충)**으로 작용합니다. 방향을 반대로 쓰지 마세요.
+   - [이상치·노이즈 경계] 구리/금 비율·원유·환율 등이 하루 ±5% 이상 비정상적으로 급변동한 경우(특히 연말·연휴·만기 전후), 실물 펀더멘털 급변으로 단정하지 말고 **선물 롤오버 또는 저유동성 데이터 노이즈 가능성**을 반드시 함께 언급하세요.
+3. 자연스러운 한국어 & 금지 표기:
+   - "국산 변동성"(→ "국내 변동성"), "실효 변동성"(→ "실현 변동성") 같은 오역을 쓰지 말고, 본문에 `traditional`, `defensive` 같은 영단어나 `satellite_stance`, `cyc_def_spread` 같은 코드 변수명을 섞지 마세요.
+   - 문장 끝에 "(2문장)", "(3문장)" 같은 분량 메모를 절대 붙이지 마세요.
+4. 서술 밀도: 단순 수치 나열 금지. 모든 항목은 **최신 수치·변화폭 → 변화의 구체적 원인(지표 분해·뉴스·수급) → 시장/포트폴리오 의미**가 자연스럽게 이어지게 2~3문장으로 서술하세요.
+5. 출력 형식: 순수 JSON 객체 1개만 출력하세요.
 """
 
 
@@ -425,46 +513,54 @@ def build_user_prompt(ctx: dict[str, Any]) -> str:
     if len(payload_str) > 42000:
         payload_str = payload_str[:42000] + " ...(truncated)"
 
-    return f"""오늘({ctx['report_date_kst']}) 최신 macro-dashboard 스냅샷 데이터와 최근 72시간 매크로 뉴스(recent_news)입니다.
-아래 JSON 스키마에 맞춰 모든 항목을 '변화 → 원인 → 시장/포트폴리오 의미' 흐름으로 깊이 있게 작성해 주세요.
-(주의: 본문에 "(2문장)", "(3문장)" 같은 분량 표시나 영문 코드 변수명을 절대 적지 마세요.)
+    is_weekly = ctx.get("report_mode") == "WEEKLY_PREVIEW"
+    mode_instruction = (
+        "오늘은 월요일 아침(WEEKLY_PREVIEW 모드)입니다. 토요일 리포트의 반복 대신, 지난주(5D) 핵심 변화 결산과 이번 주 예정된 지표·이벤트 시나리오에 초점을 맞추세요. headline 앞에 '[주간 프리뷰] '를 붙이세요."
+        if is_weekly
+        else "오늘은 데일리 변동 브리프(DAILY_DELTA 모드)입니다. previous_report가 있다면 어제 대비 실제로 새로 변한 지표(1D 변화)·신규 뉴스·점수/가드레일 변화를 최우선으로 다루고, 어제와 동일한 배경은 짧게 압축해 중복 피로도를 없애세요."
+    )
+
+    return f"""오늘({ctx['report_date_kst']}, {ctx['weekday_kst']}요일) 최신 macro-dashboard 스냅샷 데이터, 직전 리포트 요약(previous_report), 최근 48시간 뉴스(recent_news)입니다.
+{mode_instruction}
+
+아래 JSON 스키마에 맞춰 순수 한국어로 깊이 있게 작성하세요.
 
 [출력 JSON 스키마]
 {{
-  "headline": "오늘 거시 시장의 핵심 원인과 국면을 담은 30자 이내 제목 (날짜 제외)",
+  "headline": "오늘의 핵심 변화 또는 주간 포인트를 담은 32자 이내 자연스러운 한국어 제목 (날짜 제외)",
   "quadrant": "골디락스 | 리플레이션 | 스태그플레이션 | 침체 | 혼조/전환 중 정확히 1개",
   "guardrail": "정상 | 경계 | 위기 중 정확히 1개",
   "us_score": 0~100 정수 또는 null,
   "kr_score": 0~100 정수 또는 null,
   "satellite_stance": "정상 (100%) | 분할 (50%) | 신규 보류 (0%) 중 정확히 1개",
-  "keywords": "핵심 키워드 3개 (예: 베어 플래트닝 · 원화 탈동조화 · VKOSPI 41 경계)",
+  "keywords": "핵심 키워드 3개 (예: 어제 대비 변화 · 핵심 촉매 · 경계 지표)",
   "story_3lines": [
-    "[원인 · 거시 촉매] 오늘 시장을 움직인 가장 결정적인 거시·지표·뉴스 원인",
-    "[반응 · 금리/유동성/환율] 그 원인이 국채 커브·실질금리·유동성·달러/원화에 반영된 경로",
-    "[위험도 · 수급/대응] 변동성·섹터 수급 경보기 상태와 오늘의 전체 톤"
+    "[어제 대비 핵심 변화 · 촉매] 지난 24시간(또는 주간) 가장 새로워진 변화와 배경 원인 (변동 미미 시 기조 유지·신규 뉴스 명시)",
+    "[금리·유동성·환율 반응] 그 변화가 국채 커브·실질금리·유동성·달러/원화에 반영된 경로",
+    "[위험도 · 오늘의 톤] 변동성·섹터 수급 경보기 상태와 오늘의 전체 대응 기조"
   ],
   "sec0_key_drivers": [
-    "[핵심 변화 1 · 원인 해부] 가장 두드러진 변화의 수치·변화폭과 배경 원인 심층 해설",
-    "[핵심 변화 2 · 원인 해부] 두 번째 핵심 변화의 수치·변화폭과 배경 원인 심층 해설",
-    "[핵심 변화 3 · 원인 해부] 세 번째 핵심 변화의 수치·변화폭과 시장 의미 심층 해설"
+    "[어제 대비 변화 1 · 원인 해부] 가장 눈에 띄는 신규 변화(또는 핵심 이슈)의 수치·변화폭과 발생 원인 심층 해설",
+    "[어제 대비 변화 2 · 원인 해부] 두 번째 핵심 변화의 수치·변화폭과 배경 원인 심층 해설",
+    "[어제 대비 변화 3 · 원인 해부] 세 번째 핵심 변화(또는 신규 뉴스·수급 변화)와 시장 의미 심층 해설"
   ],
   "sec1_macro": [
-    "[4사분면 & 수익률 곡선 원인] 현재 거시 4사분면 위치·이동 배경과 수익률 곡선 변화폭 및 발생 원인",
-    "[거시 트래커 & FedWatch 해석] 주요 지표 서프라이즈와 지표 간 엇갈림 원인, FedWatch 금리 경로 영향",
-    "[금리 분해 & 유동성 배관] 명목 10Y = TIPS + BEI 분해로 본 금리 변화 원인 및 순유동성·SOFR-IORB·텀 프리미엄 점검",
-    "[신용·시스템 스트레스] HY 스프레드·MOVE·NFCI·SPY-TLT 60일 상관계수 추이와 채권 방패 작동 여부"
+    "[거시 4사분면 & 수익률 곡선] 4사분면 위치와 커브의 20일 추세 라벨 vs 1일 스프레드 변화를 기간별로 구분해 원인 설명",
+    "[거시 트래커 & FedWatch] 주요 지표 서프라이즈 및 엇갈림 해석과 차기 FOMC 금리 확률 변화",
+    "[금리 분해 & 유동성 배관] 명목 10Y = TIPS + BEI 분해 해석 및 연준 순유동성(총자산·TGA·RRP 현재 잔고와 4주 증감 명확 구분)·SOFR-IORB 점검",
+    "[신용·시스템 스트레스] HY 스프레드·MOVE·NFCI·SPY-TLT 60일 상관계수 추이와 전통적 채권 방패 작동 여부"
   ],
   "sec2_fx_comm": [
-    "[달러(DXY) & 원/달러(USD/KRW)] 최신값·변화폭과 20일 상관계수를 바탕으로 글로벌 달러 요인 vs 한국 고유 수급 요인 분해 해설",
-    "[구리/금 비율 & WTI 유가] 최근 변화 방향과 배경 및 자산군 시사점"
+    "[달러(DXY) & 원/달러(USD/KRW)] 최신값·변화폭과 20일 상관계수로 본 글로벌 달러 요인 vs 한국 고유 수급 요인 분해 해설",
+    "[구리/금 비율 & WTI 유가] 최근 변화 방향과 배경 (1일 ±5% 이상 급변동 시 롤오버·저유동성 노이즈 가능성 병기)"
   ],
   "sec3_vol_flow": [
     "[미국 옵션 변동성] VIX/VIX3M · VIX · VRP · SKEW 수치(5년 백분위 포함)와 조합 레짐의 원인·의미",
-    "[국내 변동성 & 파생/수급] VKOSPI · KR VRP · KR-US RV20 격차 확대 배경 및 파생 만기·COT 점검",
-    "[섹터 로테이션] 3M·6M 강세 TOP 3와 약세 BOTTOM 3 실제 티커·초과수익·경기민감 대 방어 스프레드로 본 자금 이동 원인"
+    "[국내 변동성 & 파생/수급] VKOSPI · KR VRP · 한·미 20일 실현 변동성 격차 배경 및 파생 만기·COT 점검",
+    "[섹터 로테이션] 3M·6M 강세 TOP 3와 약세 BOTTOM 3 실제 티커·초과수익·경기민감 대 방어주 스프레드로 본 자금 이동 원인"
   ],
   "sec4_portfolio": [
-    "[코어 퀀트 (TAA + Macro + DBMF/CTA)] 현재 거시 국면이 코어 자산군과 환노출 원화 계좌에 미치는 영향 및 월말 기계적 리밸런싱 유지 근거",
+    "[코어 퀀트 (TAA + Macro + DBMF/CTA)] 현재 거시 국면이 코어 자산군과 달러 환노출 원화 계좌(원/달러 하락 시 단기 환차손, 상승 시 환차익)에 미치는 영향 및 월말 기계적 리밸런싱 유지 근거",
     "[위성 개별주 진입 전략] 선택한 진입 강도의 정량 근거, 당장 피해야 할 행동 및 가드레일 임계치",
     "[핵심 이벤트 양방향 시나리오] 다가오는 가장 중요한 발표 1~2건이 예상치를 상회할 때 vs 하회할 때의 자산별 반응 시나리오"
   ],
@@ -473,7 +569,7 @@ def build_user_prompt(ctx: dict[str, Any]) -> str:
   ]
 }}
 
-[대시보드 최신 데이터 + 최근 72시간 매크로 뉴스]
+[대시보드 최신 데이터 + 직전 리포트 + 최근 48시간 뉴스]
 {payload_str}
 """
 
@@ -540,20 +636,31 @@ def call_gemini(ctx: dict[str, Any]) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# 4. 텍스트 정제 + 노션 DB 스키마 자동 구성 & 심층 1장 리포트 블록 빌드
+# 5. 텍스트 정제 + 노션 DB 스키마 자동 구성 & 심층 1장 리포트 블록 빌드
 # ---------------------------------------------------------------------------
+TERM_FIXES = [
+    (r"국산\s*변동성", "국내 변동성"),
+    (r"실효\s*변동성", "실현 변동성"),
+    (r"\btraditional\b", "전통적"),
+    (r"\bdefensive\b", "방어주"),
+    (r"\bcyclical\b", "경기민감"),
+]
+
+
 def clean_text(text: Any) -> str:
-    """모델이 실수로 남긴 (2문장)/(3문장)/(1~2문장), 마크다운 별표, 영문 코드 변수명을 깨끗하게 제거."""
     s = str(text or "").strip().replace("**", "")
-    # (1문장), (2문장), (1~2문장), (2-3문장) 등 모든 분량 꼬리표 제거
+    # (2문장), (2~3문장) 등 분량 꼬리표 제거
     s = re.sub(r"\s*\(\s*\d+(?:\s*[~\-–]\s*\d+)?\s*문장\s*\)", "", s)
-    # 본문에 노출된 내부 영문 키명 괄호 제거
+    # 내부 코드 변수명 괄호 제거
     s = re.sub(
-        r"\s*\(\s*(?:cyc_def_spread|satellite_stance|quadrant|guardrail|embedded_data|recent_news)\s*\)",
+        r"\s*\(\s*(?:cyc_def_spread|satellite_stance|quadrant|guardrail|embedded_data|recent_news|previous_report)\s*\)",
         "",
         s,
         flags=re.IGNORECASE,
     )
+    # 어색한 오역·영단어 혼용 자동 교정
+    for pat, repl in TERM_FIXES:
+        s = re.sub(pat, repl, s, flags=re.IGNORECASE)
     s = re.sub(r"[ \t]{2,}", " ", s).strip()
     return s
 
@@ -682,8 +789,9 @@ def build_report_blocks(report: dict[str, Any], ctx: dict[str, Any]) -> list[dic
 
     us_s = report.get("us_score")
     kr_s = report.get("kr_score")
+    mode_badge = "주간 프리뷰" if ctx.get("report_mode") == "WEEKLY_PREVIEW" else "데일리 변동 브리프"
     score_line = (
-        f"거시 사분면: {report.get('quadrant', '혼조/전환')}  |  "
+        f"[{mode_badge}] 거시 사분면: {report.get('quadrant', '혼조/전환')}  |  "
         f"가드레일: {guard}  |  "
         f"US {us_s if us_s is not None else '-'}점 · KR {kr_s if kr_s is not None else '-'}점  |  "
         f"위성 진입: {report.get('satellite_stance', '분할 (50%)')}"
@@ -696,7 +804,12 @@ def build_report_blocks(report: dict[str, Any], ctx: dict[str, Any]) -> list[dic
 
     key_drivers = report.get("sec0_key_drivers") or []
     if key_drivers:
-        blocks.append(heading2("0. 오늘의 핵심 변화 & 원인 해부 (Why Did It Move?)"))
+        sec0_title = (
+            "0. 지난주 핵심 변화 & 이번 주 관전 포인트"
+            if ctx.get("report_mode") == "WEEKLY_PREVIEW"
+            else "0. 어제 대비 달라진 점 & 핵심 원인 해부 (What Changed?)"
+        )
+        blocks.append(heading2(sec0_title))
         for item in key_drivers:
             blocks.append(bullet(item))
 
@@ -735,7 +848,7 @@ def build_report_blocks(report: dict[str, Any], ctx: dict[str, Any]) -> list[dic
                 "object": "block",
                 "type": "toggle",
                 "toggle": {
-                    "rich_text": rt(f"🗞️ 분석에 참고한 최근 72시간 매크로 뉴스 ({len(news_list)}건)", bold=True),
+                    "rich_text": rt(f"🗞️ 분석에 참고한 최근 48시간 매크로 뉴스 ({len(news_list)}건)", bold=True),
                     "children": [
                         bullet(f"[{n.get('source') or 'News'}] {n.get('title')}")
                         for n in news_list[:10]
@@ -745,8 +858,13 @@ def build_report_blocks(report: dict[str, Any], ctx: dict[str, Any]) -> list[dic
         )
 
     blocks.append({"object": "block", "type": "divider", "divider": {}})
+    prev_tag = (
+        f"직전 리포트({ctx['previous_report']['date']}) 대비 분석"
+        if ctx.get("previous_report")
+        else "최초 기준일 스냅샷"
+    )
     footer = (
-        f"자동 생성: {ctx['generated_at_kst']} | 모델: {report.get('_model_used', '-')} (정량 변화폭 + RSS 뉴스 결합) | "
+        f"자동 생성: {ctx['generated_at_kst']} | 모델: {report.get('_model_used', '-')} ({prev_tag} + RSS 뉴스) | "
         "본 리포트는 macro-dashboard 정량 데이터 및 공개 뉴스 요약 참고 자료이며 최종 투자 판단과 책임은 본인에게 있습니다."
     )
     blocks.append(
@@ -858,7 +976,7 @@ def publish_to_notion(report: dict[str, Any], ctx: dict[str, Any]) -> None:
             timeout=20,
         )
         app_res.raise_for_status()
-        print(f"[NOTION] 기존 당일 리포트 심층 버전으로 덮어쓰기 완료: {page_title}")
+        print(f"[NOTION] 기존 당일 리포트 덮어쓰기 완료: {page_title}")
     else:
         res = requests.post(
             f"{NOTION_API}/pages",
@@ -872,7 +990,7 @@ def publish_to_notion(report: dict[str, Any], ctx: dict[str, Any]) -> None:
             timeout=20,
         )
         res.raise_for_status()
-        print(f"[NOTION] 신규 심층 데일리 리포트 생성 완료: {page_title}")
+        print(f"[NOTION] 신규 데일리 리포트 생성 완료: {page_title}")
 
 
 def main() -> None:
