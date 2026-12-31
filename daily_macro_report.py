@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Institutional 5-Period Macro Research Center Engine (v3.2)
+Institutional 5-Period Macro Research Center Engine (v3.3 — Best-Model Priority & Anti-Downgrade)
 - Pure Macroeconomic & Cross-Asset Causal Research Focus (no personal portfolio commentary)
 - Hierarchical Notion Typography: Heading 2 -> Lead Narrative Paragraph -> Heading 3 Subsections -> Indented Nested Bullets
 - Auto-discovers live Gemini models via /v1beta/models (Gemini 3.8/3.7/3.6/4 compatible)
@@ -39,15 +39,19 @@ NOTION_API_BASE = "https://api.notion.com/v1"
 NOTION_VERSION = "2022-06-28"
 
 DEFAULT_GEMINI_CANDIDATES = [
+    "gemini-3.8-pro",
+    "gemini-3.7-pro",
+    "gemini-3.6-pro",
+    "gemini-4-hydrogen",
     "gemini-3.8-flash",
     "gemini-3.7-flash",
     "gemini-3.6-flash",
-    "gemini-4-hydrogen",
-    "gemini-3.5-flash",
     "gemini-3.5-pro",
-    "gemini-3.5-flash-lite",
-    "gemini-2.5-flash",
+    "gemini-3.5-flash",
 ]
+
+ALLOW_LITE_FALLBACK = os.getenv("ALLOW_LITE_FALLBACK", "false").strip().lower() in ("1", "true", "yes")
+INTER_REPORT_COOLDOWN_SEC = int(os.getenv("INTER_REPORT_COOLDOWN_SEC", "15") or "15")
 
 ALL_PERIODS = ["Daily", "Weekly", "Monthly", "Quarterly", "Yearly"]
 
@@ -272,7 +276,9 @@ def extract_html_summary(path: Path) -> dict[str, Any]:
     cleaned = html_lib.unescape(cleaned)
     lines = [re.sub(r"\s+", " ", ln).strip() for ln in cleaned.splitlines()]
     lines = [ln for ln in lines if ln and len(ln) > 1]
-    result["visible_text"] = "\n".join(lines[:100])[:3200]
+    has_js = any(k.startswith("js_") for k in result)
+    limit = 900 if has_js else 2800
+    result["visible_text"] = "\n".join(lines[:80])[:limit]
     return result
 
 
@@ -758,6 +764,12 @@ def determine_target_periods(now_kst: datetime, archive: dict[str, Any]) -> list
 # 6. Dynamic Gemini Model Discovery & Caller
 # ---------------------------------------------------------------------------
 def rank_gemini_model_name(name: str) -> tuple[int, float, int, str]:
+    """
+    Quality-First Ranking:
+    Tier 3: Pro / Flagship (highest reasoning depth & macro synthesis)
+    Tier 2: Standard Flash (highest version first, strong quality & fast)
+    Tier 1: Flash-Lite (blocked by default unless ALLOW_LITE_FALLBACK=true)
+    """
     nl = name.lower()
     excluded = (
         "embedding",
@@ -777,6 +789,7 @@ def rank_gemini_model_name(name: str) -> tuple[int, float, int, str]:
         "1.0",
         "1.5",
         "2.0",
+        "2.5",
     )
     if not nl.startswith("gemini-") or any(ex in nl for ex in excluded):
         return (-1, -1.0, -1, name)
@@ -787,19 +800,27 @@ def rank_gemini_model_name(name: str) -> tuple[int, float, int, str]:
     if "flash-lite" in nl or "lite" in nl:
         tier = 1
     elif "flash" in nl:
-        tier = 3
-    else:
         tier = 2
+    else:
+        # Pro / Flagship / Ultra / Gemini 4 core models get top priority
+        tier = 3
 
-    stability = 0 if ("exp" in nl or "preview" in nl or "thinking" in nl) else 1
+    stability = 0 if ("exp" in nl or "preview" in nl) else 1
     return (tier, ver, stability, name)
 
 
 def discover_gemini_models(api_key: str) -> list[str]:
-    candidates: list[str] = []
+    """
+    Discover live models from /v1beta/models and order strictly by intelligence:
+    1) Explicit GEMINI_MODEL env pin (if set)
+    2) Top Pro / Flagship models (highest version first)
+    3) Top Standard Flash models (highest version first)
+    4) Flash-Lite ONLY if ALLOW_LITE_FALLBACK=true
+    """
     env_model = os.getenv("GEMINI_MODEL", "").strip()
-    if env_model:
-        candidates.append(env_model)
+    if env_model and os.getenv("LOCK_GEMINI_MODEL", "").strip().lower() in ("1", "true", "yes"):
+        print(f"[GEMINI] 모델 고정 모드(LOCK_GEMINI_MODEL=true): {[env_model]}")
+        return [env_model]
 
     live_models: list[str] = []
     try:
@@ -814,23 +835,29 @@ def discover_gemini_models(api_key: str) -> list[str]:
                 if rank_gemini_model_name(short)[0] >= 0:
                     live_models.append(short)
             live_models.sort(key=rank_gemini_model_name, reverse=True)
-            print(f"[GEMINI] 사용 가능 모델 탐색 완료 (상위 8개): {live_models[:8]}")
+            print(f"[GEMINI] 사용 가능 모델 탐색 완료 (최고성능 순 상위 10개): {live_models[:10]}")
     except Exception as exc:
         print(f"[WARN] Gemini 모델 목록 조회 예외: {exc}")
 
     ordered: list[str] = []
-    for m in candidates:
-        if m and m not in ordered:
-            ordered.append(m)
+    if env_model:
+        ordered.append(env_model)
 
-    flashes = [m for m in live_models if rank_gemini_model_name(m)[0] == 3][:4]
-    pros = [m for m in live_models if rank_gemini_model_name(m)[0] == 2][:2]
-    lites = [m for m in live_models if rank_gemini_model_name(m)[0] == 1][:2]
-    for m in flashes + pros + lites + DEFAULT_GEMINI_CANDIDATES:
-        if m and m not in ordered:
-            ordered.append(m)
+    pros = [m for m in live_models if rank_gemini_model_name(m)[0] == 3][:4]
+    flashes = [m for m in live_models if rank_gemini_model_name(m)[0] == 2][:4]
+    lites = [m for m in live_models if rank_gemini_model_name(m)[0] == 1][:2] if ALLOW_LITE_FALLBACK else []
 
-    return ordered[:10]
+    pool = pros + flashes + DEFAULT_GEMINI_CANDIDATES + lites
+    for m in pool:
+        if not m or m in ordered:
+            continue
+        if not ALLOW_LITE_FALLBACK and ("lite" in m.lower()):
+            continue
+        ordered.append(m)
+
+    final_list = ordered[:8]
+    print(f"[GEMINI] 최종 실행 후보 (ALLOW_LITE_FALLBACK={ALLOW_LITE_FALLBACK}): {final_list}")
+    return final_list
 
 
 def parse_json_response(raw_text: str) -> dict[str, Any]:
@@ -847,7 +874,41 @@ def parse_json_response(raw_text: str) -> dict[str, Any]:
         raise
 
 
+def parse_retry_delay_sec(resp_text: str, attempt: int) -> tuple[bool, int]:
+    """
+    Inspect 429 error payload:
+    - Returns (is_hard_daily_or_zero_quota, wait_seconds)
+    - If daily quota is exhausted or model has limit: 0 on free tier, skip immediately to next top model.
+    - If transient per-minute RPM/TPM limit, wait long enough (25s~65s) and retry the SAME best model!
+    """
+    tl = (resp_text or "").lower()
+    hard_markers = (
+        "limit: 0",
+        "limit:0",
+        "perday",
+        "per_day",
+        "requestsperday",
+        "tokensperday",
+        "daily",
+        "billing",
+    )
+    if any(mk in tl for mk in hard_markers):
+        return True, 0
+
+    m = re.search(r'retry(?:\s+in|delay["\x27]?\s*[:=]\s*["\x27]?)\s*(\d+(?:\.\d+)?)\s*s', tl)
+    if m:
+        sec = int(float(m.group(1))) + 3
+        return False, max(15, min(sec, 70))
+
+    default_waits = [25, 50, 65]
+    return False, default_waits[min(attempt, len(default_waits) - 1)]
+
+
 def call_gemini(prompt: str, api_key: str, model_candidates: list[str]) -> tuple[dict[str, Any], str]:
+    """
+    Call Gemini with generous timeout (150s) and smart 429 retry so top-tier Pro/Flash models
+    are never prematurely downgraded to lite models due to transient RPM/TPM limits.
+    """
     errors: list[str] = []
     for model in model_candidates:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
@@ -858,9 +919,12 @@ def call_gemini(prompt: str, api_key: str, model_candidates: list[str]) -> tuple
                 "responseMimeType": "application/json",
             },
         }
-        for attempt in range(2):
+        max_attempts = 3
+        for attempt in range(max_attempts):
             try:
-                resp = SESSION.post(url, json=payload, timeout=60)
+                t0 = time.time()
+                resp = SESSION.post(url, json=payload, timeout=150)
+                elapsed = time.time() - t0
                 if resp.status_code == 200:
                     data = resp.json()
                     cands = data.get("candidates") or []
@@ -869,29 +933,40 @@ def call_gemini(prompt: str, api_key: str, model_candidates: list[str]) -> tuple
                     parts = cands[0].get("content", {}).get("parts", [])
                     raw_text = "".join(p.get("text", "") for p in parts)
                     parsed = parse_json_response(raw_text)
+                    print(f"[GEMINI] {model} 응답 성공 ({elapsed:.1f}s)")
                     return parsed, model
                 if resp.status_code == 429:
-                    wait_sec = 3 * (attempt + 1)
-                    print(f"[GEMINI] {model} HTTP 429, retry in {wait_sec}s...")
-                    time.sleep(wait_sec)
-                    if attempt == 1:
-                        errors.append(f"{model}:429")
-                    continue
+                    is_hard, wait_sec = parse_retry_delay_sec(resp.text, attempt)
+                    short_msg = re.sub(r"\s+", " ", resp.text)[:160]
+                    if is_hard:
+                        print(f"[GEMINI] {model} 일일한도/무료티어 미지원(429) -> 다음 상위 모델로 이동: {short_msg}")
+                        errors.append(f"{model}:429_hard")
+                        break
+                    if attempt < max_attempts - 1:
+                        print(f"[GEMINI] {model} 분당 한도(429) -> {wait_sec}s 대기 후 동일 최고 모델 재시도 ({attempt+1}/{max_attempts-1})")
+                        time.sleep(wait_sec)
+                        continue
+                    errors.append(f"{model}:429_rpm")
+                    break
                 if resp.status_code in (500, 502, 503, 504):
-                    time.sleep(3)
-                    if attempt == 1:
-                        errors.append(f"{model}:{resp.status_code}")
-                    continue
-                short_msg = re.sub(r"\s+", " ", resp.text)[:140]
+                    if attempt < max_attempts - 1:
+                        wait_sec = 8 * (attempt + 1)
+                        print(f"[GEMINI] {model} HTTP {resp.status_code}, {wait_sec}s 후 재시도...")
+                        time.sleep(wait_sec)
+                        continue
+                    errors.append(f"{model}:{resp.status_code}")
+                    break
+                short_msg = re.sub(r"\s+", " ", resp.text)[:150]
                 print(f"[GEMINI] {model} skip HTTP {resp.status_code}: {short_msg}")
                 errors.append(f"{model}:{resp.status_code}")
                 break
             except Exception as exc:
-                print(f"[GEMINI] {model} attempt {attempt+1} error: {str(exc)[:140]}")
-                if attempt == 1:
-                    errors.append(f"{model}:{type(exc).__name__}")
-                time.sleep(2)
-    raise RuntimeError(f"All Gemini models failed ({', '.join(errors)})")
+                print(f"[GEMINI] {model} attempt {attempt+1} error: {str(exc)[:150]}")
+                if attempt < max_attempts - 1:
+                    time.sleep(6)
+                    continue
+                errors.append(f"{model}:{type(exc).__name__}")
+    raise RuntimeError(f"All Gemini top models failed ({', '.join(errors)})")
 
 
 # ---------------------------------------------------------------------------
@@ -1632,7 +1707,7 @@ def main() -> None:
     news_cache: dict[int, list[dict[str, str]]] = {}
     failures: list[str] = []
 
-    for period in targets:
+    for idx_p, period in enumerate(targets):
         try:
             period_key = get_period_key(period, now_kst)
             lookback = PERIOD_SECTION_BLUEPRINTS[period]["lookback_days"]
@@ -1694,6 +1769,10 @@ def main() -> None:
             ]
             archive["reports"] = [entry] + existing_reports
             save_archive(archive)
+
+            if idx_p < len(targets) - 1 and INTER_REPORT_COOLDOWN_SEC > 0:
+                print(f"[PACING] 다음 주기({targets[idx_p+1]}) 생성 전 {INTER_REPORT_COOLDOWN_SEC}초 쿨다운 (TPM 429 방지)...")
+                time.sleep(INTER_REPORT_COOLDOWN_SEC)
 
         except Exception as exc:
             msg = f"{period} 실패: {exc}"
