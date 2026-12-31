@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Institutional 5-Period Macro Research Center Engine (v3.1)
-- Auto-discovers live Gemini models via /v1beta/models (Gemini 3.8/3.6/4 compatible, no deprecated 2.0/2.5 404s)
-- Recursively locates 6+1 modular playbooks (playbooks/, repo root, nested dirs, or playbooks*.zip fallback)
+Institutional 5-Period Macro Research Center Engine (v3.2)
+- Pure Macroeconomic & Cross-Asset Causal Research Focus (no personal portfolio commentary)
+- Hierarchical Notion Typography: Heading 2 -> Lead Narrative Paragraph -> Heading 3 Subsections -> Indented Nested Bullets
+- Auto-discovers live Gemini models via /v1beta/models (Gemini 3.8/3.7/3.6/4 compatible)
+- Recursively locates 6+1 modular playbooks (playbooks/, repo root, nested dirs, or playbooks*.zip)
+  and strips personal-account sections at runtime so reports stay 100% macro-focused
 - Dynamic period-based + event-override playbook routing
-- Collects live quantitative snapshots from macro-dashboard JSON/HTML artifacts (48KB budget, clean KPI/sector parsing)
-- Collects strictly whitelisted Tier-1 official central bank RSS & global/KR financial news
-- Generates deep, non-repetitive reports for Daily / Weekly / Monthly / Quarterly / Yearly
-- Upserts structured properties & rich blocks into a single Notion Database + local archive JSON
+- Strictly whitelisted Tier-1 official central bank RSS & global/KR financial news
+- Upserts structured properties & rich hierarchical blocks into a single Notion Database + archive JSON
 """
 
 from __future__ import annotations
@@ -37,7 +38,6 @@ ARCHIVE_PATH = ROOT / "docs/data/macro_reports_archive.json"
 NOTION_API_BASE = "https://api.notion.com/v1"
 NOTION_VERSION = "2022-06-28"
 
-# Priority fallback order (will be merged with live /v1beta/models discovery)
 DEFAULT_GEMINI_CANDIDATES = [
     "gemini-3.8-flash",
     "gemini-3.7-flash",
@@ -58,7 +58,7 @@ PLAYBOOK_FILES = {
     "03": ("03_risk_premia_and_regimes.md", "03 4사분면·방패"),
     "04": ("04_intermarket_and_sectors.md", "04 인터마켓·섹터"),
     "05": ("05_credit_and_big_debt_cycles.md", "05 신용·부채사이클"),
-    "06": ("06_volatility_vrp_and_throttle.md", "06 변동성·스로틀"),
+    "06": ("06_volatility_vrp_and_throttle.md", "06 변동성·VRP"),
 }
 
 PERIOD_BASE_MODULES = {
@@ -170,7 +170,6 @@ def extract_notion_uuid(raw: str) -> str:
 
 
 def compact_json_obj(obj: Any, max_list: int = 10, max_str: int = 450, depth: int = 0) -> Any:
-    """Compact large dashboard JSON payloads while preserving recent tail values & multi-horizon anchors."""
     if depth > 6:
         return "..."
     if isinstance(obj, dict):
@@ -207,7 +206,6 @@ def compact_json_obj(obj: Any, max_list: int = 10, max_str: int = 450, depth: in
 
 
 def sanitize_text(text: str) -> str:
-    """Remove prompt artifacts, raw snake_case variable tags, and awkward Korean phrasing."""
     if not text:
         return ""
     s = str(text)
@@ -225,6 +223,30 @@ def sanitize_text(text: str) -> str:
         s = s.replace(old, new)
     s = re.sub(r"[ \t]{2,}", " ", s)
     return s.strip()
+
+
+def strip_personal_portfolio_sections(md_text: str) -> str:
+    """
+    Strip personal portfolio governance / satellite throttle sections from playbook markdown
+    at runtime so reports stay 100% pure macroeconomic & cross-asset causal research.
+    """
+    # Remove specific H2 sections tied to personal account rules
+    patterns = [
+        r"(?ms)^##\s*2\.\s*포트폴리오 거버넌스 헌법.*?(?=^##\s|\Z)",
+        r"(?ms)^##\s*4\.\s*위성 개별주 리스크 스로틀 엔진.*?(?=^##\s|\Z)",
+    ]
+    cleaned = md_text
+    for pat in patterns:
+        cleaned = re.sub(pat, "", cleaned)
+
+    # Remove inline callouts mentioning personal core/satellite strategies
+    cleaned = re.sub(
+        r"(?m)^> \*\*코어 포트폴리오\(TAA.*$",
+        "",
+        cleaned,
+    )
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned.strip()
 
 
 # ---------------------------------------------------------------------------
@@ -303,7 +325,6 @@ def deep_find_metric(
     min_val: float | None = None,
     max_val: float | None = None,
 ) -> float | None:
-    """Find latest numeric KPI/tail value for matching keys while ignoring thresholds/configs."""
     skip_keys = {"threshold", "thresholds", "limits", "levels", "ticks", "min", "max", "version", "days"}
 
     def _valid(x: Any) -> float | None:
@@ -353,7 +374,6 @@ def deep_find_metric(
 
 
 def extract_stress_signals(snapshot: dict[str, Any]) -> dict[str, Any]:
-    """Extract quantitative triggers for Event-Override Playbook Routing."""
     signals: dict[str, Any] = {
         "hy_oas": None,
         "sofr_iorb_bp": None,
@@ -371,7 +391,6 @@ def extract_stress_signals(snapshot: dict[str, Any]) -> dict[str, Any]:
     kr_html = snapshot["html"].get("kr_volatility", {})
     sec_html = snapshot["html"].get("sector_rs", {})
 
-    # Exclude visible_text from deep_find_metric so footnotes/legends never pollute numbers
     vol_js = {k: v for k, v in vol_html.items() if k.startswith("js_")}
     kr_js = {k: v for k, v in kr_html.items() if k.startswith("js_")}
 
@@ -383,7 +402,6 @@ def extract_stress_signals(snapshot: dict[str, Any]) -> dict[str, Any]:
     signals["vkospi"] = deep_find_metric(kr_js, ["vkospi"], 5.0, 120.0)
     signals["kr_vrp"] = deep_find_metric(kr_js, ["kr_vrp", "vrp"], -60.0, 60.0)
 
-    # Check next_session_brief visible text for verified summary values if js extraction missed them
     brief_txt = snapshot["html"].get("next_session_brief", {}).get("visible_text", "")
     if signals["vkospi"] is None:
         m = re.search(r"VKOSPI[^0-9]{0,20}(\d{2}(?:\.\d+)?)", brief_txt, re.I)
@@ -394,7 +412,6 @@ def extract_stress_signals(snapshot: dict[str, Any]) -> dict[str, Any]:
         if m:
             signals["ivts"] = float(m.group(1))
 
-    # Murphy Top Alarm: XLE (Energy) & XLP (Consumer Staples) both in 3M/6M TOP 3
     sec_txt = json.dumps(sec_html, ensure_ascii=False)
     m_top = re.search(r"(?:강세\s*TOP\s*3|top3|top_3)(.{0,260})", sec_txt, re.I | re.S)
     if m_top:
@@ -407,28 +424,18 @@ def extract_stress_signals(snapshot: dict[str, Any]) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# 3. 6+1 Modular Playbook Dynamic Router (Recursive + ZIP Auto-Discovery)
+# 3. 6+1 Modular Playbook Dynamic Router
 # ---------------------------------------------------------------------------
 def build_playbook_file_index() -> dict[str, tuple[str, str]]:
-    """
-    Locate playbook markdown files regardless of where they were uploaded:
-    - playbooks/<fname>
-    - repo root/<fname>
-    - nested folder e.g. playbooks_v2/playbooks/<fname>
-    - or directly inside an unextracted playbooks*.zip file!
-    Returns dict[fname -> (source_desc, text_content)]
-    """
     index: dict[str, tuple[str, str]] = {}
     wanted = {fname for fname, _ in PLAYBOOK_FILES.values()}
 
-    # 1) Direct expected path & repo root
     for fname in wanted:
         for cand in (PLAYBOOKS_DIR / fname, ROOT / fname):
             if cand.exists() and cand.is_file():
                 index[fname] = (str(cand), cand.read_text(encoding="utf-8", errors="ignore").strip())
                 break
 
-    # 2) Recursive search anywhere in repo for any still-missing files
     missing = wanted - set(index.keys())
     if missing:
         for p in ROOT.rglob("*.md"):
@@ -438,7 +445,6 @@ def build_playbook_file_index() -> dict[str, tuple[str, str]]:
                 index[p.name] = (str(p), p.read_text(encoding="utf-8", errors="ignore").strip())
         missing = wanted - set(index.keys())
 
-    # 3) Fallback: read straight from playbooks*.zip if uploaded without unzipping
     if missing:
         for zpath in sorted(ROOT.rglob("playbooks*.zip")):
             try:
@@ -456,8 +462,7 @@ def build_playbook_file_index() -> dict[str, tuple[str, str]]:
         sample_src = next(iter(index.values()))[0]
         print(f"[PLAYBOOK-INDEX] {len(index)}/{len(wanted)}개 모듈 발견 (예: {sample_src})")
     else:
-        top_entries = sorted(p.name for p in ROOT.iterdir() if not p.name.startswith("."))[:30]
-        print(f"[WARN] 플레이북 .md 파일을 찾지 못함! 루트 목록={top_entries}")
+        print("[WARN] 플레이북 .md 파일을 찾지 못함")
     return index
 
 
@@ -504,15 +509,15 @@ def load_routed_playbooks(
     for key in selected:
         fname, label = PLAYBOOK_FILES[key]
         if fname in playbook_index:
-            _, txt = playbook_index[fname]
+            _, raw_txt = playbook_index[fname]
+            txt = strip_personal_portfolio_sections(raw_txt)
             chunks.append(f"=== PLAYBOOK MODULE [{label}] ({fname}) ===\n{txt}")
             if key != "00":
                 module_labels.append(label)
-        else:
-            print(f"[WARN] Playbook module missing: {fname}")
 
     if not chunks and (ROOT / "macro_theory_playbook.md").exists():
-        chunks.append((ROOT / "macro_theory_playbook.md").read_text(encoding="utf-8").strip())
+        raw_txt = (ROOT / "macro_theory_playbook.md").read_text(encoding="utf-8").strip()
+        chunks.append(strip_personal_portfolio_sections(raw_txt))
         module_labels.append("01 지표·서프라이즈")
 
     combined = "\n\n".join(chunks)
@@ -521,7 +526,7 @@ def load_routed_playbooks(
 
 
 # ---------------------------------------------------------------------------
-# 4. Tier-1 Authoritative News Collector (Official RSS + Whitelist Filter)
+# 4. Tier-1 Authoritative News Collector
 # ---------------------------------------------------------------------------
 def parse_rss_date(raw_date: str) -> str:
     if not raw_date:
@@ -701,7 +706,7 @@ def get_previous_report_memory(archive: dict[str, Any], period: str, current_key
             return (
                 f"[직전 {period} 리포트 ({r.get('period_key', '')})]\n"
                 f"- 제목: {r.get('title', '')}\n"
-                f"- 판정: 4사분면={r.get('quadrant', '')} | 위성 스로틀={r.get('throttle', '')}\n"
+                f"- 판정: 4사분면={r.get('quadrant', '')} | 거시 가드레일={r.get('guardrail', '')}\n"
                 f"- 핵심 요약: {r.get('summary', '')}\n"
                 "※ 위 직전 리포트에서 이미 설명한 배경·기조는 1줄('기존 기조 유지')로 압축하고, "
                 "직전 발행 이후 새로 변한 수치(Δ)와 신규 촉매만 집중 분석하라."
@@ -750,14 +755,9 @@ def determine_target_periods(now_kst: datetime, archive: dict[str, Any]) -> list
 
 
 # ---------------------------------------------------------------------------
-# 6. Dynamic Gemini Model Discovery & Resilient Caller (No Deprecated 404s)
+# 6. Dynamic Gemini Model Discovery & Caller
 # ---------------------------------------------------------------------------
 def rank_gemini_model_name(name: str) -> tuple[int, float, int, str]:
-    """
-    Higher tuple = higher priority.
-    Prefers standard Flash (fast, strong, generous free quota) -> Pro -> Flash-Lite,
-    ordered by highest version number first, excluding image/audio/tts/embedding/vision/live models.
-    """
     nl = name.lower()
     excluded = (
         "embedding",
@@ -781,11 +781,9 @@ def rank_gemini_model_name(name: str) -> tuple[int, float, int, str]:
     if not nl.startswith("gemini-") or any(ex in nl for ex in excluded):
         return (-1, -1.0, -1, name)
 
-    # Extract version number e.g. gemini-3.8-flash -> 3.8, gemini-4-hydrogen -> 4.0
     m = re.search(r"gemini-(\d+(?:\.\d+)?)", nl)
     ver = float(m.group(1)) if m else 0.0
 
-    # Tier preference: standard flash (3) > pro/hydrogen (2) > flash-lite (1)
     if "flash-lite" in nl or "lite" in nl:
         tier = 1
     elif "flash" in nl:
@@ -793,13 +791,11 @@ def rank_gemini_model_name(name: str) -> tuple[int, float, int, str]:
     else:
         tier = 2
 
-    # Prefer GA/stable over exp/preview slightly within same version
     stability = 0 if ("exp" in nl or "preview" in nl or "thinking" in nl) else 1
     return (tier, ver, stability, name)
 
 
 def discover_gemini_models(api_key: str) -> list[str]:
-    """Query /v1beta/models once to build an always-up-to-date priority list of live models."""
     candidates: list[str] = []
     env_model = os.getenv("GEMINI_MODEL", "").strip()
     if env_model:
@@ -815,23 +811,18 @@ def discover_gemini_models(api_key: str) -> list[str]:
                 if "generateContent" not in methods:
                     continue
                 short = m.get("name", "").replace("models/", "").strip()
-                score = rank_gemini_model_name(short)
-                if score[0] >= 0:
+                if rank_gemini_model_name(short)[0] >= 0:
                     live_models.append(short)
             live_models.sort(key=rank_gemini_model_name, reverse=True)
             print(f"[GEMINI] 사용 가능 모델 탐색 완료 (상위 8개): {live_models[:8]}")
-        else:
-            print(f"[WARN] Gemini 모델 목록 조회 실패 HTTP {resp.status_code}: {resp.text[:160]}")
     except Exception as exc:
         print(f"[WARN] Gemini 모델 목록 조회 예외: {exc}")
 
-    # Combine: env_model -> live discovered (ensure standard flash + pro + lite coverage) -> static defaults
     ordered: list[str] = []
     for m in candidates:
         if m and m not in ordered:
             ordered.append(m)
 
-    # Pick top 4 flash, top 2 pro, top 2 lite from live discovery so flash-lite fallback is never truncated
     flashes = [m for m in live_models if rank_gemini_model_name(m)[0] == 3][:4]
     pros = [m for m in live_models if rank_gemini_model_name(m)[0] == 2][:2]
     lites = [m for m in live_models if rank_gemini_model_name(m)[0] == 1][:2]
@@ -869,7 +860,7 @@ def call_gemini(prompt: str, api_key: str, model_candidates: list[str]) -> tuple
         }
         for attempt in range(2):
             try:
-                resp = SESSION.post(url, json=payload, timeout=55)
+                resp = SESSION.post(url, json=payload, timeout=60)
                 if resp.status_code == 200:
                     data = resp.json()
                     cands = data.get("candidates") or []
@@ -881,7 +872,7 @@ def call_gemini(prompt: str, api_key: str, model_candidates: list[str]) -> tuple
                     return parsed, model
                 if resp.status_code == 429:
                     wait_sec = 3 * (attempt + 1)
-                    print(f"[GEMINI] {model} HTTP 429 (quota/rate), retry in {wait_sec}s...")
+                    print(f"[GEMINI] {model} HTTP 429, retry in {wait_sec}s...")
                     time.sleep(wait_sec)
                     if attempt == 1:
                         errors.append(f"{model}:429")
@@ -891,7 +882,6 @@ def call_gemini(prompt: str, api_key: str, model_candidates: list[str]) -> tuple
                     if attempt == 1:
                         errors.append(f"{model}:{resp.status_code}")
                     continue
-                # 400/404 -> log & move to next model immediately
                 short_msg = re.sub(r"\s+", " ", resp.text)[:140]
                 print(f"[GEMINI] {model} skip HTTP {resp.status_code}: {short_msg}")
                 errors.append(f"{model}:{resp.status_code}")
@@ -905,62 +895,62 @@ def call_gemini(prompt: str, api_key: str, model_candidates: list[str]) -> tuple
 
 
 # ---------------------------------------------------------------------------
-# 7. Period-Specific Institutional Prompts
+# 7. Pure Macro 5-Period Blueprints & Hierarchical Structured Prompt
 # ---------------------------------------------------------------------------
 PERIOD_SECTION_BLUEPRINTS = {
     "Daily": {
         "lookback_days": 4,
-        "role": "기관 매크로 데스크 데일리 브리프 (지난 24시간 1D 변화 Δ · 신규 촉매 · 자금배관 · 위성 스로틀)",
+        "role": "글로벌 매크로 리서치 데일리 브리프 (지난 24시간 1D 변화 Δ · 변동 원인 · 자금배관 · 교차자산 전이)",
         "sections": [
-            "1. 어제 대비 달라진 점 (1D Δ 핵심 3대 변화 & 당일 Tier-1 촉매)",
-            "2. 거시·연준 배관·금리 (11대 지표 서프라이즈 · TIPS+BEI 분해 · SOFR−IORB/순유동성 · 커브 20D 추세 vs 1D 변동)",
-            "3. 환율·원자재·섹터 전이 (DXY·USD/KRW 환노출 영향 · 구리/금·WTI 노이즈 필터 · 3M/6M 섹터 TOP3/BOTTOM3)",
-            "4. 변동성·파생 수급 & 위성 리스크 스로틀 (VIX/IVTS/VRP · VKOSPI 한국 고유 스트레스 · 코어 격리 vs 위성 100/50/0%)",
-            "5. 다음 거래일 체크포인트 · 양방향 시나리오 & 반증 조건",
+            "1. 어제 대비 핵심 변화와 당일 촉매 (1D Δ & Why Did It Move?)",
+            "2. 거시 지표 서프라이즈 · 금리 분해(TIPS+BEI) 및 연준 자금배관(SOFR−IORB·순유동성)",
+            "3. 수익률 곡선(20D 추세 vs 1D 변동) · 외환(DXY·USD/KRW) 및 원자재 전이 경로",
+            "4. 변동성 구조(VIX·IVTS·VRP · VKOSPI 한국 고유 스트레스)와 섹터 로테이션",
+            "5. 다음 거래일 핵심 지표·이벤트 및 양방향 시장 시나리오",
         ],
     },
     "Weekly": {
         "lookback_days": 9,
-        "role": "기관 매크로 데스크 위클리 리뷰 & 차주 프리뷰 (5거래일 결산 · 교차자산/섹터 승패 · 차주 핵심 일정 양방향 시나리오)",
+        "role": "글로벌 매크로 리서치 위클리 리뷰 & 차주 프리뷰 (5거래일 인과 결산 · 교차자산/섹터 승패 · 차주 핵심 지표 시나리오)",
         "sections": [
-            "1. 주간 핵심 스토리 & 5거래일 자산군 성적표 (채권·주식·달러·원자재·한국장)",
-            "2. 인터마켓 & 11개 섹터 로테이션 판독 (Murphy 5단계 · XLY/XLP · RSP/SPY 시장 폭 · 천장 경보 점검)",
-            "3. 주간 거시 서프라이즈 · 연준 금리 경로(FedWatch) & 변동성/파생(COT·IVTS·VRP)",
-            "4. 차주 핵심 거시·파생 일정 및 양방향 시나리오 (상회 Hot vs 하회 Cold 시 금리·주식·달러 반응)",
-            "5. 주간 포트폴리오 거버넌스 (코어 격리 유지 · 위성 스로틀 및 반증 조건)",
+            "1. 주간 핵심 매크로 스토리 & 5거래일 글로벌·한국 자산군 성적표",
+            "2. 주간 거시 지표 서프라이즈와 연준 금리 경로(FedWatch) 재평가 원인",
+            "3. 인터마켓 링크(채권·주식·달러·원자재)와 11개 섹터 로테이션 심층 판독",
+            "4. 주간 변동성·파생 수급(IVTS·VRP·VKOSPI·COT) 및 자금시장 배관 점검",
+            "5. 차주 핵심 거시·파생 일정 및 상회(Hot) vs 하회(Cold) 양방향 시나리오",
         ],
     },
     "Monthly": {
         "lookback_days": 30,
-        "role": "기관 매크로 데스크 먼슬리 전략 리포트 (20D 4사분면 궤적 · SPY-TLT 채권방패 · 신용 캘리브레이션 · 코어 월말 리밸런싱 해설)",
+        "role": "글로벌 매크로 리서치 먼슬리 리포트 (20D 4사분면 궤적 · 채권 방패 · 신용 사이클 · 인터마켓 전환 원인)",
         "sections": [
-            "1. 월간 거시 4사분면 궤적 & 레짐 판정 (Growth × Inflation 20D 이동 경로 · Ilmanen 프레임)",
-            "2. 채권 방패(SPY–TLT 60D 상관) · 수익률 곡선(ACM 텀 프리미엄) · 연준 배관 종합",
-            "3. 신용 사이클 & 시장 온도계 (Howard Marks 체크리스트 · HY OAS 분해 · NFCI · 공격성 vs 방어성 캘리브레이션)",
-            "4. 인터마켓 · 글로벌/한국 전이 & 3개월 섹터 리더십 전환 여부",
-            "5. 월말 코어 리밸런싱(TAA/Macro/CTA) 정합성 해설 · 위성 스로틀 & 월간 반증 조건",
+            "1. 월간 거시 4사분면(성장×물가) 20D 궤적과 레짐 이동의 근본 원인",
+            "2. 주식–채권 상관관계(채권 방패) · 수익률 곡선(텀 프리미엄) 및 연준 유동성 배관",
+            "3. 신용 사이클 & 시장 온도계 (HY OAS 구조 분해 · NFCI · 하워드 막스 심리 진자)",
+            "4. 인터마켓 전이 · 달러/원화 탈동조화 및 3개월 섹터 리더십 변화",
+            "5. 향후 1개월 핵심 매크로 변곡점 및 3대 리스크 시나리오",
         ],
     },
     "Quarterly": {
         "lookback_days": 30,
-        "role": "기관 매크로 데스크 분기 전략 리포트 (60D 레짐 전환 평가 · 기대수익률 빌딩블록 · 통화정책/R* · 차분기 Top 3 리스크)",
+        "role": "글로벌 매크로 리서치 분기 전략 리포트 (60D 레짐 전환 · 통화정책/R* · 기대수익률 빌딩블록 · 차분기 꼬리 위험)",
         "sections": [
-            "1. 분기 거시 레짐 결산 & 구조적 상관관계 변화 (Old Normal vs New Normal · 60D 궤적)",
-            "2. 통화정책 시퀀싱 · 중립금리(R*) · 연준 대차대조표(QE/QT Stock View) 심층 평가",
-            "3. 자산군 기대수익률 3대 빌딩블록 (Carry + 현금흐름 성장 + 밸류에이션) & 신용 OAS 누수 점검",
-            "4. 장기 부채 사이클(Dalio) & 신용 창구(Marks) 분기 좌표 점검",
-            "5. 차분기 핵심 꼬리 위험(Tail Risks) Top 3 · 포트폴리오 방어력 점검 & 분기 반증 조건",
+            "1. 분기 거시 레짐 결산 및 구조적 상관관계 변화 (Old Normal vs New Normal)",
+            "2. 통화정책 시퀀싱 · 중립금리(R*) 및 연준 대차대조표(QE/QT Stock View) 심층 평가",
+            "3. 자산군 기대수익률 3대 빌딩블록 (Carry · 현금흐름 성장 · 밸류에이션) 및 신용 OAS 분해",
+            "4. 장기 부채 사이클(Dalio) · 신용 창구(Marks) 및 글로벌·한국 거시 취약성 진단",
+            "5. 차분기 핵심 거시 꼬리 위험(Tail Risks) Top 3 및 자산군 파급 경로",
         ],
     },
     "Yearly": {
         "lookback_days": 30,
-        "role": "기관 매크로 데스크 연간 총결산 & 내년 전망 (장기 부채 대사이클 좌표 · 저기대수익률 환경 대응 · 내년 3대 시나리오)",
+        "role": "글로벌 매크로 리서치 연간 총결산 & 내년 전망 (장기 부채 대사이클 · 기대수익률 구조 · 내년 3대 시나리오)",
         "sections": [
-            "1. 연간 거시 결산: 성장·물가·통화·자산군 대차대조표",
-            "2. 레이 달리오 장기 부채 대사이클 7단계 좌표 & MP1/MP2/MP3 정책 조합 평가 (명목성장 vs 명목금리)",
-            "3. 안티 일마넨 장기 기대수익률(3D 큐브) 및 60/40 vs 리스크패리티/CTA 구조적 우위 점검",
-            "4. 하워드 막스 마켓 사이클 대좌표 & 내년 3대 시나리오(Base / Bull / Bear 확률 및 자산 반응)",
-            "5. 내년 코어·위성 포트폴리오 구조 원칙 & 연간 핵심 반증 조건",
+            "1. 연간 거시경제 결산: 성장 · 물가 · 통화 · 유동성 · 자산군 대차대조표",
+            "2. 장기 부채 대사이클 7단계 좌표 및 MP1/MP2/MP3 정책 조합 분석 (명목성장 vs 명목금리)",
+            "3. 장기 기대수익률(3D 큐브 · 빌딩블록) 및 주식–채권 상관 레짐의 구조적 평가",
+            "4. 마켓 사이클 대좌표(신용·심리 진자) 및 내년 3대 거시 시나리오 (Base / Bull / Bear)",
+            "5. 내년 글로벌·한국 경제를 좌우할 3대 구조적 변수 (재정·인플레·생산성 및 환율 전이)",
         ],
     },
 }
@@ -987,7 +977,18 @@ def build_prompt(
 
     sections_spec = "\n".join(f"  - {s}" for s in bp["sections"])
 
-    return f"""당신은 월가 탑티어 글로벌 매크로 헤지펀드의 시니어 전략가이자, 투자자의 개인 퀀트 포트폴리오(코어: TAA v2.2 + Macro v1.1 + DBMF/CTA / 위성: SEC Innovation · Bottleneck · KR SmallMid VQI)를 총괄하는 리서치 헤드다.
+    return f"""당신은 글로벌 탑티어 거시경제 리서치 기관(Bridgewater · JPMorgan Global Research급)의 수석 매크로 이코노미스트 겸 전략가다.
+당신의 임무는 정량 매크로 대시보드 수치, 9권의 거시·통화·금융이론 플레이북, 그리고 공신력 있는 Tier-1 뉴스를 결합해 **순수 거시경제·금융시장의 원인(Why)과 전이 메커니즘(How)**을 깊이 있게 해부하는 기관급 리포트를 작성하는 것이다.
+
+[최우선 작성 원칙 — 반드시 준수]
+1. **개인 포트폴리오 언급 전면 금지:** 특정 개인의 계좌, 코어/위성 포트폴리오, 특정 ETF/전략명(TAA, Macro v1.1, DBMF, SEC Innovation, Bottleneck, KR SmallMid VQI, 한투 ISA, 토스 직투, 위성 스로틀 100/50/0% 등)에 대한 매매 가이드나 비중 조언을 본문·제목·요약·반증 조건에 **절대 쓰지 마라.** 오직 **거시경제 현상의 원인, 통화·재정·유동성 배관의 작동 원리, 자산군(채권·주식·신용·외환·원자재·변동성)과 한국/글로벌 시장으로의 파급 메커니즘** 설명에 100% 집중하라.
+2. **계층적 가독성 설계 (평면적 불릿 나열 금지):**
+   - 각 대섹션(`sections`)은 먼저 **`lead` (도입 서사 문단 2~3문장)**으로 핵심 진단과 인과를 자연스러운 줄글로 풀어낸 뒤,
+   - 그 아래를 2~3개의 명확한 소주제 **`subsections` (`subheading` + `items`)**로 구조화하라.
+   - `subheading` 자체가 노션의 소제목(`Heading 3`)으로 렌더링되므로, **`items` 안에 콜론(`:`)으로 끝나는 빈 제목 불릿을 중복해서 넣지 마라.**
+   - `items`의 각 항목은 `text` (핵심 서술)와 필요시 선택적 `sub_items` (실제 들여쓰기 하위 불릿 배열, 예: 시나리오의 전제/자산 반응)로 깔끔하게 계층을 분리하라.
+3. **수치 정확성 & 이론 근거:** 대시보드에 없는 숫자를 날조하지 말고, 결측 폴백 값은 `(직전 확정치)`로 표기하라. 단순 수치 나열 대신 **왜(Why) 이 숫자가 나왔고 어떤 경제학적·금융공학적 경로(Baumohl, Wang, Bernanke, Ilmanen, Murphy, Marks, Dalio, Sinclair)로 파급되는지**를 논리적으로 설명하라.
+4. **데이터 위생 & 금지 표현:** Level(잔고)과 Flow(변화)를 구분하고, 20D 추세 라벨과 1D 변동을 분리 서술하며, 상투어·내부 변수명·프롬프트 메타 표기를 절대 출력하지 마라.
 
 [발행 정보]
 - 리포트 주기: {period}
@@ -999,7 +1000,7 @@ def build_prompt(
 [직전 동일 주기 리포트 메모리 (중복 방지)]
 {prev_memory}
 
-[적용해야 할 초전문가 플레이북 모듈 (9권 원서 기반 — 반드시 준수하고 인과·저자/원리를 자연스럽게 인용)]
+[적용해야 할 초전문가 플레이북 모듈 (9권 원서 기반 — 원리와 메커니즘을 자연스럽게 녹여 설명)]
 {playbook_text}
 
 [공신력 Tier-1 공식 기관 & 언론 뉴스 (이 목록 외 미확인 뉴스 창작 금지)]
@@ -1008,34 +1009,42 @@ def build_prompt(
 [실시간 매크로 대시보드 정량 스냅샷 (JSON + HTML 위젯)]
 {snapshot_str}
 
-[작성 필수 규칙]
-1. 반드시 **순수 JSON 객체**만 출력하라.
-2. 대시보드에 없는 수치를 절대 날조하지 마라. 결측·폴백 수치는 `(직전 확정치)`로 명시하라.
-3. `00_desk_protocol_and_fallacies.md`의 모든 금지 규칙(상투어 금지, Level/Flow/Trend 분리, 환노출 계좌 손익 부호 고정, 코어 격리 vs 위성 스로틀 구분, 메타 문구·변수명 출력 금지)을 100% 준수하라.
-4. 각 본문 섹션은 피상적 1~2줄 요약이 아니라 **정량 수치(1D/5D/20D 변화폭, TIPS+BEI 분해, 섹터 TOP3/BOTTOM3 수치 등) + 도서 이론 메커니즘 인용(Baumohl, Wang, Bernanke, Ilmanen, Murphy, Marks, Dalio, Sinclair) + 투자자 포트폴리오 함의**가 담긴 깊이 있는 기관 리포트 문체(한국어)로 작성하라.
-5. 아래 지정된 5개 섹션 제목을 `sections` 배열에 정확히 순서대로 채워라:
+[지정된 5개 대섹션 제목 (순서대로 작성)]
 {sections_spec}
 
-[출력 JSON 스키마]
+[출력 JSON 스키마 — 반드시 순수 JSON 객체만 출력]
 {{
-  "title": "{period_key} | 핵심 거시 스토리 한 줄 헤드라인 (35자 이내)",
+  "title": "{period_key} | 핵심 매크로 스토리 한 줄 헤드라인 (35자 이내, 개인 포트폴리오 용어 금지)",
   "quadrant": "골디락스 | 리플레이션 | 스태그플레이션 | 침체/디스인플레 | 혼조 중 정확히 1개",
   "guardrail": "정상 | 경계 | 위험 중 정확히 1개",
-  "throttle": "정상 100% | 경계 50% | 동결 0% 중 정확히 1개",
-  "summary": "노션 DB 표에 표시될 핵심 요약 (수치와 결론 포함, 180자 이내)",
+  "summary": "노션 DB 표에 표시될 순수 매크로 핵심 요약 (원인과 수치 포함, 180자 이내)",
   "executive_bullets": [
-    "핵심 결론 1 (가장 중요한 변화/국면 + 수치)",
-    "핵심 결론 2 (도서 이론 프레임 기반 인과 진단)",
-    "핵심 결론 3 (코어 격리 유지 + 위성 스로틀 실행 가이드)"
+    "핵심 거시 결론 1 (가장 중요한 변화·국면과 정량 수치)",
+    "핵심 거시 결론 2 (도서 이론 프레임 기반 인과 메커니즘 설명)",
+    "핵심 거시 결론 3 (글로벌·한국 자산군 파급 및 주시할 변곡점)"
   ],
   "sections": [
     {{
-      "heading": "지정된 섹션 제목",
-      "body": "심층 분석 본문 (문단 및 불릿 '- ' 활용, 핵심 수치·이론·함의 포함)"
+      "heading": "지정된 대섹션 제목",
+      "lead": "이 섹션의 핵심 거시 진단과 인과관계를 풀어내는 도입 문단 (자연스러운 줄글 2~3문장)",
+      "subsections": [
+        {{
+          "subheading": "명확한 소주제 제목 (예: 3대 빌딩블록 정밀 분해, Base Scenario: 고금리 고착과 성장 둔화 등)",
+          "paragraph": "선택적 해설 문단 (줄글 설명이 더 자연스러울 때 사용, 없으면 빈 문자열)",
+          "items": [
+            {{
+              "text": "**핵심 라벨:** 구체적 수치와 원인·전이 메커니즘을 담은 깊이 있는 분석",
+              "sub_items": [
+                "필요할 때만 사용하는 2단 하위 세부 근거 (불필요하면 빈 배열 [])"
+              ]
+            }}
+          ]
+        }}
+      ]
     }}
   ],
   "falsification_triggers": [
-    "정량 반증 조건 1 (구체적 수치 기준과 달성 시 판정 변경 방향)",
+    "정량 반증 조건 1 (순수 거시·시장 지표 기준과 달성 시 레짐 판정 변경 방향)",
     "정량 반증 조건 2"
   ],
   "cited_news_indices": [0, 1, 2]
@@ -1046,7 +1055,6 @@ def build_prompt(
 def clean_report_dict(raw: dict[str, Any], period: str, period_key: str) -> dict[str, Any]:
     valid_quads = {"골디락스", "리플레이션", "스태그플레이션", "침체/디스인플레", "혼조"}
     valid_guards = {"정상", "경계", "위험"}
-    valid_throttles = {"정상 100%", "경계 50%", "동결 0%"}
 
     quad = sanitize_text(raw.get("quadrant", "혼조"))
     if quad not in valid_quads:
@@ -1056,27 +1064,46 @@ def clean_report_dict(raw: dict[str, Any], period: str, period_key: str) -> dict
     if guard not in valid_guards:
         guard = "위험" if "위험" in guard else ("정상" if "정상" in guard else "경계")
 
-    throttle = sanitize_text(raw.get("throttle", "경계 50%"))
-    if throttle not in valid_throttles:
-        throttle = (
-            "동결 0%"
-            if ("0%" in throttle or "동결" in throttle)
-            else ("정상 100%" if ("100%" in throttle or "정상" in throttle) else "경계 50%")
-        )
+    # Backward-compatible DB property mapping (unused in report body)
+    throttle_compat = {"정상": "정상 100%", "경계": "경계 50%", "위험": "동결 0%"}[guard]
 
     title = sanitize_text(raw.get("title", f"{period_key} | {period} 매크로 리포트"))
     if not title.startswith(period_key):
         title = f"{period_key} | {title}"
 
-    sections = []
+    cleaned_sections = []
     for sec in raw.get("sections", []):
-        if isinstance(sec, dict):
-            sections.append(
+        if not isinstance(sec, dict):
+            continue
+        subsecs = []
+        for sub in sec.get("subsections", []) or []:
+            if not isinstance(sub, dict):
+                continue
+            items_clean = []
+            for it in sub.get("items", []) or []:
+                if isinstance(it, str) and it.strip():
+                    items_clean.append({"text": sanitize_text(it), "sub_items": []})
+                elif isinstance(it, dict):
+                    txt = sanitize_text(it.get("text", ""))
+                    subs = [sanitize_text(x) for x in (it.get("sub_items") or []) if str(x).strip()]
+                    if txt:
+                        items_clean.append({"text": txt, "sub_items": subs})
+            subsecs.append(
                 {
-                    "heading": sanitize_text(sec.get("heading", "")),
-                    "body": sanitize_text(sec.get("body", "")),
+                    "subheading": sanitize_text(sub.get("subheading", "")).rstrip(":"),
+                    "paragraph": sanitize_text(sub.get("paragraph", "")),
+                    "items": items_clean,
                 }
             )
+
+        cleaned_sections.append(
+            {
+                "heading": sanitize_text(sec.get("heading", "")),
+                "lead": sanitize_text(sec.get("lead", "")),
+                "subsections": subsecs,
+                "body": sanitize_text(sec.get("body", "")),  # fallback if model returns flat body
+            }
+        )
 
     return {
         "period": period,
@@ -1084,10 +1111,10 @@ def clean_report_dict(raw: dict[str, Any], period: str, period_key: str) -> dict
         "title": title[:110],
         "quadrant": quad,
         "guardrail": guard,
-        "throttle": throttle,
+        "throttle": throttle_compat,
         "summary": sanitize_text(raw.get("summary", ""))[:350],
         "executive_bullets": [sanitize_text(x) for x in raw.get("executive_bullets", []) if str(x).strip()],
-        "sections": sections,
+        "sections": cleaned_sections,
         "falsification_triggers": [
             sanitize_text(x) for x in raw.get("falsification_triggers", []) if str(x).strip()
         ],
@@ -1096,7 +1123,7 @@ def clean_report_dict(raw: dict[str, Any], period: str, period_key: str) -> dict
 
 
 # ---------------------------------------------------------------------------
-# 8. Notion Database Auto-Schema & Rich Block Upsert
+# 8. Notion Database Auto-Schema & Hierarchical Rich Block Renderer
 # ---------------------------------------------------------------------------
 def notion_headers(token: str) -> dict[str, str]:
     return {
@@ -1130,7 +1157,7 @@ def make_rich_text(text: str, bold: bool = False) -> list[dict[str, Any]]:
     return parts[:95]
 
 
-def ensure_notion_schema(token: str, db_id: str) -> str:
+def ensure_notion_schema(token: str, db_id: str) -> tuple[str, set[str]]:
     url = f"{NOTION_API_BASE}/databases/{db_id}"
     resp = SESSION.get(url, headers=notion_headers(token), timeout=30)
     if resp.status_code != 200:
@@ -1178,15 +1205,6 @@ def ensure_notion_schema(token: str, db_id: str) -> str:
                 ]
             }
         },
-        "위성 스로틀": {
-            "select": {
-                "options": [
-                    {"name": "정상 100%", "color": "green"},
-                    {"name": "경계 50%", "color": "yellow"},
-                    {"name": "동결 0%", "color": "red"},
-                ]
-            }
-        },
         "핵심 요약": {"rich_text": {}},
         "적용 모듈": {
             "multi_select": {
@@ -1219,8 +1237,74 @@ def ensure_notion_schema(token: str, db_id: str) -> str:
             print(f"[WARN] Notion 스키마 자동 보강 실패: {p_resp.status_code} {p_resp.text[:250]}")
         else:
             print(f"[NOTION] DB 속성 자동 생성/갱신 완료: {list(patch_props.keys())}")
+            props.update(patch_props)
 
-    return title_prop
+    return title_prop, set(props.keys())
+
+
+def render_fallback_body_blocks(body: str) -> list[dict[str, Any]]:
+    """Smart fallback parser if a section uses plain text: promotes colon-only lines to Heading 3 & nests sub-bullets."""
+    blocks: list[dict[str, Any]] = []
+    for raw_line in body.splitlines():
+        if not raw_line.strip():
+            continue
+        indent = len(raw_line) - len(raw_line.lstrip(" \t"))
+        line = raw_line.strip()
+
+        # Markdown H3
+        if line.startswith("### "):
+            blocks.append(
+                {
+                    "object": "block",
+                    "type": "heading_3",
+                    "heading_3": {"rich_text": make_rich_text(line[4:].strip())},
+                }
+            )
+            continue
+
+        is_bullet = line.startswith(("- ", "• ", "* "))
+        clean_txt = line[2:].strip() if is_bullet else line
+
+        # Promote standalone label lines ending with ':' (e.g. "- 3대 빌딩블록 정밀 분해:") to Heading 3
+        if len(clean_txt) <= 55 and clean_txt.endswith(":") and not re.search(r":\s+\S", clean_txt):
+            blocks.append(
+                {
+                    "object": "block",
+                    "type": "heading_3",
+                    "heading_3": {"rich_text": make_rich_text(clean_txt.rstrip(":").strip("* "))},
+                }
+            )
+            continue
+
+        if is_bullet:
+            b_block = {
+                "object": "block",
+                "type": "bulleted_list_item",
+                "bulleted_list_item": {"rich_text": make_rich_text(clean_txt)},
+            }
+            if indent >= 2 and blocks and blocks[-1]["type"] in ("bulleted_list_item", "numbered_list_item"):
+                parent_type = blocks[-1]["type"]
+                blocks[-1][parent_type].setdefault("children", []).append(b_block)
+            else:
+                blocks.append(b_block)
+        elif re.match(r"^\d+\.\s+", line):
+            clean_item = re.sub(r"^\d+\.\s+", "", line)
+            blocks.append(
+                {
+                    "object": "block",
+                    "type": "numbered_list_item",
+                    "numbered_list_item": {"rich_text": make_rich_text(clean_item)},
+                }
+            )
+        else:
+            blocks.append(
+                {
+                    "object": "block",
+                    "type": "paragraph",
+                    "paragraph": {"rich_text": make_rich_text(line)},
+                }
+            )
+    return blocks
 
 
 def build_notion_blocks(
@@ -1233,10 +1317,10 @@ def build_notion_blocks(
 ) -> list[dict[str, Any]]:
     blocks: list[dict[str, Any]] = []
 
+    # 1) Top Meta Callout (Pure Macro — no personal portfolio fields)
     meta_line = (
         f"주기: {report['period']} ({report['period_key']})  |  "
-        f"4사분면: {report['quadrant']}  |  가드레일: {report['guardrail']}  |  "
-        f"위성 스로틀: {report['throttle']}\n"
+        f"거시 4사분면: {report['quadrant']}  |  거시 리스크 가드레일: {report['guardrail']}\n"
         f"적용 이론 모듈: {', '.join(module_labels) if module_labels else '기본 프로토콜'}"
         + (f"  |  이상신호 오버라이드: {', '.join(overrides)}" if overrides else "")
     )
@@ -1252,6 +1336,7 @@ def build_notion_blocks(
         }
     )
 
+    # 2) Executive Brief
     if report.get("executive_bullets"):
         blocks.append(
             {
@@ -1269,9 +1354,9 @@ def build_notion_blocks(
                 }
             )
 
-    blocks.append({"object": "block", "type": "divider", "divider": {}})
-
+    # 3) Main Hierarchical Sections
     for sec in report.get("sections", []):
+        blocks.append({"object": "block", "type": "divider", "divider": {}})
         if sec.get("heading"):
             blocks.append(
                 {
@@ -1280,37 +1365,69 @@ def build_notion_blocks(
                     "heading_2": {"rich_text": make_rich_text(sec["heading"])},
                 }
             )
-        body = sec.get("body", "")
-        for para in body.splitlines():
-            line = para.strip()
-            if not line:
-                continue
-            if line.startswith(("- ", "• ", "* ")):
-                blocks.append(
-                    {
+
+        if sec.get("lead"):
+            blocks.append(
+                {
+                    "object": "block",
+                    "type": "paragraph",
+                    "paragraph": {"rich_text": make_rich_text(sec["lead"])},
+                }
+            )
+
+        subsecs = sec.get("subsections") or []
+        if subsecs:
+            for sub in subsecs:
+                if sub.get("subheading"):
+                    blocks.append(
+                        {
+                            "object": "block",
+                            "type": "heading_3",
+                            "heading_3": {"rich_text": make_rich_text(sub["subheading"])},
+                        }
+                    )
+                if sub.get("paragraph"):
+                    blocks.append(
+                        {
+                            "object": "block",
+                            "type": "paragraph",
+                            "paragraph": {"rich_text": make_rich_text(sub["paragraph"])},
+                        }
+                    )
+                for it in sub.get("items") or []:
+                    txt = it.get("text", "")
+                    if not txt:
+                        continue
+                    # Avoid redundant colon-only bullet under heading_3
+                    if len(txt) <= 50 and txt.endswith(":") and not re.search(r":\s+\S", txt):
+                        blocks.append(
+                            {
+                                "object": "block",
+                                "type": "paragraph",
+                                "paragraph": {"rich_text": make_rich_text(txt.rstrip(":").strip("* "), bold=True)},
+                            }
+                        )
+                        continue
+                    b_obj: dict[str, Any] = {
                         "object": "block",
                         "type": "bulleted_list_item",
-                        "bulleted_list_item": {"rich_text": make_rich_text(line[2:].strip())},
+                        "bulleted_list_item": {"rich_text": make_rich_text(txt)},
                     }
-                )
-            elif re.match(r"^\d+\.\s+", line):
-                clean_item = re.sub(r"^\d+\.\s+", "", line)
-                blocks.append(
-                    {
-                        "object": "block",
-                        "type": "numbered_list_item",
-                        "numbered_list_item": {"rich_text": make_rich_text(clean_item)},
-                    }
-                )
-            else:
-                blocks.append(
-                    {
-                        "object": "block",
-                        "type": "paragraph",
-                        "paragraph": {"rich_text": make_rich_text(line)},
-                    }
-                )
+                    sub_items = it.get("sub_items") or []
+                    if sub_items:
+                        b_obj["bulleted_list_item"]["children"] = [
+                            {
+                                "object": "block",
+                                "type": "bulleted_list_item",
+                                "bulleted_list_item": {"rich_text": make_rich_text(st)},
+                            }
+                            for st in sub_items
+                        ]
+                    blocks.append(b_obj)
+        elif sec.get("body"):
+            blocks.extend(render_fallback_body_blocks(sec["body"]))
 
+    # 4) Falsification Triggers
     if report.get("falsification_triggers"):
         blocks.append({"object": "block", "type": "divider", "divider": {}})
         blocks.append(
@@ -1329,6 +1446,7 @@ def build_notion_blocks(
                 }
             )
 
+    # 5) Tier-1 News Sources Toggle
     news_children = []
     for n in news_items[:15]:
         txt = f"[{n['tier']} | {n['source']} | {n['date']}] {n['title']}"
@@ -1369,7 +1487,7 @@ def build_notion_blocks(
             "paragraph": {
                 "rich_text": make_rich_text(
                     f"생성 시각: {now_kst.strftime('%Y-%m-%d %H:%M KST')} | 모델: {model_used} | "
-                    "※ 본 리포트는 정량 대시보드와 거시 이론 플레이북을 결합한 리서치 참고 자료이며, 최종 투자 결정은 투자자 본인에게 있습니다."
+                    "※ 본 리포트는 정량 매크로 대시보드와 거시경제 이론 플레이북을 결합한 리서치 참고 자료이며, 최종 투자 결정은 투자자 본인에게 있습니다."
                 )
             },
         }
@@ -1419,6 +1537,7 @@ def upsert_notion_report(
     token: str,
     db_id: str,
     title_prop: str,
+    db_prop_names: set[str],
     report: dict[str, Any],
     module_labels: list[str],
     overrides: list[str],
@@ -1441,10 +1560,12 @@ def upsert_notion_report(
         "날짜": {"date": {"start": now_kst.strftime("%Y-%m-%d")}},
         "4사분면": {"select": {"name": report["quadrant"]}},
         "가드레일": {"select": {"name": report["guardrail"]}},
-        "위성 스로틀": {"select": {"name": report["throttle"]}},
         "핵심 요약": {"rich_text": make_rich_text(report["summary"])},
         "적용 모듈": {"multi_select": [{"name": m} for m in module_labels]},
     }
+    # Fill legacy column only if it still exists in the user's Notion DB
+    if "위성 스로틀" in db_prop_names:
+        properties["위성 스로틀"] = {"select": {"name": report["throttle"]}}
 
     blocks = build_notion_blocks(report, module_labels, overrides, news_items, model_used, now_kst)
     existing_id = find_existing_notion_page(token, db_id, report["period"], report["period_key"])
@@ -1498,9 +1619,10 @@ def main() -> None:
     model_candidates = discover_gemini_models(gemini_key)
 
     title_prop = None
+    db_prop_names: set[str] = set()
     if notion_token and notion_db_id:
         try:
-            title_prop = ensure_notion_schema(notion_token, notion_db_id)
+            title_prop, db_prop_names = ensure_notion_schema(notion_token, notion_db_id)
         except Exception as exc:
             print(f"[WARN] Notion DB 연결 실패(아카이브 JSON은 계속 저장): {exc}")
             notion_db_id = ""
@@ -1536,7 +1658,7 @@ def main() -> None:
             report = clean_report_dict(raw_report, period, period_key)
             print(
                 f"[GEMINI] {period} ({period_key}) 생성 완료 | model={model_used} | "
-                f"quad={report['quadrant']} | throttle={report['throttle']}"
+                f"quad={report['quadrant']} | guard={report['guardrail']}"
             )
 
             if notion_token and notion_db_id and title_prop:
@@ -1544,6 +1666,7 @@ def main() -> None:
                     token=notion_token,
                     db_id=notion_db_id,
                     title_prop=title_prop,
+                    db_prop_names=db_prop_names,
                     report=report,
                     module_labels=module_labels,
                     overrides=overrides,
