@@ -1,7 +1,7 @@
 name: Master - US Close & Morning Update
 
 on:
-  workflow_dispatch:
+  workflow_dispatch:          # cron-job.org 정시 호출 및 수동 즉시 실행용 (GitHub schedule 지연 제거)
     inputs:
       report_periods:
         description: "리포트 발행 주기 (auto | all | Daily | Weekly | Monthly | Quarterly | Yearly | none)"
@@ -17,21 +17,6 @@ on:
           - Quarterly
           - Yearly
           - none
-  workflow_dispatch:
-    inputs:
-      report_periods:
-        description: "리포트 발행 주기 (auto | all | Daily | Weekly | Monthly | Quarterly | Yearly)"
-        required: false
-        default: "auto"
-        type: choice
-        options:
-          - auto
-          - all
-          - Daily
-          - Weekly
-          - Monthly
-          - Quarterly
-          - Yearly
 
 permissions:
   contents: write
@@ -130,6 +115,7 @@ jobs:
         run: python next_session_brief.py
 
       - name: 10. Publish 5-Period Institutional Macro Research Center (Notion + Archive)
+        id: daily_report
         if: inputs.report_periods != 'none'
         continue-on-error: true
         env:
