@@ -1,11 +1,22 @@
 name: Master - US Close & Morning Update
 
 on:
-  schedule:
-    # 화~토 00:15 KST (UTC 15:15, 월~금 미국 핵심 거시지표 발표 직후)
-    - cron: "15 15 * * 1-5"
-    # 월~토 07:30 KST (UTC 22:30, 일~금 미국장 마감 반영)
-    - cron: "30 22 * * 0-5"
+  workflow_dispatch:
+    inputs:
+      report_periods:
+        description: "리포트 발행 주기 (auto | all | Daily | Weekly | Monthly | Quarterly | Yearly | none)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - all
+          - Daily
+          - Weekly
+          - Monthly
+          - Quarterly
+          - Yearly
+          - none
   workflow_dispatch:
     inputs:
       report_periods:
@@ -119,8 +130,7 @@ jobs:
         run: python next_session_brief.py
 
       - name: 10. Publish 5-Period Institutional Macro Research Center (Notion + Archive)
-        id: daily_report
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 22 * * 0-5'
+        if: inputs.report_periods != 'none'
         continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
