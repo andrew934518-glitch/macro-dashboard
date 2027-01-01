@@ -17,7 +17,7 @@ JSON_PATH = DATA_DIR / "institutional_macro.json"
 HTML_PATH = Path("docs/institutional_macro.html")
 
 SESSION = requests.Session()
-SESSION.headers.update({"User-Agent": "macro-dashboard-inst/1.0"})
+SESSION.headers.update({"User-Agent": "macro-dashboard-inst/1.1"})
 RETRY_STATUS = {429, 500, 502, 503, 504}
 
 
@@ -179,6 +179,26 @@ def classify_curve_regime(d2_bp: float | None, d10_bp: float | None) -> dict:
         }
 
 
+def classify_reserves_status(res_t: float | None) -> dict:
+    if res_t is None:
+        return {"cls": "warn", "label": "데이터 대기", "short": "N/A"}
+    if res_t < 2.50:
+        return {"cls": "danger", "label": "희소 경보 (<$2.5T)", "short": "희소 경보"}
+    if res_t < 2.80:
+        return {"cls": "warn", "label": "임계 근접 (<$2.8T)", "short": "임계 근접"}
+    return {"cls": "pos", "label": "풍부 (Ample ≥$2.8T)", "short": "풍부"}
+
+
+def classify_backstop_status(total_b: float | None, chg_4w_b: float | None) -> dict:
+    if total_b is None:
+        return {"cls": "warn", "label": "데이터 대기", "short": "N/A"}
+    if total_b >= 100.0 or (chg_4w_b is not None and chg_4w_b >= 50.0):
+        return {"cls": "danger", "label": "긴급 유동성 경보 (≥$100B / 급증)", "short": "경색 경보"}
+    if total_b >= 50.0 or (chg_4w_b is not None and chg_4w_b >= 25.0):
+        return {"cls": "warn", "label": "창구 이용 확대 (주의)", "short": "이용 주의"}
+    return {"cls": "pos", "label": "정상 (스트레스 부재)", "short": "정상"}
+
+
 def classify_quadrant(g: float, i: float) -> dict:
     if g >= 0 and i >= 0:
         return {
@@ -225,6 +245,10 @@ def build_dataset() -> dict:
         "DGS3MO", "DGS2", "DGS5", "DGS10", "DGS30",
         "THREEFYTP10", "SOFR", "IORB",
         "WALCL", "WDTGAL", "RRPONTSYD",
+        "WRESBAL",   # H.4.1 은행 지급준비금 (주간 평균, 백만 달러)
+        "WLCFLL",    # H.4.1 연준 대출 창구 합계: 할인창구·긴급대출 등 (수요일 잔액, 백만 달러)
+        "SWPT",      # H.4.1 중앙은행 달러 통화스왑 라인 (수요일 잔액, 백만 달러)
+        "WORAL",     # H.4.1 연준 레포 공급: SRF 포함 (수요일 잔액, 백만 달러)
         "T10YIE", "ICSA",
     ]
     fred = {sid: fetch_fred(sid, start_5y) for sid in fred_ids}
@@ -276,7 +300,7 @@ def build_dataset() -> dict:
     tp_1m = safe_at_offset(tp10, 21, 2)
     tp_chg_bp = round((tp_now - tp_1m) * 100.0, 1) if (tp_now is not None and tp_1m is not None) else None
 
-    # --- B. 자금 배관(SOFR - IORB) & 유동성 3요소 분해 ---
+    # --- B. 자금 배관(SOFR - IORB) & H.4.1 유동성 분해 · 지급준비금 · 긴급 창구 ---
     if not fred["SOFR"].empty and not fred["IORB"].empty:
         plumb_df = pd.concat([fred["SOFR"], fred["IORB"]], axis=1, sort=True)
         plumb_df = plumb_df[plumb_df.index.day_of_week < 5].ffill(limit=5).dropna()
@@ -295,49 +319,137 @@ def build_dataset() -> dict:
         liq_raw["TGA_T"] = liq_raw["WDTGAL"] / 1_000_000.0
         liq_raw["RRP_T"] = liq_raw["RRPONTSYD"] / 1_000.0
         liq_raw["NET_T"] = liq_raw["WALCL_T"] - liq_raw["TGA_T"] - liq_raw["RRP_T"]
+        if not fred["WRESBAL"].empty:
+            res_s = (fred["WRESBAL"] / 1_000_000.0).reindex(liq_raw.index).ffill()
+            liq_raw["RES_T"] = res_s
+        else:
+            liq_raw["RES_T"] = np.nan
     else:
-        liq_raw = pd.DataFrame(columns=["WALCL_T", "TGA_T", "RRP_T", "NET_T"])
+        liq_raw = pd.DataFrame(columns=["WALCL_T", "TGA_T", "RRP_T", "NET_T", "RES_T"])
 
     liq_1y = liq_raw[liq_raw.index >= (liq_raw.index.max() - pd.DateOffset(years=1))] if not liq_raw.empty else liq_raw
 
-    def diff_b(col: str, days: int, sign: float = 1.0) -> float | None:
-        if liq_raw.empty or len(liq_raw) <= days:
+    def diff_b(df_src: pd.DataFrame, col: str, days: int, sign: float = 1.0, mult: float = 1000.0) -> float | None:
+        if df_src.empty or col not in df_src.columns:
             return None
-        val = (float(liq_raw[col].iloc[-1]) - float(liq_raw[col].iloc[-(days + 1)])) * 1000.0 * sign
+        s = df_src[col].dropna()
+        if len(s) <= days:
+            return None
+        val = (float(s.iloc[-1]) - float(s.iloc[-(days + 1)])) * mult * sign
         return round(val, 1)
+
+    reserves_now = safe_last(liq_raw["RES_T"], 3) if ("RES_T" in liq_raw.columns) else None
+    reserves_4w_b = diff_b(liq_raw, "RES_T", 20, +1.0)
+    reserves_13w_b = diff_b(liq_raw, "RES_T", 65, +1.0)
+    reserves_status = classify_reserves_status(reserves_now)
+
+    # H.4.1 긴급 유동성 창구 (연준 대출 WLCFLL + 통화스왑 SWPT + 레포공급 WORAL, 모두 백만 달러 → 십억 달러)
+    bs_keys = ["WLCFLL", "SWPT", "WORAL"]
+    bs_frames = [fred[k].rename(k) for k in bs_keys if not fred[k].empty]
+    if bs_frames:
+        bs_df = pd.concat(bs_frames, axis=1, sort=True)
+        bs_df = bs_df[bs_df.index.day_of_week < 5].ffill()
+        for k in bs_keys:
+            if k not in bs_df.columns:
+                bs_df[k] = 0.0
+            else:
+                bs_df[k] = bs_df[k].fillna(0.0)
+        bs_df["LOANS_B"] = bs_df["WLCFLL"] / 1_000.0
+        bs_df["SWAPS_B"] = bs_df["SWPT"] / 1_000.0
+        bs_df["REPO_B"] = bs_df["WORAL"] / 1_000.0
+        bs_df["TOTAL_B"] = bs_df["LOANS_B"] + bs_df["SWAPS_B"] + bs_df["REPO_B"]
+    else:
+        bs_df = pd.DataFrame(columns=["LOANS_B", "SWAPS_B", "REPO_B", "TOTAL_B"])
+
+    bs_total_now = safe_last(bs_df["TOTAL_B"], 2) if not bs_df.empty else None
+    bs_loans_now = safe_last(bs_df["LOANS_B"], 2) if not bs_df.empty else None
+    bs_swaps_now = safe_last(bs_df["SWAPS_B"], 2) if not bs_df.empty else None
+    bs_repo_now = safe_last(bs_df["REPO_B"], 2) if not bs_df.empty else None
+    bs_total_4w = diff_b(bs_df, "TOTAL_B", 20, +1.0, mult=1.0)
+    bs_loans_4w = diff_b(bs_df, "LOANS_B", 20, +1.0, mult=1.0)
+    bs_swaps_4w = diff_b(bs_df, "SWAPS_B", 20, +1.0, mult=1.0)
+    bs_repo_4w = diff_b(bs_df, "REPO_B", 20, +1.0, mult=1.0)
+    backstop_status = classify_backstop_status(bs_total_now, bs_total_4w)
+
+    if not sofr_1y.empty and not bs_df.empty:
+        bs_on_sofr = bs_df["TOTAL_B"].reindex(sofr_1y.index).ffill()
+    else:
+        bs_on_sofr = pd.Series(dtype=float)
+
+    bs_1y = bs_df[bs_df.index >= (bs_df.index.max() - pd.DateOffset(years=1))] if not bs_df.empty else bs_df
 
     liq_decomp = [
         {
             "name": "연준 총자산 (WALCL)",
             "level_t": safe_last(liq_raw["WALCL_T"], 3),
-            "chg_4w_b": diff_b("WALCL_T", 20, +1.0),
-            "chg_13w_b": diff_b("WALCL_T", 65, +1.0),
-            "effect_4w_b": diff_b("WALCL_T", 20, +1.0),
+            "chg_4w_b": diff_b(liq_raw, "WALCL_T", 20, +1.0),
+            "chg_13w_b": diff_b(liq_raw, "WALCL_T", 65, +1.0),
+            "effect_4w_b": diff_b(liq_raw, "WALCL_T", 20, +1.0),
             "note": "자산 증가 = 유동성 공급(+)",
+            "highlight": False,
         },
         {
             "name": "재무부 일반계정 (TGA)",
             "level_t": safe_last(liq_raw["TGA_T"], 3),
-            "chg_4w_b": diff_b("TGA_T", 20, +1.0),
-            "chg_13w_b": diff_b("TGA_T", 65, +1.0),
-            "effect_4w_b": diff_b("TGA_T", 20, -1.0),
+            "chg_4w_b": diff_b(liq_raw, "TGA_T", 20, +1.0),
+            "chg_13w_b": diff_b(liq_raw, "TGA_T", 65, +1.0),
+            "effect_4w_b": diff_b(liq_raw, "TGA_T", 20, -1.0),
             "note": "TGA 증가 = 시중 유동성 흡수(-)",
+            "highlight": False,
         },
         {
             "name": "역레포 잔고 (ON RRP)",
             "level_t": safe_last(liq_raw["RRP_T"], 3),
-            "chg_4w_b": diff_b("RRP_T", 20, +1.0),
-            "chg_13w_b": diff_b("RRP_T", 65, +1.0),
-            "effect_4w_b": diff_b("RRP_T", 20, -1.0),
+            "chg_4w_b": diff_b(liq_raw, "RRP_T", 20, +1.0),
+            "chg_13w_b": diff_b(liq_raw, "RRP_T", 65, +1.0),
+            "effect_4w_b": diff_b(liq_raw, "RRP_T", 20, -1.0),
             "note": "RRP 감소 = 시중 유동성 방출(+)",
+            "highlight": False,
         },
         {
             "name": "연준 순유동성 (Net Liq)",
             "level_t": safe_last(liq_raw["NET_T"], 3),
-            "chg_4w_b": diff_b("NET_T", 20, +1.0),
-            "chg_13w_b": diff_b("NET_T", 65, +1.0),
-            "effect_4w_b": diff_b("NET_T", 20, +1.0),
+            "chg_4w_b": diff_b(liq_raw, "NET_T", 20, +1.0),
+            "chg_13w_b": diff_b(liq_raw, "NET_T", 65, +1.0),
+            "effect_4w_b": diff_b(liq_raw, "NET_T", 20, +1.0),
             "note": "WALCL − TGA − ON RRP",
+            "highlight": True,
+        },
+        {
+            "name": "은행 지급준비금 (WRESBAL)",
+            "level_t": reserves_now,
+            "chg_4w_b": reserves_4w_b,
+            "chg_13w_b": reserves_13w_b,
+            "effect_4w_b": reserves_4w_b,
+            "note": f"H.4.1 은행 실제 완충 · {reserves_status['label']}",
+            "highlight": True,
+        },
+    ]
+
+    backstop_breakdown = [
+        {
+            "name": "연준 대출 (WLCFLL)",
+            "level_b": bs_loans_now,
+            "chg_4w_b": bs_loans_4w,
+            "desc": "할인창구(Primary Credit) 및 긴급신용",
+        },
+        {
+            "name": "달러 통화스왑 (SWPT)",
+            "level_b": bs_swaps_now,
+            "chg_4w_b": bs_swaps_4w,
+            "desc": "해외 중앙은행 달러 경색 소방수",
+        },
+        {
+            "name": "레포 공급 (WORAL)",
+            "level_b": bs_repo_now,
+            "chg_4w_b": bs_repo_4w,
+            "desc": "스탠딩 레포(SRF) 등 단기 자금 공급",
+        },
+        {
+            "name": "긴급창구 합계",
+            "level_b": bs_total_now,
+            "chg_4w_b": bs_total_4w,
+            "desc": backstop_status["label"],
         },
     ]
 
@@ -481,7 +593,16 @@ def build_dataset() -> dict:
             "tp10_chg_bp": tp_chg_bp,
             "sofr_iorb_bp": sofr_spr_now,
             "sofr_iorb_pct": sofr_spr_pct,
-            "net_liq_4w_b": diff_b("NET_T", 20, +1.0),
+            "net_liq_4w_b": diff_b(liq_raw, "NET_T", 20, +1.0),
+            "reserves_t": reserves_now,
+            "reserves_4w_b": reserves_4w_b,
+            "reserves_status": reserves_status,
+            "backstop_total_b": bs_total_now,
+            "backstop_4w_b": bs_total_4w,
+            "backstop_loans_b": bs_loans_now,
+            "backstop_swaps_b": bs_swaps_now,
+            "backstop_repo_b": bs_repo_now,
+            "backstop_status": backstop_status,
             "quad": quad_info,
             "g_now": g_now,
             "i_now": i_now,
@@ -504,11 +625,19 @@ def build_dataset() -> dict:
         "plumbing": {
             "sofr_dates": [d.strftime("%Y-%m-%d") for d in sofr_1y.index],
             "sofr_iorb_bp": to_clean_list(sofr_1y["SOFR_IORB_BP"], 1) if not sofr_1y.empty else [],
+            "sofr_backstop_b": to_clean_list(bs_on_sofr, 2) if not bs_on_sofr.empty else [],
             "liq_dates": [d.strftime("%Y-%m-%d") for d in liq_1y.index],
             "walcl_t": to_clean_list(liq_1y["WALCL_T"], 3) if not liq_1y.empty else [],
+            "reserves_t": to_clean_list(liq_1y["RES_T"], 3) if ("RES_T" in liq_1y.columns and not liq_1y.empty) else [],
             "tga_t": to_clean_list(liq_1y["TGA_T"], 3) if not liq_1y.empty else [],
             "rrp_t": to_clean_list(liq_1y["RRP_T"], 3) if not liq_1y.empty else [],
+            "backstop_dates": [d.strftime("%Y-%m-%d") for d in bs_1y.index],
+            "backstop_total_b": to_clean_list(bs_1y["TOTAL_B"], 2) if not bs_1y.empty else [],
+            "backstop_loans_b": to_clean_list(bs_1y["LOANS_B"], 2) if not bs_1y.empty else [],
+            "backstop_swaps_b": to_clean_list(bs_1y["SWAPS_B"], 2) if not bs_1y.empty else [],
+            "backstop_repo_b": to_clean_list(bs_1y["REPO_B"], 2) if not bs_1y.empty else [],
             "decomp": liq_decomp,
+            "backstop_breakdown": backstop_breakdown,
         },
         "quadrant": {
             "trail": trail_points,
@@ -603,15 +732,24 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   th { color: #8b949e; font-weight: 600; font-size: 10.5px; }
   tr:last-child td { border-bottom: none; }
   tr.hl { background: rgba(88, 166, 255, 0.10); }
+  tr.hl-res { background: rgba(63, 185, 80, 0.08); }
   .mono { font-family: ui-monospace, Menlo, monospace; }
   .hm-cell { text-align: center; font-family: ui-monospace, Menlo, monospace; font-weight: 700; border-radius: 3px; }
   .sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .bs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+  .bs-box { background: #141414; border: 1px solid #282828; border-radius: 6px; padding: 7px 9px; }
+  .bs-box.warn { border-color: rgba(227, 179, 65, 0.45); }
+  .bs-box.danger { border-color: rgba(255, 123, 114, 0.55); background: rgba(255, 123, 114, 0.06); }
+  .bs-name { font-size: 10px; color: #8b949e; display: flex; justify-content: space-between; }
+  .bs-val { font-size: 13px; font-weight: 700; font-family: ui-monospace, Menlo, monospace; margin-top: 2px; }
+  .bs-desc { font-size: 9.8px; color: #7d8590; margin-top: 2px; }
   .mini-box { background: #141414; border: 1px solid #282828; border-radius: 6px; padding: 7px 9px; }
   .mini-title { font-size: 10.5px; font-weight: 700; color: #9ca3af; margin-bottom: 4px; }
   .f-row { display: flex; justify-content: space-between; font-size: 10.5px; padding: 2px 0; color: #d1d5db; }
   .footnote { margin-top: 10px; font-size: 10.5px; color: #7d8590; line-height: 1.5; }
   @media (max-width: 820px) {
     .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-2 { grid-template-columns: 1fr; }
   }
 </style>
@@ -625,7 +763,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       </div>
       <div class="tabs">
         <button class="tab-btn active" data-tab="t-curve">① 커브 · 텀 프리미엄</button>
-        <button class="tab-btn" data-tab="t-plumb">② 자금 배관 · 유동성 분해</button>
+        <button class="tab-btn" data-tab="t-plumb">② 자금 배관 · H.4.1 유동성</button>
         <button class="tab-btn" data-tab="t-quad">③ 거시 4사분면 궤적</button>
         <button class="tab-btn" data-tab="t-cross">④ 크로스애셋 상관 · 시장 폭</button>
       </div>
@@ -653,22 +791,26 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <div id="t-plumb" class="pane">
       <div class="grid-2">
         <div class="panel">
-          <div class="panel-title">1. 단기자금 배관 스트레스 — SOFR − IORB 스프레드 (bp · 0bp 초과=경색 초입)</div>
+          <div class="panel-title">1. 단기자금 스트레스 — SOFR − IORB(좌, bp) vs H.4.1 긴급창구 합계(우, $B)</div>
           <div class="chart-box"><canvas id="sofrChart"></canvas></div>
         </div>
         <div class="panel">
-          <div class="panel-title">2. 연준 순유동성 3요소 분해 — 총자산 WALCL(좌, $T) vs TGA · ON RRP(우, $T)</div>
+          <div class="panel-title">2. H.4.1 유동성 분해 — 총자산 · 지급준비금(좌, $T) vs TGA · ON RRP(우, $T)</div>
           <div class="chart-box"><canvas id="liqDecompChart"></canvas></div>
         </div>
       </div>
       <div class="panel" style="margin-top:10px;">
-        <div class="panel-title">3. 유동성 3요소 4주·13주 변화 및 순유동성 기여도 (공급 + / 흡수 −)</div>
+        <div class="panel-title">3. H.4.1 대차대조표 · 지급준비금 4주/13주 변화 &amp; 긴급 유동성 창구 감시</div>
         <table>
           <thead>
-            <tr><th>항목</th><th>현재 잔액 ($T)</th><th>4주 잔액 변화 ($B)</th><th>13주 잔액 변화 ($B)</th><th>4주 순유동성 기여</th><th>메커니즘</th></tr>
+            <tr><th>항목</th><th>현재 잔액 ($T)</th><th>4주 잔액 변화 ($B)</th><th>13주 잔액 변화 ($B)</th><th>4주 유동성 영향</th><th>메커니즘</th></tr>
           </thead>
           <tbody id="liqTableBody"></tbody>
         </table>
+        <div class="bs-grid" id="backstopGrid"></div>
+      </div>
+      <div class="footnote">
+        ※ <b>H.4.1 경보 기준:</b> 은행 지급준비금(WRESBAL) $2.8T 하회 시 임계 근접(주의) · $2.5T 하회 시 희소 경보 | 연준 긴급창구(대출 WLCFLL + 통화스왑 SWPT + 레포 WORAL) 합계 $50B 이상(또는 4주 +$25B) 시 주의 · $100B 이상(또는 4주 +$50B) 시 경색 경보
       </div>
     </div>
 
@@ -795,30 +937,50 @@ function fmtSigned(v, unit = '', digits = 1) {
 function renderTop() {
   const K = RAW.kpi;
   document.getElementById('metaLine').textContent =
-    `기준일: ${RAW.as_of} | Updated: ${RAW.updated_kst} | 소스: FRED ${RAW.fred_ok}/${RAW.fred_total} + yfinance`;
+    `기준일: ${RAW.as_of} | Updated: ${RAW.updated_kst} | 소스: FRED ${RAW.fred_ok}/${RAW.fred_total} (H.4.1 포함) + yfinance`;
 
   const sofrTxt = K.sofr_iorb_bp === null ? 'SOFR N/A'
     : K.sofr_iorb_bp >= 10 ? `단기자금 경색 경보(SOFR-IORB ${fmtSigned(K.sofr_iorb_bp, 'bp')})`
     : K.sofr_iorb_bp > 0 ? `단기자금 소폭 타이트(${fmtSigned(K.sofr_iorb_bp, 'bp')})`
     : `단기자금 배관 정상(${fmtSigned(K.sofr_iorb_bp, 'bp')})`;
 
+  const resTxt = K.reserves_t === null ? ''
+    : ` · 지준 $${K.reserves_t.toFixed(2)}T(${K.reserves_status.short})`;
+
+  const bsTxt = K.backstop_total_b === null ? ''
+    : ` · 긴급창구 $${K.backstop_total_b.toFixed(1)}B(${K.backstop_status.short})`;
+
   const bondTxt = K.spy_tlt_60d === null ? ''
     : K.spy_tlt_60d >= 0.25 ? `SPY-TLT 상관 ${fmtSigned(K.spy_tlt_60d, '', 2)}(채권 방패 약화 · 금/CTA 분산 필수)`
     : K.spy_tlt_60d <= -0.15 ? `SPY-TLT 상관 ${fmtSigned(K.spy_tlt_60d, '', 2)}(전통 채권 방어 정상 작동)`
     : `SPY-TLT 상관 ${fmtSigned(K.spy_tlt_60d, '', 2)}(중립 전환 구간)`;
 
-  const sev = (K.quad.cls === 'danger' || (K.sofr_iorb_bp !== null && K.sofr_iorb_bp >= 10)) ? 'danger'
-    : (K.quad.cls === 'warn' || K.curve_regime.cls === 'warn') ? 'warn' : 'ok';
+  const isPlumbDanger = (K.sofr_iorb_bp !== null && K.sofr_iorb_bp >= 10)
+    || (K.reserves_status && K.reserves_status.cls === 'danger')
+    || (K.backstop_status && K.backstop_status.cls === 'danger');
+  const isPlumbWarn = (K.sofr_iorb_bp !== null && K.sofr_iorb_bp > 0)
+    || (K.reserves_status && K.reserves_status.cls === 'warn')
+    || (K.backstop_status && K.backstop_status.cls === 'warn');
+
+  const sev = (K.quad.cls === 'danger' || isPlumbDanger) ? 'danger'
+    : (K.quad.cls === 'warn' || K.curve_regime.cls === 'warn' || isPlumbWarn) ? 'warn' : 'ok';
 
   const bar = document.getElementById('diagBar');
   bar.className = 'diag-bar ' + sev;
   bar.innerHTML =
-    `<b>기관 종합 진단 · [${K.quad.code} ${K.quad.name}]</b> · 커브: <b>${K.curve_regime.eng}</b> · ${sofrTxt} · ${bondTxt}<br>` +
+    `<b>기관 종합 진단 · [${K.quad.code} ${K.quad.name}]</b> · 커브: <b>${K.curve_regime.eng}</b> · ${sofrTxt}${resTxt}${bsTxt} · ${bondTxt}<br>` +
     `<span style="color:#9ca3af;">포트폴리오 함의: ${K.quad.portfolio_note}</span>`;
 
-  const sofrCls = K.sofr_iorb_bp === null ? 'warn' : K.sofr_iorb_bp >= 10 ? 'danger' : K.sofr_iorb_bp > 0 ? 'warn' : 'pos';
+  const sofrCls = isPlumbDanger ? 'danger' : isPlumbWarn ? 'warn' : (K.sofr_iorb_bp === null ? 'warn' : 'pos');
   const bondCls = K.spy_tlt_60d === null ? 'warn' : K.spy_tlt_60d >= 0.25 ? 'danger' : K.spy_tlt_60d <= -0.15 ? 'pos' : 'ok';
   const breadthTxt = K.rsp_spy_20d === null ? '' : ` · RSP/SPY 20D ${fmtSigned(K.rsp_spy_20d, '%')}`;
+
+  const plumbTag = K.reserves_t !== null
+    ? `지준 $${K.reserves_t.toFixed(2)}T (${K.reserves_status.short})`
+    : (K.sofr_iorb_pct !== null ? `5Y ${K.sofr_iorb_pct}%` : '');
+
+  const plumbSub = `순유동성 4W ${fmtSigned(K.net_liq_4w_b, 'B', 0)}`
+    + (K.backstop_total_b !== null ? ` · 창구 $${K.backstop_total_b.toFixed(1)}B(${K.backstop_status.short})` : '');
 
   const kpis = [
     {
@@ -830,9 +992,9 @@ function renderTop() {
     },
     {
       label: '자금 배관 (SOFR − IORB)',
-      tag: K.sofr_iorb_pct !== null ? `5Y ${K.sofr_iorb_pct}%` : '',
+      tag: plumbTag,
       val: K.sofr_iorb_bp !== null ? fmtSigned(K.sofr_iorb_bp, 'bp', 1) : 'N/A',
-      sub: `순유동성 4주 변화: ${fmtSigned(K.net_liq_4w_b, 'B', 1)} ($)`,
+      sub: plumbSub,
       cls: sofrCls,
     },
     {
@@ -910,57 +1072,92 @@ function initCurveTab() {
 
 function initPlumbingTab() {
   const P = RAW.plumbing;
+  const sofrDatasets = [
+    {
+      label: 'SOFR − IORB (좌, bp)',
+      data: P.sofr_iorb_bp,
+      yAxisID: 'y',
+      borderColor: '#38bdf8',
+      backgroundColor: 'rgba(56, 189, 248, 0.12)',
+      borderWidth: 1.8, pointRadius: 0, fill: true, spanGaps: true
+    }
+  ];
+  if (P.sofr_backstop_b && P.sofr_backstop_b.length) {
+    sofrDatasets.push({
+      label: 'H.4.1 긴급창구 합계 (우, $B)',
+      data: P.sofr_backstop_b,
+      yAxisID: 'y1',
+      borderColor: '#f97316',
+      backgroundColor: 'rgba(249, 115, 22, 0.12)',
+      borderWidth: 1.5, borderDash: [3, 2], pointRadius: 0, fill: false, spanGaps: true
+    });
+  }
+
   charts.sofr = new Chart(document.getElementById('sofrChart'), {
     type: 'line',
     data: {
       labels: P.sofr_dates,
-      datasets: [{
-        label: 'SOFR − IORB (bp)',
-        data: P.sofr_iorb_bp,
-        borderColor: '#38bdf8',
-        backgroundColor: 'rgba(56, 189, 248, 0.12)',
-        borderWidth: 1.7, pointRadius: 0, fill: true, spanGaps: true
-      }]
+      datasets: sofrDatasets
     },
     options: {
       responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: { display: false },
+        legend: { labels: { color: '#c9d1d9', boxWidth: 11, font: { size: 10.5 } } },
         hLinePlugin: { lines: [{ value: 0, color: '#e3b341', scaleId: 'y' }, { value: 10, color: '#ff7b72', scaleId: 'y' }] }
       },
       scales: {
         x: { ticks: { color: '#8b949e', maxTicksLimit: 7, font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
-        y: { ticks: { color: '#8b949e', font: { size: 10 }, callback: v => v + 'bp' }, grid: { color: 'rgba(255,255,255,0.06)' } }
+        y: { position: 'left', ticks: { color: '#38bdf8', font: { size: 10 }, callback: v => v + 'bp' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+        y1: { position: 'right', suggestedMin: 0, suggestedMax: 50, ticks: { color: '#f97316', font: { size: 10 }, callback: v => '$' + v + 'B' }, grid: { drawOnChartArea: false } }
       }
     },
     plugins: [hLinePlugin]
   });
 
+  const liqDatasets = [
+    { label: '연준 총자산 WALCL (좌, $T)', data: P.walcl_t, yAxisID: 'y', borderColor: '#58a6ff', borderWidth: 1.9, pointRadius: 0, spanGaps: true },
+  ];
+  if (P.reserves_t && P.reserves_t.length) {
+    liqDatasets.push({
+      label: '은행 지급준비금 WRESBAL (좌, $T)',
+      data: P.reserves_t,
+      yAxisID: 'y',
+      borderColor: '#3fb950',
+      backgroundColor: 'rgba(63, 185, 80, 0.08)',
+      borderWidth: 1.9, pointRadius: 0, fill: true, spanGaps: true
+    });
+  }
+  liqDatasets.push(
+    { label: '재무부 TGA (우, $T)', data: P.tga_t, yAxisID: 'y1', borderColor: '#f87171', borderWidth: 1.5, pointRadius: 0, spanGaps: true },
+    { label: '역레포 ON RRP (우, $T)', data: P.rrp_t, yAxisID: 'y1', borderColor: '#fbbf24', borderWidth: 1.4, borderDash: [4, 3], pointRadius: 0, spanGaps: true }
+  );
+
   charts.liqDecomp = new Chart(document.getElementById('liqDecompChart'), {
     type: 'line',
     data: {
       labels: P.liq_dates,
-      datasets: [
-        { label: '연준 총자산 WALCL (좌, $T)', data: P.walcl_t, yAxisID: 'y', borderColor: '#58a6ff', borderWidth: 1.9, pointRadius: 0 },
-        { label: '재무부 TGA (우, $T)', data: P.tga_t, yAxisID: 'y1', borderColor: '#f87171', borderWidth: 1.6, pointRadius: 0 },
-        { label: '역레포 ON RRP (우, $T)', data: P.rrp_t, yAxisID: 'y1', borderColor: '#fbbf24', borderWidth: 1.5, borderDash: [4, 3], pointRadius: 0 },
-      ]
+      datasets: liqDatasets
     },
     options: {
       responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-      plugins: { legend: { labels: { color: '#c9d1d9', boxWidth: 11, font: { size: 10.5 } } } },
+      plugins: {
+        legend: { labels: { color: '#c9d1d9', boxWidth: 11, font: { size: 10 } } },
+        hLinePlugin: { lines: [{ value: 2.8, color: '#e3b341', scaleId: 'y' }] }
+      },
       scales: {
         x: { ticks: { color: '#8b949e', maxTicksLimit: 7, font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
         y: { position: 'left', ticks: { color: '#58a6ff', font: { size: 10 }, callback: v => '$' + v.toFixed(1) + 'T' }, grid: { color: 'rgba(255,255,255,0.06)' } },
         y1: { position: 'right', ticks: { color: '#fbbf24', font: { size: 10 }, callback: v => '$' + v.toFixed(2) + 'T' }, grid: { drawOnChartArea: false } },
       }
-    }
+    },
+    plugins: [hLinePlugin]
   });
 
   document.getElementById('liqTableBody').innerHTML = P.decomp.map((r, i) => {
     const effCls = r.effect_4w_b === null ? '' : r.effect_4w_b >= 0 ? 'pos' : 'danger';
     const effTxt = r.effect_4w_b === null ? 'N/A' : (r.effect_4w_b >= 0 ? `공급 +$${r.effect_4w_b.toFixed(1)}B` : `흡수 -$${Math.abs(r.effect_4w_b).toFixed(1)}B`);
-    return `<tr class="${i === 3 ? 'hl' : ''}">
+    const rowCls = i === 3 ? 'hl' : (i === 4 ? 'hl-res' : '');
+    return `<tr class="${rowCls}">
       <td><b>${r.name}</b></td>
       <td class="mono">${r.level_t !== null ? '$' + r.level_t.toFixed(3) + 'T' : 'N/A'}</td>
       <td class="mono">${fmtSigned(r.chg_4w_b, 'B', 1)}</td>
@@ -968,6 +1165,19 @@ function initPlumbingTab() {
       <td class="mono ${effCls}"><b>${effTxt}</b></td>
       <td style="color:#9ca3af;">${r.note}</td>
     </tr>`;
+  }).join('');
+
+  const bsStatus = RAW.kpi.backstop_status || { cls: 'pos', label: '정상' };
+  document.getElementById('backstopGrid').innerHTML = (P.backstop_breakdown || []).map((b, idx) => {
+    const isTotal = idx === 3;
+    const boxCls = isTotal && (bsStatus.cls === 'warn' || bsStatus.cls === 'danger') ? bsStatus.cls : '';
+    const valCls = isTotal ? bsStatus.cls : (b.level_b !== null && b.level_b >= 30 ? 'warn' : 'ok');
+    const chgTxt = b.chg_4w_b !== null ? `4W ${fmtSigned(b.chg_4w_b, 'B', 1)}` : '4W N/A';
+    return `<div class="bs-box ${boxCls}">
+      <div class="bs-name"><span>${b.name}</span><span class="mono">${chgTxt}</span></div>
+      <div class="bs-val ${valCls}">${b.level_b !== null ? '$' + b.level_b.toFixed(2) + 'B' : 'N/A'}</div>
+      <div class="bs-desc">${b.desc}</div>
+    </div>`;
   }).join('');
 }
 
@@ -1142,7 +1352,8 @@ def main() -> None:
     HTML_PATH.write_text(render_html(payload), encoding="utf-8")
     print(
         f"Generated {HTML_PATH} (as_of={payload['as_of']}, FRED={payload['fred_ok']}/{payload['fred_total']}, "
-        f"curve={payload['kpi']['curve_regime']['eng']}, quad={payload['kpi']['quad']['code']})"
+        f"curve={payload['kpi']['curve_regime']['eng']}, quad={payload['kpi']['quad']['code']}, "
+        f"reserves={payload['kpi']['reserves_t']}T, backstop={payload['kpi']['backstop_total_b']}B)"
     )
 
 
