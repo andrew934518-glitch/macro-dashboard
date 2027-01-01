@@ -1,5 +1,5 @@
 {
-  "updated_kst": "2027-01-01 11:49 KST",
+  "updated_kst": "2027-01-01 18:44 KST",
   "asof_date": "2026-12-31",
   "current_lower": 4.0,
   "current_upper": 4.25,
@@ -44,17 +44,17 @@
       "label": "27.04.28",
       "sep": false,
       "source_ticker": "ZQK27.CBT",
-      "step_bp": 12.0,
-      "implied_upper": 4.86,
-      "implied_mid": 4.74,
+      "step_bp": 11.5,
+      "implied_upper": 4.85,
+      "implied_mid": 4.73,
       "mode_bps": 450,
       "mode_range": "4.50–4.75%",
-      "mode_prob": 46.3,
+      "mode_prob": 47.5,
       "probs": {
-        "425": 7.3,
-        "450": 46.3,
-        "475": 41.6,
-        "500": 4.8
+        "425": 7.6,
+        "450": 47.5,
+        "475": 40.3,
+        "500": 4.6
       }
     },
     {
@@ -62,18 +62,18 @@
       "label": "27.06.09",
       "sep": true,
       "source_ticker": "ZQM27.CBT",
-      "step_bp": 12.1,
+      "step_bp": 12.9,
       "implied_upper": 4.98,
       "implied_mid": 4.86,
       "mode_bps": 475,
       "mode_range": "4.75–5.00%",
-      "mode_prob": 43.9,
+      "mode_prob": 44.0,
       "probs": {
         "425": 3.7,
-        "450": 27.3,
-        "475": 43.9,
-        "500": 22.7,
-        "525": 2.3
+        "450": 27.0,
+        "475": 44.0,
+        "500": 23.0,
+        "525": 2.4
       }
     },
     {
@@ -81,18 +81,18 @@
       "label": "27.07.28",
       "sep": false,
       "source_ticker": "ZQQ27.CBT",
-      "step_bp": 5.4,
-      "implied_upper": 5.03,
-      "implied_mid": 4.91,
+      "step_bp": 5.6,
+      "implied_upper": 5.04,
+      "implied_mid": 4.92,
       "mode_bps": 475,
       "mode_range": "4.75–5.00%",
-      "mode_prob": 40.3,
+      "mode_prob": 40.2,
       "probs": {
-        "425": 2.9,
-        "450": 22.3,
-        "475": 40.3,
-        "500": 27.2,
-        "525": 6.7,
+        "425": 2.8,
+        "450": 21.7,
+        "475": 40.2,
+        "500": 27.7,
+        "525": 7.0,
         "550": 0.5
       }
     },
@@ -101,19 +101,19 @@
       "label": "27.09.15",
       "sep": true,
       "source_ticker": "ZQV27.CBT",
-      "step_bp": 1.0,
-      "implied_upper": 5.04,
-      "implied_mid": 4.92,
+      "step_bp": 1.5,
+      "implied_upper": 5.05,
+      "implied_mid": 4.93,
       "mode_bps": 475,
       "mode_range": "4.75–5.00%",
-      "mode_prob": 39.6,
+      "mode_prob": 39.1,
       "probs": {
-        "425": 2.8,
-        "450": 21.5,
-        "475": 39.6,
-        "500": 27.8,
-        "525": 7.5,
-        "550": 0.8
+        "425": 2.7,
+        "450": 20.6,
+        "475": 39.1,
+        "500": 28.5,
+        "525": 8.3,
+        "550": 0.9
       }
     },
     {
@@ -121,20 +121,20 @@
       "label": "27.11.17",
       "sep": true,
       "source_ticker": "ZQZ27.CBT",
-      "step_bp": -4.0,
-      "implied_upper": 5.0,
+      "step_bp": -4.5,
+      "implied_upper": 5.01,
       "implied_mid": 4.88,
       "mode_bps": 475,
       "mode_range": "4.75–5.00%",
-      "mode_prob": 37.7,
+      "mode_prob": 37.2,
       "probs": {
         "400": 0.5,
-        "425": 5.8,
-        "450": 24.4,
-        "475": 37.7,
-        "500": 24.5,
-        "525": 6.4,
-        "550": 0.6
+        "425": 5.9,
+        "450": 23.9,
+        "475": 37.2,
+        "500": 24.8,
+        "525": 7.0,
+        "550": 0.8
       }
     },
     {
@@ -142,21 +142,21 @@
       "label": "28.01.26",
       "sep": false,
       "source_ticker": "ZQG28.CBT",
-      "step_bp": -5.0,
+      "step_bp": -5.5,
       "implied_upper": 4.95,
       "implied_mid": 4.83,
       "mode_bps": 475,
       "mode_range": "4.75–5.00%",
-      "mode_prob": 35.1,
+      "mode_prob": 34.5,
       "probs": {
         "375": 0.1,
-        "400": 1.5,
-        "425": 9.5,
-        "450": 27.1,
-        "475": 35.1,
+        "400": 1.7,
+        "425": 9.9,
+        "450": 26.8,
+        "475": 34.5,
         "500": 20.9,
-        "525": 5.3,
-        "550": 0.5
+        "525": 5.6,
+        "550": 0.6
       }
     }
   ],
