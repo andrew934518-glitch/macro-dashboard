@@ -45,7 +45,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install --no-cache-dir requests pandas numpy yfinance
+        run: pip install --no-cache-dir requests pandas numpy yfinance google-auth
 
       - name: Prepare output directories
         run: mkdir -p docs docs/data
@@ -119,6 +119,9 @@ jobs:
         if: inputs.report_periods != 'none'
         continue-on-error: true
         env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+          GCP_LOCATION: global
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_MACRO_REPORT_DB_ID: ${{ secrets.NOTION_MACRO_REPORT_DB_ID }}
