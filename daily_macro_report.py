@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Institutional 5-Period Macro Research Center Engine (v3.4 — Stable Top-Tier Models, Fast Timeout & JSON Repair)
+Institutional 5-Period Macro Research Center Engine (v3.5 — Vertex AI Frontier/Pro First + AI Studio Fallback)
 - Pure Macroeconomic & Cross-Asset Causal Research Focus (no personal portfolio commentary)
 - Hierarchical Notion Typography: Heading 2 -> Lead Narrative Paragraph -> Heading 3 Subsections -> Indented Nested Bullets
 - Auto-discovers live Gemini models via /v1beta/models (Gemini 3.8/3.7/3.6/4 compatible)
@@ -37,6 +37,16 @@ ARCHIVE_PATH = ROOT / "docs/data/macro_reports_archive.json"
 
 NOTION_API_BASE = "https://api.notion.com/v1"
 NOTION_VERSION = "2022-06-28"
+
+DEFAULT_VERTEX_CANDIDATES = [
+    "gemini-4-carbon",
+    "gemini-4-argon",
+    "gemini-4-neon",
+    "gemini-3.1-pro-preview",
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
+    "gemini-3.5-flash",
+]
 
 DEFAULT_GEMINI_CANDIDATES = [
     "gemini-3.8-flash",
@@ -975,6 +985,140 @@ def call_gemini(prompt: str, api_key: str, model_candidates: list[str]) -> tuple
     raise RuntimeError(f"All Gemini top models failed ({', '.join(errors)})")
 
 
+def load_vertex_config() -> dict[str, Any] | None:
+    """
+    Load Vertex AI Service Account credentials from GCP_SA_KEY (JSON string or file path).
+    Automatically extracts project_id from GCP_PROJECT_ID env var or the JSON itself.
+    """
+    raw_sa = os.getenv("GCP_SA_KEY", "").strip()
+    if not raw_sa:
+        return None
+    try:
+        if raw_sa.startswith("{"):
+            sa_info = json.loads(raw_sa)
+        elif Path(raw_sa).exists():
+            sa_info = json.loads(Path(raw_sa).read_text(encoding="utf-8"))
+        else:
+            raise ValueError("GCP_SA_KEY is neither valid JSON nor an existing file path")
+
+        project_id = os.getenv("GCP_PROJECT_ID", "").strip() or str(sa_info.get("project_id", "")).strip()
+        if not project_id:
+            raise ValueError("GCP project_id missing in both GCP_PROJECT_ID and GCP_SA_KEY JSON")
+
+        location = os.getenv("GCP_LOCATION", "global").strip() or "global"
+        from google.auth.transport.requests import Request as GoogleAuthRequest
+        from google.oauth2 import service_account
+
+        creds = service_account.Credentials.from_service_account_info(
+            sa_info,
+            scopes=["https://www.googleapis.com/auth/cloud-platform"],
+        )
+        creds.refresh(GoogleAuthRequest())
+        print(f"[VERTEX] 인증 성공 | project={project_id} | location={location}")
+        return {"creds": creds, "project_id": project_id, "location": location}
+    except Exception as exc:
+        print(f"[WARN] Vertex AI 인증 초기화 실패 (AI Studio 폴백 검토): {exc}")
+        return None
+
+
+def get_vertex_model_candidates() -> list[str]:
+    env_model = os.getenv("VERTEX_MODEL", "").strip() or os.getenv("GEMINI_MODEL", "").strip()
+    if env_model and os.getenv("LOCK_GEMINI_MODEL", "").strip().lower() in ("1", "true", "yes"):
+        print(f"[VERTEX] 모델 고정 모드(LOCK_GEMINI_MODEL=true): {[env_model]}")
+        return [env_model]
+    ordered: list[str] = []
+    if env_model:
+        ordered.append(env_model)
+    for m in DEFAULT_VERTEX_CANDIDATES:
+        if m not in ordered:
+            ordered.append(m)
+    print(f"[VERTEX] 최상위 모델 실행 후보: {ordered}")
+    return ordered
+
+
+def call_vertex_ai(prompt: str, vertex_cfg: dict[str, Any], model_candidates: list[str]) -> tuple[dict[str, Any], str]:
+    """
+    Calls Vertex AI Gemini REST API (global endpoint by default) with OAuth2 Bearer token.
+    Uses role='user' (required by Vertex AI) and maxOutputTokens=16384 (safe for reasoning/thinking tokens).
+    """
+    from google.auth.transport.requests import Request as GoogleAuthRequest
+
+    creds = vertex_cfg["creds"]
+    project_id = vertex_cfg["project_id"]
+    location = vertex_cfg["location"]
+    host = "aiplatform.googleapis.com" if location == "global" else f"{location}-aiplatform.googleapis.com"
+
+    errors: list[str] = []
+    for model in model_candidates:
+        if not creds.valid or creds.expired:
+            creds.refresh(GoogleAuthRequest())
+
+        url = (
+            f"https://{host}/v1/projects/{project_id}/locations/{location}"
+            f"/publishers/google/models/{model}:generateContent"
+        )
+        headers = {
+            "Authorization": f"Bearer {creds.token}",
+            "Content-Type": "application/json",
+        }
+        payload = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "maxOutputTokens": 16384,
+                "responseMimeType": "application/json",
+            },
+        }
+        max_attempts = 2
+        for attempt in range(max_attempts):
+            try:
+                t0 = time.time()
+                resp = SESSION.post(url, headers=headers, json=payload, timeout=120)
+                elapsed = time.time() - t0
+                if resp.status_code == 200:
+                    data = resp.json()
+                    cands = data.get("candidates") or []
+                    if not cands:
+                        raise RuntimeError(f"Empty candidates: {str(data)[:160]}")
+                    parts = cands[0].get("content", {}).get("parts", [])
+                    raw_text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+                    if not raw_text.strip():
+                        raw_text = "".join(p.get("text", "") for p in parts)
+                    parsed = parse_json_response(raw_text)
+                    print(f"[VERTEX] {model} 응답 성공 ({elapsed:.1f}s)")
+                    return parsed, f"vertex/{model}"
+                if resp.status_code == 429:
+                    is_hard, wait_sec = parse_retry_delay_sec(resp.text, attempt)
+                    short_msg = re.sub(r"\s+", " ", resp.text)[:160]
+                    if is_hard:
+                        print(f"[VERTEX] {model} 한도 제한(429) -> 다음 모델로 이동: {short_msg}")
+                        errors.append(f"{model}:429_hard")
+                        break
+                    if attempt < max_attempts - 1:
+                        print(f"[VERTEX] {model} 일시 429 -> {wait_sec}s 대기 후 재시도")
+                        time.sleep(wait_sec)
+                        continue
+                    errors.append(f"{model}:429")
+                    break
+                if resp.status_code in (500, 502, 503, 504):
+                    if attempt < max_attempts - 1:
+                        print(f"[VERTEX] {model} HTTP {resp.status_code}, 10s 후 재시도...")
+                        time.sleep(10)
+                        continue
+                    errors.append(f"{model}:{resp.status_code}")
+                    break
+                short_msg = re.sub(r"\s+", " ", resp.text)[:180]
+                print(f"[VERTEX] {model} skip HTTP {resp.status_code}: {short_msg}")
+                errors.append(f"{model}:{resp.status_code}")
+                break
+            except Exception as exc:
+                print(f"[VERTEX] {model} attempt {attempt+1} error: {str(exc)[:160]}")
+                if attempt < max_attempts - 1:
+                    time.sleep(5)
+                    continue
+                errors.append(f"{model}:{type(exc).__name__}")
+    raise RuntimeError(f"All Vertex AI models failed ({', '.join(errors)})")
+
+
 # ---------------------------------------------------------------------------
 # 7. Pure Macro 5-Period Blueprints & Hierarchical Structured Prompt
 # ---------------------------------------------------------------------------
@@ -1688,16 +1832,19 @@ def main() -> None:
     notion_token = os.getenv("NOTION_TOKEN", "").strip()
     notion_db_id = extract_notion_uuid(os.getenv("NOTION_MACRO_REPORT_DB_ID", ""))
 
-    if not gemini_key:
-        raise RuntimeError("GEMINI_API_KEY 환경변수가 설정되지 않았습니다.")
+    vertex_cfg = load_vertex_config()
+    if not vertex_cfg and not gemini_key:
+        raise RuntimeError("GCP_SA_KEY(Vertex AI) 또는 GEMINI_API_KEY(AI Studio) 환경변수가 필요합니다.")
 
     archive = load_archive()
     targets = determine_target_periods(now_kst, archive)
-    print(f"[START] {now_kst.strftime('%Y-%m-%d %H:%M KST')} | 발행 대상 주기: {targets}")
+    backend_label = "Vertex AI" if vertex_cfg else "AI Studio"
+    print(f"[START] {now_kst.strftime('%Y-%m-%d %H:%M KST')} | 백엔드: {backend_label} | 발행 대상 주기: {targets}")
 
     snapshot, signals = collect_dashboard_snapshot()
     playbook_index = build_playbook_file_index()
-    model_candidates = discover_gemini_models(gemini_key)
+    vertex_candidates = get_vertex_model_candidates() if vertex_cfg else []
+    model_candidates = discover_gemini_models(gemini_key) if gemini_key else []
 
     title_prop = None
     db_prop_names: set[str] = set()
@@ -1735,7 +1882,17 @@ def main() -> None:
                 prev_memory=prev_memory,
             )
 
-            raw_report, model_used = call_gemini(prompt, gemini_key, model_candidates)
+            if vertex_cfg:
+                try:
+                    raw_report, model_used = call_vertex_ai(prompt, vertex_cfg, vertex_candidates)
+                except Exception as v_exc:
+                    if gemini_key and model_candidates:
+                        print(f"[WARN] Vertex AI 호출 실패 -> AI Studio 백업 호출로 전환: {v_exc}")
+                        raw_report, model_used = call_gemini(prompt, gemini_key, model_candidates)
+                    else:
+                        raise
+            else:
+                raw_report, model_used = call_gemini(prompt, gemini_key, model_candidates)
             report = clean_report_dict(raw_report, period, period_key)
             print(
                 f"[GEMINI] {period} ({period_key}) 생성 완료 | model={model_used} | "
