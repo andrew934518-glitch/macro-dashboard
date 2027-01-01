@@ -1,23 +1,6 @@
 {
-  "updated_at": "2027-01-01 18:43 KST",
+  "updated_at": "2027-01-02 00:56 KST",
   "us_macro": [
-    {
-      "date": "2025-01-01",
-      "net_liq": 5.657,
-      "dgs10": 4.58,
-      "dgs2": 4.25,
-      "spread": 0.33,
-      "tips10": 2.24,
-      "bei10": 2.34,
-      "hy_spread": 2.92,
-      "us_rate": 4.5,
-      "kr_rate": 3.0,
-      "policy_diff": 1.5,
-      "nfci": -0.483,
-      "move": 98.8,
-      "kr10y": 2.85,
-      "us_kr_10y_diff": 1.73
-    },
     {
       "date": "2025-01-02",
       "net_liq": 5.891,
@@ -8860,6 +8843,23 @@
     },
     {
       "date": "2026-12-31",
+      "net_liq": 5.803,
+      "dgs10": 5.06,
+      "dgs2": 4.83,
+      "spread": 0.23,
+      "tips10": 2.9,
+      "bei10": 2.2,
+      "hy_spread": 3.56,
+      "us_rate": 4.25,
+      "kr_rate": 3.25,
+      "policy_diff": 1.0,
+      "nfci": -0.458,
+      "move": 100.29,
+      "kr10y": 3.68,
+      "us_kr_10y_diff": 1.38
+    },
+    {
+      "date": "2027-01-01",
       "net_liq": 5.803,
       "dgs10": 5.06,
       "dgs2": 4.83,
